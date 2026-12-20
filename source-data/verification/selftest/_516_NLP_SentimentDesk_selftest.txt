@@ -1,0 +1,25 @@
+﻿PASS  prepare  lexicon + sample split
+PASS  sentences  n=10
+PASS  analyze  n=10 ms=0
+PASS  total-score  total=4.52
+PASS  has-positive  pos=4
+PASS  has-conflict  neg=1 mixed=1
+PASS  max-index  max=8 score=+1.70
+PASS  min-index  min=3 score=-0.70
+PASS  hits-text  len=16
+PASS  lexicon-full  words=2240 dict=True
+PASS  band-relabels  pos 4->3 neg 1->0 mixed 0
+PASS  export  csv written
+PASS  csv-rows  lines=12 for 10 sentences + header + total
+PASS  curve-bars  rows=10 bars=10
+PASS  rows-visible  rows=10
+PASS  header-drag  header starts an OS move
+
+CHECKS=16 PASS=16 FAIL=0
+TOTAL_FAIL=0
+result=PASS
+sentences=10 total=4.52 pos=4 neg=1 neutral=4 mixed=1 avg=0.45 band=0.30 words=2240 ms=6
+ui-metrics grid=416 rows=16 curve=660x336
+csv=_516_NLP_SentimentDesk_curve.csv
+TOTAL_FAIL=0
+result=PASS
