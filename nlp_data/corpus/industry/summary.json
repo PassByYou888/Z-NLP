@@ -1,0 +1,292 @@
+{
+ "tags": {
+  "AML": {
+   "kept": 702,
+   "holdout": 78,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "AUTO": {
+   "kept": 4772,
+   "holdout": 530,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "BANK": {
+   "kept": 8919,
+   "holdout": 991,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "CAIJING": {
+   "kept": 18000,
+   "holdout": 2000,
+   "eval": 30,
+   "sources": [
+    "laws",
+    "news"
+   ]
+  },
+  "CONSTRUCTION": {
+   "kept": 6794,
+   "holdout": 754,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "CUSTOMS": {
+   "kept": 15486,
+   "holdout": 1720,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "DEVICE": {
+   "kept": 2241,
+   "holdout": 248,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "EC": {
+   "kept": 18000,
+   "holdout": 2000,
+   "eval": 30,
+   "sources": [
+    "laws",
+    "reviews"
+   ]
+  },
+  "EDU": {
+   "kept": 18000,
+   "holdout": 2000,
+   "eval": 30,
+   "sources": [
+    "laws",
+    "news"
+   ]
+  },
+  "ENERGY": {
+   "kept": 5130,
+   "holdout": 569,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "ENT": {
+   "kept": 17976,
+   "holdout": 1997,
+   "eval": 30,
+   "sources": [
+    "news"
+   ]
+  },
+  "ENV": {
+   "kept": 5307,
+   "holdout": 589,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "FOOD": {
+   "kept": 18000,
+   "holdout": 2000,
+   "eval": 30,
+   "sources": [
+    "laws",
+    "reviews"
+   ]
+  },
+  "GAME": {
+   "kept": 17891,
+   "holdout": 1987,
+   "eval": 30,
+   "sources": [
+    "news"
+   ]
+  },
+  "GOV": {
+   "kept": 18000,
+   "holdout": 2000,
+   "eval": 30,
+   "sources": [
+    "laws",
+    "news"
+   ]
+  },
+  "HAZMAT": {
+   "kept": 4266,
+   "holdout": 473,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "HOUSING": {
+   "kept": 2331,
+   "holdout": 258,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "INSURANCE": {
+   "kept": 1595,
+   "holdout": 177,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "IT": {
+   "kept": 18000,
+   "holdout": 2000,
+   "eval": 30,
+   "sources": [
+    "laws",
+    "news"
+   ]
+  },
+  "LABOR": {
+   "kept": 6237,
+   "holdout": 693,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "LOGI": {
+   "kept": 8244,
+   "holdout": 915,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "MEDICAL": {
+   "kept": 18000,
+   "holdout": 2000,
+   "eval": 30,
+   "sources": [
+    "laws",
+    "medical"
+   ]
+  },
+  "MEDINS": {
+   "kept": 1519,
+   "holdout": 168,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "NGO": {
+   "kept": 2375,
+   "holdout": 263,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "PHARMA": {
+   "kept": 5918,
+   "holdout": 657,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "PROPERTY": {
+   "kept": 17199,
+   "holdout": 1910,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "QA": {
+   "kept": 3556,
+   "holdout": 395,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "REALTY": {
+   "kept": 18000,
+   "holdout": 2000,
+   "eval": 30,
+   "sources": [
+    "laws",
+    "news"
+   ]
+  },
+  "SAFETY": {
+   "kept": 7443,
+   "holdout": 827,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "SPORT": {
+   "kept": 18000,
+   "holdout": 2000,
+   "eval": 30,
+   "sources": [
+    "news"
+   ]
+  },
+  "TAX": {
+   "kept": 5142,
+   "holdout": 571,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "TELECOM": {
+   "kept": 5122,
+   "holdout": 569,
+   "eval": 30,
+   "sources": [
+    "laws"
+   ]
+  },
+  "TOUR": {
+   "kept": 18000,
+   "holdout": 2000,
+   "eval": 30,
+   "sources": [
+    "laws",
+    "reviews"
+   ]
+  }
+ },
+ "sentiment": {
+  "TOUR": {
+   "pos": 27646,
+   "neg": 20822
+  },
+  "EC": {
+   "pos": 32942,
+   "neg": 27255
+  },
+  "FOOD": {
+   "pos": 7292,
+   "neg": 7728
+  }
+ },
+ "seed": 20261201
+}
