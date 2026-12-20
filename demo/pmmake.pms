@@ -1,0 +1,39 @@
+# ===========================================================================
+# Z-NLP demo build script (Pascal Make / pmmake)
+#
+#   pmmake demo\pmmake.pms --build --mode=Release
+#   pmmake --build-tree=demo --jobs=8 --mode=Release
+#
+# Discovers every demo main source under this folder (.lpr -> .lpi,
+# .dpr -> .dproj), generates or corrects the project file beside it, and
+# builds it with lazbuild / msbuild.  Every path is relative to this script's
+# folder, so a copy of the repository builds wherever it is placed.
+# ===========================================================================
+
+defaults begin
+  # LCL for .lfm demos, VCL for .dfm demos, console otherwise.
+  kind        = auto;
+  optimize    = 2;
+  debuginfo   = on;
+  modes       = Debug, Release;
+  defaultmode = Release;
+
+  # The 30 Chinese NLP / GBK units live in ..\src, the shared demo kit in
+  # Common, and the Z base closure in ..\dep.  Relative to each demo's .lpi
+  # these become "..", "..\Common", "..\..\src" and "..\..\dep".
+  unitpath    = '.', 'Common', '..\src', '..\dep';
+  # Keep Delphi projects free of search paths: the author builds with global
+  # library paths, so a .dproj must carry standard settings only.
+  emitpaths   = off;
+  scan        = off;
+end
+
+discover '.' begin
+  depth    = 2;
+  kinds    = lpi;
+  missing  = generate;
+  existing = correct;
+  kind     = auto;
+  output   = 'Binary';
+  intdir   = '..\Temp\dcu\${project}';
+end
