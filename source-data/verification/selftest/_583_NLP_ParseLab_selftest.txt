@@ -1,0 +1,180 @@
+﻿=== sample 0 (工单) ===
+E|订单号	SO2026118842	SO2026118842	1	5	
+E|日期	2026-11-28	2026-11-28	3	41	
+E|时间	09:12	09:12	3	52	
+E|金额	1234.50元	1234.50元	4	62	1234.5
+E|电话	13800138000	13800138000	5	77	
+E|座机	02885567712	028-85567712	6	93	
+E|数量	3台	3 台	10	127	3
+E|数字	11	11	10	140	11
+E|数字	26	26	10	145	26
+E|时间	02:30	2:30	10	152	
+E|时长	4.5小时	4.5 小时	11	173	4.5
+E|百分比	15%	15%	11	185	15
+E|数字	12	12	11	192	12
+E|数字	5	5	11	197	5
+E|订单号	SO2026118840	SO2026118840	12	213	
+E|订单号	SO2026118841	SO2026118841	12	228	
+E|邮箱	service@jinjiang-elec.com.cn	service@jinjiang-elec.com.cn	13	262	
+E|网址	https://www.jinjiang-elec.com.cn/ticket/118842	https://www.jinjiang-elec.com.cn/ticket/118842	14	298	
+F|订单号	命中	SO2026118842	SO2026118842	5	12
+F|客户	命中	成都锦江电子有限公司	成都锦江电子有限公司	24	10
+F|金额	命中	1234.50元	1234.50元	62	8
+F|日期	命中	2026-11-28	2026-11-28	41	10
+F|电话	命中	13800138000	13800138000	77	11
+F|备注	命中	急件	急件	110	2
+L|开始解析：343 个字符，15 类实体规则，表格识别开
+L|实体：18 条 · 金额 1 · 数量 1 · 百分比 1 · 日期 1 · 时间 2 · 时长 1 · 电话 1 · 座机 1 · 订单号 3 · 邮箱 1 · 网址 1 · 数字 4 · 1 ms
+L|去重：23 条命中被更长实体覆盖，已隐藏（例如日期里的数字）
+L|字段：6 个字段，命中 6，缺失 0 · 0 ms
+L|字段记录：订单号=SO2026118842 | 客户=成都锦江电子有限公司 | 金额=1234.50元 | 日期=2026-11-28 | 电话=13800138000 | 备注=急件
+L|表格：未识别到表格（markdown / CSV / TSV 均不匹配）
+L|完成：共 18 条结果，耗时 1 ms
+=== sample 1 (报价单) ===
+E|编码	QT-2026-0921	QT-2026-0921	1	7	
+E|编码	DN50	DN50	3	46	
+E|数量	120件	120 件	4	55	120
+E|金额	86.50元	86.50元	5	65	86.5
+E|金额	10380.00元	10380.00元	6	76	10380
+E|数字	9.5	9.5	7	90	9.5
+E|百分比	5%	5%	7	99	5
+E|日期	2026-12-15	2026-12-15	8	106	
+E|时长	30天	30 天	9	126	30
+E|座机	02367891234	023-67891234	10	137	
+E|邮箱	sales@cqjb-machinery.com	sales@cqjb-machinery.com	11	154	
+=== sample 2 (通讯录) ===
+E|电话	13800138000	13800138000	1	4	
+E|邮箱	zhangsan@example.com	zhangsan@example.com	1	16	
+E|编码	A1024	A1024	1	40	
+E|电话	13900139000	13900139000	2	50	
+E|邮箱	lisi@example.com	lisi@example.com	2	62	
+E|编码	A1025	A1025	2	82	
+E|座机	02885567712	028-85567712	3	92	
+E|邮箱	wangwu@example.com	wangwu@example.com	3	105	
+E|编码	A1026	A1026	3	127	
+E|电话	13800138000	13800138000	4	137	
+E|邮箱	zhaoliu@example.com	zhaoliu@example.com	4	149	
+E|编码	A1027	A1027	4	172	
+=== sample 3 (表格) ===
+E|金额	128000.00元	128000.00元	3	86	128000
+E|日期	2026-12-10	2026-12-10	3	99	
+E|金额	45900.50元	45900.50元	4	137	45900.5
+E|日期	2026-12-18	2026-12-18	4	149	
+E|金额	88000.00元	88000.00元	5	187	88000
+E|日期	2027-01-05	2027-01-05	5	199	
+T|项目名称	供应商	金额	交付日期	状态
+T|服务器采购	成都联信科技	128000.00元	2026-12-10	已下单
+T|机柜扩容	四川宏达机电	45900.50元	2026-12-18	待审批
+T|网络改造	重庆江北网络	88000.00元	2027-01-05	已验收
+C|项目名称	text	3/3	服务器采购
+C|供应商	text	3/3	成都联信科技
+C|金额	amount	3/3	128000.00元
+C|交付日期	date	3/3	2026-12-10
+C|状态	text	3/3	已下单
+=== rule default ===
+R|1	金额	1234.50元	1234.50元	4	62
+
+--- checks
+PASS  sample0.entity_count  entities=18
+PASS  sample0.merged  merged=23
+PASS  sample0.textlen  textlen=343
+PASS  sample0.first_kind  订单号
+PASS  sample0.first_norm  SO2026118842
+PASS  sample0.first_line  line=1
+PASS  sample0.first_pos  pos=5
+PASS  sample0.has_date  date row
+PASS  sample0.has_time  time row
+PASS  sample0.amount_norm  amount norm
+PASS  sample0.amount_value  amount number
+PASS  sample0.tel_normalised  tel digits
+PASS  sample0.tel_raw  tel raw
+PASS  sample0.phone  phone
+PASS  sample0.percent  pct
+PASS  sample0.duration  duration
+PASS  sample0.quantity  qty
+PASS  sample0.email  email
+PASS  sample0.url  url
+PASS  sample0.no_id_entity  no id
+PASS  sample0.kind_summary  金额 1 · 数量 1 · 百分比 1 · 日期 1 · 时间 2 · 时长 1 · 电话 1 · 座机 1 · 订单号 3 · 邮箱 1 · 网址 1 · 数字 4
+PASS  sample0.field_hit  hit=6
+PASS  sample0.field_missing  missing=0
+PASS  sample0.field_order_pos  pos=5
+PASS  sample0.field_customer  成都锦江电子有限公司
+PASS  sample0.field_amount  1234.50元
+PASS  sample0.field_date  2026-11-28
+PASS  sample0.field_phone  13800138000
+PASS  sample0.field_note  急件
+PASS  sample0.field_text  订单号=SO2026118842 | 客户=成都锦江电子有限公司 | 金额=1234.50元 | 日期=2026-11-28 | 电话=13800138000 | 备注=急件
+PASS  sample0.table_none  rows=0
+PASS  sample1.entity_count  entities=11
+PASS  sample1.amount_two  total amount
+PASS  sample1.percent  pct
+PASS  sample1.date  date
+PASS  sample1.tel  tel
+PASS  sample1.code  order code
+PASS  sample2.entity_count  entities=12
+PASS  sample2.phone_three  second phone
+PASS  sample2.email_four  fourth email
+PASS  sample2.tel  tel
+PASS  sample2.emails  third email
+PASS  sample3.table_kind  markdown
+PASS  sample3.table_rows  rows=4
+PASS  sample3.table_cols  cols=5
+PASS  sample3.table_header  header
+PASS  sample3.amount_entities  entities=6
+PASS  sample3.col_count  cols=5
+PASS  sample3.col1_text  text
+PASS  sample3.col3_amount  amount
+PASS  sample3.col4_date  date
+PASS  sample3.col_hit  hit=3
+PASS  sample3.col_total  total=3
+PASS  sample3.col_title  金额
+PASS  rule.default_ok  
+PASS  rule.default_matches  matches=1
+PASS  rule.default_value  1234.50元
+PASS  rule.default_field  金额
+PASS  rule.default_row  rows=1
+PASS  rule.labelled_ok  
+PASS  rule.labelled_hits  matches=1
+PASS  rule.wrong_atom_no_hit  ok=True matches=0
+PASS  rule.date_ok  
+PASS  rule.date_value  2026-11-28
+PASS  rule.bad_text_rejected  编译失败：本移植只支持 标签[:：]?\s*(?<名>%原子)
+PASS  rule.bad_atom_rejected  编译失败：未知原子 %bogus
+PASS  rule.empty_rejected  规则为空
+PASS  ui.grid_rows  rows=18 entities=18
+PASS  ui.grid_colcount  cols=5
+PASS  ui.col0_title  类别
+PASS  ui.col1_title  规范值
+PASS  ui.col2_title  原文
+PASS  ui.col3_title  行
+PASS  ui.col4_title  位置
+PASS  ui.grid_cell0  订单号
+PASS  ui.form_caption  NLP 583 解析知识台
+PASS  ui.font_size  height=-16
+PASS  ui.detail_filled  lines=23
+PASS  ui.detail_has_fields  detail head
+PASS  ui.kpi_entity  实体 18 条
+PASS  ui.kpi_field  字段 6/6
+PASS  ui.kpi_time  耗时 1 ms
+PASS  ui.buttons  six buttons present
+PASS  ui.cols_fill_grid  sum=705 client=705
+PASS  ui.detail_width  width=448
+PASS  ui.detail_right_edge  left=732 w=448 body=1180
+PASS  ui.splitter_gap  splitter=726 detail=732
+PASS  ui.stack_header  top=0
+PASS  ui.stack_command  top=56
+PASS  ui.stack_input  top=140
+PASS  ui.stack_body  body.bottom=694 kpi.top=694
+PASS  ui.stack_status  status.bottom=760 client=760
+
+CHECKS=92 PASS=92 FAIL=0
+TOTAL_FAIL=0
+result=PASS
+size=1180x760
+body=1180 grid=726 detail=448 splitter=6
+cols=84/262/243/56/60
+need=705 total=705 fits=yes
+detail.fits=yes stack=yes
+rows=18
+CHECKS_LEDGER=92/92
