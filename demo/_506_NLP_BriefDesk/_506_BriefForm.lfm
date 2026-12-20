@@ -1,0 +1,261 @@
+object BriefForm: TBriefForm
+  Left = 120
+  Top = 80
+  Caption = 'Demo 506 - 长文简报台 (Lazarus / FPC)'
+  ClientHeight = 720
+  ClientWidth = 1240
+  Color = clWhite
+  Constraints.MinHeight = 640
+  Constraints.MinWidth = 1120
+  Font.Charset = GB2312_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -15
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  OnClose = DoFormClose
+  Position = poScreenCenter
+  object FTitleLabel: TLabel
+    Left = 12
+    Top = 0
+    Width = 720
+    Height = 22
+    AutoSize = False
+    Caption = '长文简报：每篇只留三四句原句，外加六个关键词和压缩比'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clNavy
+    Font.Height = -17
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object FHeadline: TLabel
+    Left = 12
+    Top = 20
+    Width = 828
+    Height = 18
+    AutoSize = False
+    Caption = '抽取式而不是生成式：印出来的每一句都是作者自己写的句子，不会凭空造出一条投诉'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clGray
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FStatusLabel: TLabel
+    Left = 556
+    Top = 44
+    Width = 672
+    Height = 20
+    Alignment = taRightJustify
+    AutoSize = False
+    Caption = '正在准备数据…'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clTeal
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FListLabel: TLabel
+    Left = 12
+    Top = 74
+    Width = 470
+    Height = 18
+    AutoSize = False
+    Caption = '文档清单：点右边表格的行，看该篇简报'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clBlack
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FGridLabel: TLabel
+    Left = 496
+    Top = 74
+    Width = 720
+    Height = 18
+    AutoSize = False
+    Caption = '简报结果：字数 / 句数 / 摘要句数 / 压缩比 / 关键词 / 摘要开头'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clBlack
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FDetailLabel: TLabel
+    Left = 12
+    Top = 404
+    Width = 1212
+    Height = 18
+    AutoSize = False
+    Caption = '当前行：简报全文 + 原文（点表格任意一行切换）'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clBlack
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FSummaryLabel: TLabel
+    Left = 12
+    Top = 556
+    Width = 1212
+    Height = 20
+    AutoSize = False
+    Caption = '汇总：尚未载入文档'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clMaroon
+    Font.Height = -14
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object FCloseButton: TButton
+    Left = 1116
+    Top = 4
+    Width = 108
+    Height = 28
+    Caption = '关闭'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 0
+    OnClick = DoCloseClick
+  end
+  object FLoadButton: TButton
+    Left = 12
+    Top = 38
+    Width = 100
+    Height = 28
+    Caption = '载入长文'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 1
+    OnClick = DoLoadClick
+  end
+  object FBriefButton: TButton
+    Left = 120
+    Top = 38
+    Width = 100
+    Height = 28
+    Caption = '生成简报'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 2
+    OnClick = DoBriefClick
+  end
+  object FKeysButton: TButton
+    Left = 228
+    Top = 38
+    Width = 100
+    Height = 28
+    Caption = '关键词统计'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 3
+    OnClick = DoKeysClick
+  end
+  object FExportButton: TButton
+    Left = 336
+    Top = 38
+    Width = 100
+    Height = 28
+    Caption = '导出 CSV'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 4
+    OnClick = DoExportClick
+  end
+  object FRunAllButton: TButton
+    Left = 444
+    Top = 38
+    Width = 100
+    Height = 28
+    Caption = '全流程'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 5
+    OnClick = DoRunAllClick
+  end
+  object FListMemo: TMemo
+    Left = 12
+    Top = 94
+    Width = 470
+    Height = 300
+    Anchors = [akLeft, akTop]
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -14
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssBoth
+    TabOrder = 6
+    WordWrap = False
+  end
+  object FGrid: TStringGrid
+    Left = 496
+    Top = 94
+    Width = 728
+    Height = 300
+    Anchors = [akLeft, akTop, akRight]
+    ColCount = 8
+    DefaultRowHeight = 30
+    FixedCols = 0
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goRowSelect]
+    TabOrder = 7
+    OnSelectCell = DoGridSelect
+  end
+  object FDetailMemo: TMemo
+    Left = 12
+    Top = 424
+    Width = 1212
+    Height = 120
+    Anchors = [akLeft, akTop, akRight]
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -14
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssBoth
+    TabOrder = 8
+    WordWrap = False
+  end
+  object FInfoMemo: TMemo
+    Left = 12
+    Top = 576
+    Width = 1212
+    Height = 136
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 9
+    WordWrap = True
+  end
+end
