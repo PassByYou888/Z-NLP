@@ -1,0 +1,12 @@
+陈皓|6|硕士|Java,Spring Boot,MySQL,Redis,Kafka,支付,高并发,分布式事务|负责支付网关重构，峰值 12 万 TPS；主导分库分表和缓存击穿治理，带 4 人小组。
+王珂|6|本科|Java,Spring Boot,MySQL,Redis,Kafka,支付,高并发,分布式事务,风控|支付清结算平台六年，做过风控规则接入和分布式事务一致性。
+许安|5|本科|Java,Spring Boot,MySQL,Redis,Kafka,支付,高并发|支付回调与对账服务，QPS 3 万；Kafka 削峰，熟悉 Redis 集群。
+林悦|5|本科|Java,Spring Boot,MySQL,Redis,支付,高并发|支付收单和退款链路，主导过 Redis 缓存迁移；带过 2 名新人。
+赵敏|7|本科|Java,Spring Boot,Oracle,Redis,支付,风控|银行支付系统七年，做风控名单和限额；Oracle 为主，MySQL 项目经验较少。
+何静|4|硕士|Java,Spring Boot,MySQL,Redis,支付|支付产品后端，负责商户入网和结算；高并发经验一般。
+周宁|4|本科|Java,Spring Boot,MySQL,Redis,支付|支付订单服务，做过分库分表；大促保障经验有限。
+李晨|5|硕士|Java,Spring Boot,MySQL,Redis,Kafka,高并发|营销活动后端，Kafka 和 Redis 熟练；没有支付域经验。
+郑凯|8|大专|Java,Spring Boot,MySQL,Redis,支付,高并发|支付网关运维转开发，排障强；学历大专。
+冯雪|5|本科|Java,Spring Boot,MySQL,Redis,支付,高并发|支付对账与清结算，SQL 优化经验丰富；未做过 Kafka。
+唐宇|2|本科|Java,Spring Boot,MySQL,Redis|电商后端两年，支付模块只读参与；高并发经验不足。
+孙磊|3|本科|Java,Spring Boot,MySQL,支付|支付后台开发三年，Redis 只到会用；未做高并发。
