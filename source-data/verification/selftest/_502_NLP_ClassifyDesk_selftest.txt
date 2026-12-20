@@ -1,0 +1,21 @@
+﻿PASS  pipeline-ready  ready=True
+PASS  labeled-set-built  train=1200 test=400
+PASS  model-trained  fitted=True docs=1200 classes=2
+PASS  accuracy-above-floor  accuracy=0.7900
+PASS  refit-not-accumulating  idf_docs=1200->1200 accuracy=0.7900->0.7900
+PASS  classify-positive-sample  label=positive positive=-466.7702  negative=-489.4797
+PASS  classify-negative-sample  label=negative negative=-236.4811  positive=-247.3817
+PASS  classify-scores-both-classes  log scores: negative=-236.4811  positive=-247.3817
+PASS  similarity-self  cosine=1.000000 terms_left=36 terms_right=36
+PASS  similarity-distinct  cosine=0.027621 terms_left=36 terms_right=27
+PASS  report-visible-in-window  memo_lines=14
+
+CHECKS=11 PASS=11 FAIL=0
+TOTAL_FAIL=0
+result=PASS
+CHECKS_SOURCE=window
+csv=R:\Z-NLP\demo\Binary\_502_NLP_ClassifyDesk_classify.csv
+preview=R:\Z-NLP\demo\Binary\_502_NLP_ClassifyDesk_preview.png
+ui=R:\Z-NLP\demo\Binary\_502_NLP_ClassifyDesk_screen.png
+exe=R:\Z-NLP\demo\Binary\_502_NLP_ClassifyDesk.exe
+result=PASS
