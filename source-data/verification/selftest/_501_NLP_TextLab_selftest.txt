@@ -1,0 +1,20 @@
+﻿PASS  corpus_load  docs=400
+PASS  list_filled  items=400
+PASS  list_columns  cols=7
+PASS  segment_doc0  tokens=55
+PASS  keyword_doc0  生活 = 2.3878 / 杜拉 = 1.6650 / 自己的 = 1.5094 / 大一 = 1.2179 / 处于 = 1.0296 / 意义 = 1.0262
+PASS  sentiment_doc0  polarity=positive
+PASS  detail_filled  chars=1517
+PASS  filter_works  filtered=5/400
+PASS  delete_row  400->399
+PASS  clear_list  items=0
+PASS  reload_after_clear  items=400
+PASS  source_dir_recursive  docs=5
+PASS  source_single_file  docs=3
+PASS  source_built_in  docs=3
+PASS  csv_export  R:\Z-NLP\demo\Binary\_501_NLP_TextLab_result.csv
+PASS  csv_exists  R:\Z-NLP\demo\Binary\_501_NLP_TextLab_result.csv
+PASS  screenshot  R:\Z-NLP\demo\Binary\_501_NLP_TextLab_screen.png
+CHECKS=17 PASS=17 FAIL=0
+TOTAL_FAIL=0
+result=PASS
