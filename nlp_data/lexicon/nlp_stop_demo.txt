@@ -1,0 +1,18 @@
+# Minimal demo stop word list used by test_tokenizer; the full list is built by
+# the corpus tooling (see Z.NLP.Corpus).
+的
+了
+是
+我
+你
+他
+在
+和
+就
+不
+也
+这
+那
+个
+the
+over
