@@ -1,0 +1,445 @@
+object PolicyForm: TPolicyForm
+  Left = 180
+  Top = 100
+  BorderIcons = [biSystemMenu, biMinimize, biMaximize]
+  BorderStyle = bsSizeable
+  Caption = 'NLP 532 制度修订对照台'
+  ClientHeight = 820
+  ClientWidth = 1240
+  Color = 15790320
+  DoubleBuffered = True
+  Font.Charset = GB2312_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  Font.Style = []
+  KeyPreview = True
+  Position = poScreenCenter
+  OnClose = DoFormClose
+  OnKeyDown = DoFormKeyDown
+  OnResize = DoFormResize
+  PixelsPerInch = 96
+  TextHeight = 21
+  object FHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1240
+    Height = 56
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    OnMouseDown = DoHeaderMouseDown
+    object FTitle: TLabel
+      Left = 18
+      Top = 4
+      Width = 260
+      Height = 30
+      Caption = '制度修订对照台'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 2105376
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object FSub: TLabel
+      Left = 20
+      Top = 34
+      Width = 780
+      Height = 18
+      AutoSize = False
+      Caption = '用途：新旧两版逐条对齐 · 路径：重新对比 → 点条款 → 看旧文新文与证据 → 导出 CSV'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 6710886
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FHeaderStat: TLabel
+      Left = 820
+      Top = 19
+      Width = 280
+      Height = 18
+      Alignment = taRightJustify
+      Caption = '19 → 20 条 · 高 9 · 变更分 100'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 8421504
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FClose: TButton
+      Left = 1116
+      Top = 12
+      Width = 108
+      Height = 32
+      Caption = '退出'
+      TabOrder = 0
+      OnClick = DoCloseClick
+    end
+  end
+  object FCommand: TPanel
+    Left = 0
+    Top = 56
+    Width = 1240
+    Height = 48
+    BevelOuter = bvNone
+    Color = 16577273
+    ParentBackground = False
+    TabOrder = 1
+    object FCommandHint: TLabel
+      Left = 576
+      Top = 15
+      Width = 650
+      Height = 18
+      Caption = '三轮对齐：条号+标题 → 标题 → 条号；剩下的是新增与删除'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 6710886
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FReloadButton: TButton
+      Left = 12
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '重新载入'
+      TabOrder = 0
+      OnClick = DoReloadClick
+    end
+    object FRunAllButton: TButton
+      Left = 124
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '重新对比'
+      TabOrder = 1
+      OnClick = DoRunAllClick
+    end
+    object FOpenButton: TButton
+      Left = 236
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '打开新版'
+      TabOrder = 2
+      OnClick = DoOpenClick
+    end
+    object FApplyButton: TButton
+      Left = 348
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '套用关注词'
+      TabOrder = 3
+      OnClick = DoApplyClick
+    end
+    object FExportButton: TButton
+      Left = 460
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '导出 CSV'
+      TabOrder = 4
+      OnClick = DoExportClick
+    end
+  end
+  object FInputBand: TPanel
+    Left = 0
+    Top = 104
+    Width = 1240
+    Height = 84
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object FInputLabel: TLabel
+      Left = 14
+      Top = 6
+      Width = 760
+      Height = 18
+      Caption = '关注词（用 , 或 / 分隔；留空显示全部条款。只筛行，不改分）'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 6710886
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FInput: TMemo
+      Left = 14
+      Top = 26
+      Width = 1080
+      Height = 50
+      Font.Charset = GB2312_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      Lines.Strings = (
+        '报销, 审批')
+      ParentFont = False
+      ScrollBars = ssNone
+      TabOrder = 0
+      WordWrap = True
+    end
+    object FApplyInputButton: TButton
+      Left = 1104
+      Top = 28
+      Width = 120
+      Height = 30
+      Caption = '只看相关'
+      TabOrder = 1
+      OnClick = DoApplyInputClick
+    end
+  end
+  object FKpiBar: TPanel
+    Left = 0
+    Top = 188
+    Width = 1240
+    Height = 74
+    BevelOuter = bvNone
+    Color = 15790320
+    ParentBackground = False
+    TabOrder = 3
+    object FKpiCard0: TPanel
+      Left = 12
+      Top = 4
+      Width = 296
+      Height = 66
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 0
+      object FKpiVal0: TLabel
+        Left = 12
+        Top = 4
+        Width = 272
+        Height = 30
+        Caption = '条款  19 → 20'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 2105376
+        Font.Height = -19
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object FKpiNote0: TLabel
+        Left = 12
+        Top = 34
+        Width = 272
+        Height = 18
+        Caption = '旧版 → 新版'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 6710886
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+    object FKpiCard1: TPanel
+      Left = 316
+      Top = 4
+      Width = 296
+      Height = 66
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 1
+      object FKpiVal1: TLabel
+        Left = 12
+        Top = 4
+        Width = 272
+        Height = 30
+        Caption = '实质变化  15'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 2105376
+        Font.Height = -19
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object FKpiNote1: TLabel
+        Left = 12
+        Top = 34
+        Width = 272
+        Height = 18
+        Caption = '高 9 + 中 6'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 6710886
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+    object FKpiCard2: TPanel
+      Left = 620
+      Top = 4
+      Width = 296
+      Height = 66
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 2
+      object FKpiVal2: TLabel
+        Left = 12
+        Top = 4
+        Width = 272
+        Height = 30
+        Caption = '高风险  9'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 2105376
+        Font.Height = -19
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object FKpiNote2: TLabel
+        Left = 12
+        Top = 34
+        Width = 272
+        Height = 18
+        Caption = '新增 2 · 删除 1'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 6710886
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+    object FKpiCard3: TPanel
+      Left = 924
+      Top = 4
+      Width = 296
+      Height = 66
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 3
+      object FKpiVal3: TLabel
+        Left = 12
+        Top = 4
+        Width = 272
+        Height = 30
+        Caption = '变更分  100 / 100'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 2105376
+        Font.Height = -19
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object FKpiNote3: TLabel
+        Left = 12
+        Top = 34
+        Width = 272
+        Height = 18
+        Caption = '关注命中 21 / 总 21'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 6710886
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+  end
+  object FListCard: TPanel
+    Left = 12
+    Top = 262
+    Width = 682
+    Height = 520
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 4
+    object FListTitle: TLabel
+      Left = 12
+      Top = 8
+      Width = 380
+      Height = 22
+      Caption = '条款对照（按新版文档顺序；删除行标旧）'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object FList: TStringGrid
+      Left = 10
+      Top = 38
+      Width = 662
+      Height = 472
+      AlternateColor = 16250871
+      ColCount = 6
+      DefaultRowHeight = 26
+      FixedCols = 0
+      RowCount = 1
+      Font.Charset = GB2312_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRowSelect, goThumbTracking]
+      ParentFont = False
+      TabOrder = 0
+      OnClick = DoGridClick
+    end
+  end
+  object FDetailCard: TPanel
+    Left = 706
+    Top = 262
+    Width = 522
+    Height = 520
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 5
+    object FDetailTitle: TLabel
+      Left = 12
+      Top = 8
+      Width = 380
+      Height = 22
+      Caption = '旧文 / 新文 / 判定证据 / 术语增删'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object FDetail: TMemo
+      Left = 10
+      Top = 38
+      Width = 502
+      Height = 472
+      Font.Charset = GB2312_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+      ScrollBars = ssVertical
+      TabOrder = 0
+      WordWrap = True
+    end
+  end
+  object FStatus: TStatusBar
+    Left = 0
+    Top = 794
+    Width = 1240
+    Height = 26
+    Panels = <>
+    SimplePanel = True
+    SimpleText = '就绪'
+  end
+end
