@@ -1,0 +1,121 @@
+﻿source=_540_NLP_HazardDesk_data_hazards.csv
+hazards=24 major=11 overdue=10 closed=4
+groups=10 repeat=16 audit=2026-04-15
+r1 YH-4001 1号厂房 | 电气 | 逾期 | over=12 review=no | 逾期 12 天
+r2 YH-4002 1号厂房 | 电气 | 已闭环 | over=0 review=yes | 已闭环
+r3 YH-4003 仓库A | 消防 | 逾期 | over=9 review=yes | 逾期 9 天
+r4 YH-4004 仓库A | 消防 | 整改中 | over=0 review=yes | 整改中
+r5 YH-4005 化学品库 | 化学品 | 逾期 | over=10 review=yes | 逾期 10 天
+r6 YH-4006 化学品库 | 化学品 | 整改中 | over=0 review=yes | 重大待整改
+r7 YH-4007 冲压车间 | 机械 | 逾期 | over=9 review=no | 逾期 9 天
+r8 YH-4008 冲压车间 | 机械 | 已闭环 | over=0 review=yes | 已闭环
+r9 YH-4009 2号厂房 | 高处 | 逾期 | over=8 review=no | 逾期 8 天
+r10 YH-4010 2号厂房 | 高处 | 整改中 | over=0 review=no | 整改中
+r11 YH-4011 污水站 | 有限空间 | 逾期 | over=7 review=no | 逾期 7 天
+r12 YH-4012 污水站 | 有限空间 | 整改中 | over=0 review=yes | 重大待整改
+r13 YH-4013 包装线 | PPE | 已闭环 | over=0 review=no | 已闭环
+r14 YH-4014 包装线 | PPE | 整改中 | over=0 review=no | 整改中
+r15 YH-4015 3号厂房 | 电气 | 逾期 | over=9 review=no | 逾期 9 天
+r16 YH-4016 3号厂房 | 电气 | 整改中 | over=0 review=yes | 整改中
+r17 YH-4017 成品库 | 消防 | 逾期 | over=8 review=no | 逾期 8 天
+r18 YH-4018 成品库 | 机械 | 整改中 | over=0 review=no | 整改中
+r19 YH-4019 锅炉房 | 化学品 | 逾期 | over=8 review=no | 逾期 8 天
+r20 YH-4020 锅炉房 | 机械 | 整改中 | over=0 review=yes | 整改中
+r21 YH-4021 装卸区 | 高处 | 已闭环 | over=0 review=yes | 已闭环
+r22 YH-4022 装卸区 | 高处 | 整改中 | over=0 review=yes | 整改中
+r23 YH-4023 食堂 | 消防 | 逾期 | over=6 review=yes | 逾期 6 天
+r24 YH-4024 食堂 | 消防 | 整改中 | over=0 review=no | 整改中
+--- checks
+PASS  prepare  
+PASS  title  安全隐患上报分级台
+PASS  headline  把班组一句话上报，变成类型、等级、责任部门和整改期限；同位置同类型自动合并。
+PASS  audit.day  2026-04-15
+PASS  items.eight  8
+PASS  hazards.24  24 hazards, 24 rows
+PASS  columns.eight  8
+PASS  kpi.five  5
+PASS  bars.eight  8
+PASS  kpi.total  24 条
+PASS  kpi.major  11 条
+PASS  kpi.overdue  10 条
+PASS  kpi.groups  10 组
+PASS  kpi.rate  17%
+PASS  status.mix  overdue 10, active 10, closed 4
+PASS  counters  11/10/4
+PASS  closed.rate  17
+PASS  groups.ten  10
+PASS  repeatopen.sixteen  16
+PASS  classify.drift  12
+PASS  row.electrical  row=0
+PASS  row.electrical.overdue  12
+PASS  row.chemical  EHS
+PASS  row.machine  1天/04-06
+PASS  row.confined  有限空间
+PASS  row.ppe.closed  已闭环
+PASS  row.canteen  3天/04-16
+PASS  merge.same.site  YH-4003、YH-4004
+PASS  merge.type.split  1
+PASS  row.order  YH-4001 YH-4002 YH-4003 YH-4004 YH-4005 YH-4006 YH-4007 YH-4008 YH-4009 YH-4010 YH-4011 YH-4012 YH-4013 YH-4014 YH-4015 YH-4016 YH-4017 YH-4018 YH-4019 YH-4020 YH-4021 YH-4022 YH-4023 YH-4024
+PASS  detail.sections  seven sections
+PASS  detail.keywords  keywords listed
+PASS  detail.deadline  due date printed
+PASS  detail.overdue.days  age printed
+PASS  detail.advice.type  advice follows type
+PASS  detail.review.line  drift is surfaced
+PASS  detail.review.values  keyword verdict quoted
+PASS  csv.write  已写入 24 行 × 8 列
+PASS  csv.file  _540_NLP_HazardDesk_hazardcheck.csv
+PASS  csv.header.8  8
+PASS  csv.rows.25  25
+PASS  csv.fields.8.every.row  no stray delimiter
+PASS  csv.order.matches.grid  YH-4001,1号厂房,电气,重大,设备部,1天/04-03,逾期,配电柜内电线裸露，柜门…
+PASS  deterministic  two runs agree
+PASS  filter.type  4 rows, major 2
+PASS  filter.overdue  10 rows
+PASS  filter.major  11
+PASS  filter.site  2
+PASS  filter.owner  5
+PASS  filter.and  2
+PASS  filter.id  1
+PASS  filter.empty.result  0
+PASS  filter.reset  24 rows
+PASS  swap.reloads  3 hazards
+PASS  swap.counters  1/1/1
+PASS  swap.rate  33
+PASS  swap.overdue.age  4
+PASS  swap.no.group  groups 0
+PASS  reset.after.swap  24 hazards, overdue 10
+PASS  ui.grid.rows  25 vs 24
+PASS  ui.grid.cols  8
+PASS  ui.rows.readable  24
+PASS  ui.rows.visible  20 rows at 24 px
+PASS  ui.grid.header  编号
+PASS  ui.kpi.cards.five  已闭环率  17%
+PASS  ui.buttons.wired  7 handlers
+PASS  ui.handlers.distinct  reload/run/export differ
+PASS  ui.header.drag  header drags window
+PASS  ui.sub.fits  用途：隐患上报逐条分级 · 路径：重新分级 → 点隐患 → 看判定依据与整改建议 → 导出 CSV
+PASS  ui.hint.fits  七类隐患 · 关键词判级 · 同位置同类型自动合并
+PASS  bars.sum  24
+PASS  bars.shape  eight bars scaled to the largest type
+PASS  bars.mix  4/5/3/4/4/2/2/0
+PASS  ui.grid.filled  配电柜内电线裸露，柜门…
+PASS  ui.select.moves.detail  sel=5
+PASS  ui.select.second  sel=1
+PASS  ui.memo.readonly  wrapped, read only
+PASS  ui.detail.bars.match.need  bar on exactly when text overflows
+PASS  ui.detail.first.screen.advice  22 lines to 【整改建议】 in 529 px
+PASS  ui.detail.at.top  0
+PASS  ui.cells.fit.columns  
+PASS  ui.columns.fit.or.scroll  697<=701 need=544
+PASS  ui.columns.min.width  57
+PASS  ui.list.inside.card  732<=742
+PASS  ui.detail.inside.card  452<=462
+PASS  ui.card.inside.form  1228<=1240
+PASS  ui.cells.fit.min  
+PASS  ui.rows.readable.min  24
+PASS  ui.detail.min.reachable  980x620: 35 lines = 700 px vs 300 px
+
+CHECKS=89 PASS=89 FAIL=0
+TOTAL_FAIL=0
+result=PASS
