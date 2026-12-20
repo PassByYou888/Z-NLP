@@ -1,0 +1,9 @@
+# Demo domain lexicon: compound terms the generic dictionary lacks.
+量子加密通信
+芯片制造
+光刻设备
+半导体器件
+人工智能
+机器学习
+通信安全
+制造工艺
