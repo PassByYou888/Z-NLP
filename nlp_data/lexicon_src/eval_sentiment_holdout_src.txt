@@ -1,0 +1,55 @@
+# held-out evaluation set.  Written AFTER the lexicon rounds were finished and
+# never used while tuning, so the accuracy it produces is an honest estimate of
+# generalisation rather than a fit to the dev set.  Same format as the dev set:
+# label|aspect|sentence.
+#
+# Deliberately mixes in wording the extension does not contain (工程师、柜员、
+# 网点经理、装车、返修单) so that the number reflects transfer, not recall of
+# the words that were just added.
+
+pos|SERVICE|工程师当天就带着工具上门，问题一次修好
+pos|SERVICE|柜员办理很快，还主动提醒我注意事项
+pos|SERVICE|网点经理态度很好，全程陪着我办完
+pos|SERVICE|报修后两个小时就有人联系，响应算快
+pos|SERVICE|师傅检查得很细，把线路重新整理了一遍
+pos|LOGISTICS|装车很规范，货物到站没有磕碰
+pos|LOGISTICS|清关只用了半天，比预期顺利
+pos|LOGISTICS|配送员提前约了时间，到达很准时
+pos|LOGISTICS|包裹包装结实，一路完好
+pos|PRICE|这次账单和上月一致，没有多扣
+pos|PRICE|续费价格比原来低，优惠也给了
+pos|PRICE|退的钱三天内到账，处理很干脆
+pos|QUALITY|这批货做工细致，边角处理得很好
+pos|QUALITY|用了一个月没有故障，运行很稳
+pos|TONE|服务确实到位，值得表扬
+pos|GENERIC|这次体验比上次好很多，会再来
+pos|RISK|材料一次交齐，审核顺利通过
+
+neg|SERVICE|工程师来了两次都没找到原因，还让我自己拆机
+neg|SERVICE|柜员一直让我去别的窗口问，没人愿意接手
+neg|SERVICE|网点经理当面答应，回头完全不认
+neg|SERVICE|报修提交一周，工单一直挂着没人动
+neg|SERVICE|师傅拆开看了一眼就说修不了，转身走了
+neg|LOGISTICS|装车时被压在最下面，到货箱子变形
+neg|LOGISTICS|清关卡在查验环节，十天没有进展
+neg|LOGISTICS|配送员把包裹扔在门口，没有通知
+neg|LOGISTICS|包装只有一层薄膜，拆开就散
+neg|PRICE|账单比上月多出一大截，明细也查不到
+neg|PRICE|续费时价格悄悄涨了，事先没说明
+neg|PRICE|退款一直卡在审核，问了三次都没结果
+neg|QUALITY|这批货边角毛糙，手感很差
+neg|QUALITY|用了两周开始异响，返修单都开了
+neg|TONE|实在没办法接受这种处理方式
+neg|GENERIC|这次比上次还差，不会再来了
+neg|RISK|提交的材料前后不一致，被要求重新补
+
+neu|GENERIC|工程师会在明天上午到现场
+neu|GENERIC|柜员的工作时间是九点到五点
+neu|GENERIC|装车安排在下午两点
+neu|GENERIC|清关需要提供装箱单和发票
+neu|GENERIC|配送范围覆盖本市全部区县
+neu|GENERIC|账单明细可在营业厅打印
+neu|GENERIC|续费价格为每月一百元
+neu|GENERIC|返修单编号已经生成
+neu|GENERIC|材料清单附在申请表后面
+neu|GENERIC|审核结果将在十个工作日内通知
