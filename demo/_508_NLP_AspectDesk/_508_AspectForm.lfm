@@ -1,0 +1,262 @@
+object AspectForm: TAspectForm
+  Left = 60
+  Top = 40
+  Caption = 'NLP 508 分面情感工作台：把一条评论拆到物流 / 服务 / 质量 / 价格 / 包装 / 售后六个方面分别打分'
+  ClientHeight = 720
+  ClientWidth = 1240
+  Color = clWhite
+  Constraints.MinHeight = 700
+  Constraints.MinWidth = 1240
+  Font.Charset = GB2312_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  OnClose = DoFormClose
+  Position = poScreenCenter
+  object FTitleLabel: TLabel
+    Left = 12
+    Top = 0
+    Width = 1100
+    Height = 22
+    AutoSize = False
+    Caption = 'NLP 508 分面情感工作台 - 一条评论拆成六维打分，每一维都拿原句当证据'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clNavy
+    Font.Height = -17
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object FHeadline: TLabel
+    Left = 12
+    Top = 24
+    Width = 1100
+    Height = 18
+    AutoSize = False
+    Caption = '用途：物流 / 服务 / 质量 / 价格 / 包装 / 售后 逐维打分 · 路径：生成评论 → 分面打分 → 逐句明细 → 导出 CSV'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clGray
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FStatusLabel: TLabel
+    Left = 556
+    Top = 50
+    Width = 550
+    Height = 20
+    Alignment = taRightJustify
+    AutoSize = False
+    Caption = '就绪'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clTeal
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FListLabel: TLabel
+    Left = 12
+    Top = 74
+    Width = 470
+    Height = 18
+    AutoSize = False
+    Caption = '评论清单：一行一条（点行看逐句判定）'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clBlack
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FAspectLabel: TLabel
+    Left = 496
+    Top = 74
+    Width = 732
+    Height = 18
+    AutoSize = False
+    Caption = '六维记分卡：句数 / 正面 / 负面 / 中性 / 均分 / 负面占比 / 结论 / 最强证据句'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clBlack
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FDetailLabel: TLabel
+    Left = 12
+    Top = 348
+    Width = 1216
+    Height = 18
+    AutoSize = False
+    Caption = '逐句明细：选中评论的每一句 —— 维度 / 引擎极性 / 分数 / 命中词 / 生成器真值（[OK] 正确，[X ] 错误）'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clBlack
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FSummaryLabel: TLabel
+    Left = 12
+    Top = 552
+    Width = 1216
+    Height = 20
+    AutoSize = False
+    Caption = '汇总：尚未生成评论'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clMaroon
+    Font.Height = -14
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object FCloseButton: TButton
+    Left = 1116
+    Top = 4
+    Width = 108
+    Height = 28
+    Anchors = [akTop, akRight]
+    Caption = '关闭'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 0
+    OnClick = DoCloseClick
+  end
+  object FGenButton: TButton
+    Left = 12
+    Top = 46
+    Width = 100
+    Height = 28
+    Caption = '生成评论'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 1
+    OnClick = DoGenClick
+  end
+  object FScoreButton: TButton
+    Left = 120
+    Top = 46
+    Width = 100
+    Height = 28
+    Caption = '分面打分'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 2
+    OnClick = DoScoreClick
+  end
+  object FEvidenceButton: TButton
+    Left = 228
+    Top = 46
+    Width = 100
+    Height = 28
+    Caption = '逐句明细'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 3
+    OnClick = DoEvidenceClick
+  end
+  object FExportButton: TButton
+    Left = 336
+    Top = 46
+    Width = 100
+    Height = 28
+    Caption = '导出 CSV'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 4
+    OnClick = DoExportClick
+  end
+  object FRunAllButton: TButton
+    Left = 444
+    Top = 46
+    Width = 100
+    Height = 28
+    Caption = '全流程'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 5
+    OnClick = DoRunAllClick
+  end
+  object FListMemo: TMemo
+    Left = 12
+    Top = 94
+    Width = 470
+    Height = 246
+    Anchors = [akLeft, akTop]
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -14
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssBoth
+    TabOrder = 6
+    WordWrap = False
+  end
+  object FGrid: TStringGrid
+    Left = 496
+    Top = 94
+    Width = 732
+    Height = 246
+    Anchors = [akLeft, akTop, akRight]
+    ColCount = 9
+    DefaultRowHeight = 28
+    FixedCols = 0
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goRowSelect]
+    TabOrder = 7
+    OnSelectCell = DoGridSelect
+  end
+  object FDetailMemo: TMemo
+    Left = 12
+    Top = 366
+    Width = 1216
+    Height = 180
+    Anchors = [akLeft, akTop, akRight]
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -14
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssBoth
+    TabOrder = 8
+    WordWrap = True
+  end
+  object FInfoMemo: TMemo
+    Left = 12
+    Top = 574
+    Width = 1216
+    Height = 140
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 9
+    WordWrap = True
+  end
+end
