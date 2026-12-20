@@ -1,0 +1,76 @@
+﻿PASS  crc-known  CBF43926
+PASS  crc-empty  00000000
+PASS  ratio-half  50
+PASS  ratio-zero  0
+PASS  bytes-text-kb  2.0 KB
+PASS  kind-built  本次造出包并写入 exe 同目录
+PASS  kind-loaded  命中已有包文件，没有重建
+PASS  build-kind  本次造出包并写入 exe 同目录
+PASS  build-file  _589_NLP_PackDesk_tables.pack
+PASS  build-pack-bytes  1505
+PASS  build-raw-bytes  1728
+PASS  build-shrinks  1505 < 1728
+PASS  build-ratio  87
+PASS  build-header  196
+PASS  build-tables  6
+PASS  build-crc-pass  6
+PASS  build-crc-fail  0
+PASS  build-head-ok  header readable
+PASS  build-got-pack  pack accepted
+PASS  t0-name  停用词
+PASS  t0-rows  39
+PASS  t1-name  词频表
+PASS  t1-rows  82
+PASS  t2-name  领域词表
+PASS  t2-rows  6
+PASS  t3-name  IDF 表
+PASS  t4-name  情感词表
+PASS  t5-name  否定程度词
+PASS  t5-grows  62 > 58
+PASS  s0-tokens  8
+PASS  s0-token-text  餐厅 / 菜品 / 新鲜 / 服务态度 / 特别 / 好 / 上菜 / 慢
+PASS  s0-domain-merge  domain term kept whole
+PASS  s0-stopword-gone  stop word removed
+PASS  s0-score  1.400
+PASS  s0-polarity  褒
+PASS  s0-keywords  8
+PASS  s0-kw-first  新鲜  上菜  慢  菜品  餐厅  好  服务态度  特别
+PASS  s0-ready  sentence pass ran
+PASS  s0-grid-rows  7
+PASS  s0-grid-cell  词频表
+PASS  s0-kpi-pack  包体积 1.5 KB
+PASS  s0-kpi-ratio  压缩 87%
+PASS  s0-kpi-crc  校验 6/6
+PASS  s0-status  包自检通过：6 张表 / 6 个 CRC，包 1.5 KB 对原始 1.7 KB（87%），这句分出 8 个词，褒贬 褒
+PASS  rerun-kind  命中已有包文件，没有重建
+PASS  rerun-no-build  0
+PASS  rerun-crc  6
+PASS  rerun-tokens  8
+PASS  s1-polarity  贬
+PASS  s1-score-negative  -1.200
+PASS  s2-negation  菜品 / 不 / 新鲜 / 味道一般 / 不 / 过 / 环境 / 安 / 静 / 价格 / 便宜 / 算 / 值得
+PASS  s2-negation-flip  negation flipped the sign
+PASS  s2-polarity  褒
+PASS  s3-empty-tokens  0
+PASS  s3-empty-status  包自检通过（6 张表 / 6 个 CRC），但这句话分不出词：命中已有包文件，没有重建 · 缓存落点：包的当前位置
+PASS  s3-pack-still-ok  6
+PASS  tamper-built  本次造出包并写入 exe 同目录
+PASS  tamper-caught  fail=0 kind=本次造出包并写入 exe 同目录
+PASS  tamper-recovered  usable again after the rebuild
+PASS  tamper-rebuilt-log  rebuild named in the trace
+PASS  detail-selected  row 3 named
+PASS  detail-purpose  purpose shown
+PASS  detail-header  header bytes shown
+PASS  detail-notes  notes present
+PASS  detail-trace  trace present
+PASS  detail-selected-bytes  row 3 packed bytes
+PASS  export-csv  export.csv
+PASS  export-txt  export.txt
+PASS  export-csv-head  csv header
+PASS  export-csv-row  table row
+PASS  export-txt-crc  crc recorded
+PASS  export-txt-tokens  tokens recorded
+
+CHECKS=72 PASS=72 FAIL=0
+TOTAL_FAIL=0
+result=PASS
