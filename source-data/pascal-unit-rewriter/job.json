@@ -1,0 +1,11 @@
+{
+  "schema": "pascal-unit-rewrite/v1",
+  "name": "Z-NLP release (namespace kept as Z.*)",
+  "description": "Z-NLP 发布轮：人类未指定新的命名空间前缀，按知识库铁律 6（命名权归人类）保持母体 Z.NLP.* / Z.GBK.* / Z.* 原名，不自行发明前缀。本任务单是空规则模型：units/symbols/custom 均为空，用于留档本轮未发生改名，并验证 PRP 在空规则下对发布树零改动。",
+  "source_dir": "R:\\Z-NLP",
+  "workspace_output": "D:\\Temp\\znlp_scb\\prp\\Z-NLP.OX2",
+  "model_output": "D:\\Temp\\znlp_scb\\prp\\Z-NLP_Model.OX2",
+  "units": [],
+  "symbols": [],
+  "custom": []
+}
