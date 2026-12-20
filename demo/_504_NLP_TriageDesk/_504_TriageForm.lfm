@@ -1,0 +1,210 @@
+﻿object TriageForm: TTriageForm
+  Left = 0
+  Top = 0
+  Caption = 'NLP 504 舆情情绪分诊台：词表给解释，分类给判决'
+  ClientHeight = 728
+  ClientWidth = 1240
+  Color = clBtnFace
+  Constraints.MinHeight = 680
+  Constraints.MinWidth = 1100
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  Scaled = False
+  OnClose = DoFormClose
+  PixelsPerInch = 96
+  TextHeight = 20
+  object FTitleLabel: TLabel
+    Left = 12
+    Top = 2
+    Width = 1000
+    Height = 22
+    Anchors = [akLeft, akTop]
+    AutoSize = False
+    Caption = 'NLP 504 舆情情绪分诊台 - 训练分类器、批量分诊评论，词表命中 + 分类判决 + 一致率'
+    Layout = tlCenter
+  end
+  object FHeadline: TLabel
+    Left = 12
+    Top = 26
+    Width = 900
+    Height = 20
+    Anchors = [akLeft, akTop]
+    AutoSize = False
+    Caption = '用途：训练分类器批量分诊并算一致率 · 路径：训练模型 → 批量分诊 → 点任一条看理由'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    Layout = tlCenter
+    Transparent = True
+  end
+  object FStatusLabel: TLabel
+    Left = 540
+    Top = 51
+    Width = 560
+    Height = 20
+    Anchors = [akLeft, akTop]
+    AutoSize = False
+    Caption = '就绪'
+  end
+  object FInputLabel: TLabel
+    Left = 12
+    Top = 82
+    Width = 460
+    Height = 20
+    Caption = '待分诊文本：一行一条，可直接粘贴自己的评论'
+  end
+  object FGridLabel: TLabel
+    Left = 496
+    Top = 82
+    Width = 720
+    Height = 20
+    Caption = '分诊结果：词表情绪 / 分类判断 / 置信度 / 队列 / 关键词'
+  end
+  object FSummaryLabel: TLabel
+    Left = 12
+    Top = 444
+    Width = 1212
+    Height = 20
+    Anchors = [akLeft, akTop, akRight]
+    AutoSize = False
+    Caption = '汇总：尚未训练、尚未分诊'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object FCloseButton: TButton
+    Left = 1116
+    Top = 6
+    Width = 108
+    Height = 30
+    Anchors = [akTop, akRight]
+    Caption = '关闭'
+    TabOrder = 7
+    OnClick = DoCloseClick
+  end
+  object FTrainButton: TButton
+    Left = 12
+    Top = 43
+    Width = 96
+    Height = 30
+    Caption = '训练模型'
+    TabOrder = 2
+    OnClick = DoTrainClick
+  end
+  object FSampleButton: TButton
+    Left = 116
+    Top = 43
+    Width = 96
+    Height = 30
+    Caption = '载入示例'
+    TabOrder = 3
+    OnClick = DoSampleClick
+  end
+  object FBatchButton: TButton
+    Left = 220
+    Top = 43
+    Width = 96
+    Height = 30
+    Caption = '批量分诊'
+    TabOrder = 4
+    OnClick = DoBatchClick
+  end
+  object FExportButton: TButton
+    Left = 324
+    Top = 43
+    Width = 96
+    Height = 30
+    Caption = '导出 CSV'
+    TabOrder = 5
+    OnClick = DoExportClick
+  end
+  object FRunAllButton: TButton
+    Left = 428
+    Top = 43
+    Width = 96
+    Height = 30
+    Caption = '全流程'
+    TabOrder = 6
+    OnClick = DoRunAllClick
+  end
+  object FInputMemo: TMemo
+    Left = 12
+    Top = 104
+    Width = 470
+    Height = 330
+    Anchors = [akLeft, akTop]
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    ScrollBars = ssVertical
+    TabOrder = 0
+    WordWrap = True
+  end
+  object FGrid: TStringGrid
+    Left = 496
+    Top = 104
+    Width = 728
+    Height = 330
+    Anchors = [akLeft, akTop, akRight]
+    ColCount = 9
+    DefaultRowHeight = 30
+    FixedCols = 0
+    RowCount = 2
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRowSelect]
+    TabOrder = 1
+    ColWidths = (
+      40
+      56
+      58
+      46
+      56
+      46
+      46
+      130
+      250)
+  end
+  object FInfoMemo: TMemo
+    Left = 12
+    Top = 470
+    Width = 1212
+    Height = 236
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 8
+    WordWrap = True
+    Lines.Strings = (
+      'Demo 504 - 一个可以自己验收的舆情情绪分诊台：训练分类器、批量分诊评论，两套引擎的结论并排看。'
+      '「训练模型」用 clean_sentiment_pos / neg 的前 600 条各训练一个类别（好评 / 差评），再把 demo 自带的 corpus\inquiry_lines.txt 前 90 条训练成第三类「咨询」。'
+      '    为什么要有第三类：只有好评 / 差评两个类时，「我的包裹到哪了」无处可去，只能被判成差评——这类咨询在真实工单里占大头，必须单独一类。'
+      '    先验修正：类不平衡时库默认按文档频率算先验（Ln(600/90)=1.9 nat），小类会被压死；本 demo 打开 TNLP_Bayes.UniformPrior，判决只看似然。'
+      '    留出集：pos/neg 各取训练段之后的 100 条，加咨询段之后的 20 条，共 220 条一次都没进过模型，准确率当场算出来并写进汇总行——这不是自评。'
+      '「载入示例」从留出区等间隔抽 20 条好评 + 20 条差评，再补 5 条中性咨询（发票、物流、改地址、客服时间），所以窗口里的样本分类器一次都没见过。'
+      '「批量分诊」每行做分词、取前 3 个关键词、算词表情绪（learned_sentiment，按命中词数归一，避免长文本占便宜），再给分类判决与置信度（多类 log 概率的 softmax 间距）。'
+      '    队列规则：差评且置信度 >= 0.70 -> 高危；差评但更犹豫 -> 关注；咨询 -> 咨询；好评且置信度高 -> 好评；其余 -> 中性。'
+      '    词表与分类的「一致」只在两者指向同一极时才算一致，任一侧为中性都不算同意——汇总行里的「一致率」就是这个比值。'
+      '「导出 CSV」把整批结果写到 exe 同目录的 <exe>_triage.csv（UTF-8 带 BOM，Excel 直接可读）。'
+      '「全流程」= 训练模型 -> 载入示例 -> 批量分诊 -> 导出 CSV。'
+      '自动化：--selftest 写出 selftest.txt / screen.png / preview.png；--clicks 真实按下五个按钮并写 clicks.png、clicks.txt；--shot=<文件> 只截图；三种模式写完自动退出。'
+      '关闭方式：右下角「关闭」、窗口右上角 X、或 Alt+F4。数据取 exe 同目录的 nlp_data，程序不写死任何盘符。')
+  end
+end
