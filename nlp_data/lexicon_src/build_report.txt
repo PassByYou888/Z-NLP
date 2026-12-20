@@ -1,0 +1,27 @@
+# build_lex_ext at 2026-11-30 23:42:41
+  sentiment line 526: duplicate of line 124 (压坏)
+  sentiment line 541: duplicate of line 162 (虚高)
+  sentiment line 616: duplicate of line 216 (超出范围)
+  sentiment line 617: unknown aspect ENV
+  sentiment line 621: duplicate of line 374 (一塌糊涂)
+# sentiment: accepted 580, rejected 5
+# sentiment hygiene: zeroed 542 inherited entries (438 single-character)
+  modifier line 13: duplicate of line 12 (并没有)
+# modifier: accepted 79, rejected 1
+# domain: accepted 379, rejected 0
+    BUILD: 39
+    CAIJING: 27
+    EDU: 27
+    ENV: 22
+    GOV: 52
+    IT: 28
+    LAW: 30
+    LOGISTICS: 32
+    MEDICAL: 32
+    POWER: 42
+    TELECOM: 48
+# freq_ext: 1577 words (union of the three tables)
+# eval_sentiment: 115 labelled sentences, issues 0
+# eval_domain: 88 labelled sentences, issues 0
+# eval_sentiment_holdout: 44 labelled sentences, issues 0
+# written: sentiment_ext.txt modifier_ext.txt domain_ext.txt freq_ext.txt eval_sentiment.txt eval_sentiment_holdout.txt eval_domain.txt
