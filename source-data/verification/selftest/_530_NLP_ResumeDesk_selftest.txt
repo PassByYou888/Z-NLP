@@ -1,0 +1,77 @@
+﻿jd=高级 Java 后端工程师（支付方向）
+must=6 plus=3 candidates=12
+recommend=4 full=6 gap=6 max=90.39 avgmust=0.889
+r1 王珂 6 年 本科 90.4 推荐面试
+r2 陈皓 6 年 硕士 86.3 推荐面试
+r3 许安 5 年 本科 80.1 推荐面试
+r4 冯雪 5 年 本科 78.2 推荐面试
+r5 林悦 5 年 本科 77.1 待定
+r6 李晨 5 年 硕士 72.7 待定
+r7 赵敏 7 年 本科 72.3 待定
+r8 郑凯 8 年 大专 71.1 待定
+r9 何静 4 年 硕士 66.4 待定
+r10 周宁 4 年 本科 66.0 待定
+r11 孙磊 3 年 本科 53.7 不匹配
+r12 唐宇 2 年 本科 49.8 不匹配
+--- checks
+PASS  prepare  
+PASS  jd.title  高级 Java 后端工程师（支付方向）
+PASS  jd.must.six  6
+PASS  jd.plus.three  3
+PASS  candidates.twelve  12
+PASS  rows.match.candidates  12
+FAIL  source.file  R:\Z-NLP\nlp_data\corpus\resume_demo\resumes.txt
+PASS  columns.eight  8
+PASS  scores.sorted  descending by score
+PASS  score.range  every score inside 0..100
+PASS  decision.bands  threshold 78 / 65 respected per row
+PASS  cosine.signal  
+PASS  top.has.decomposition  
+PASS  top.recommended  王珂 推荐面试
+PASS  top.full.must  6/6
+PASS  recommend.pool  4
+PASS  gap.visible  6
+PASS  full.must.count  6
+PASS  ratio.bounds  0.889
+PASS  negative.context.redis  4/6
+PASS  negative.context.detail  
+PASS  negative.context.plus  0/3
+PASS  kpi.four  4
+PASS  kpi.max.matches  90.4
+PASS  bars.top.six  6
+PASS  csv.write  12 rows
+PASS  csv.header.14  14
+PASS  csv.rows.13  13
+PASS  csv.fields.14.every.row  no stray delimiter from escaping
+PASS  csv.order.matches.grid  "1","王珂","6","本科","90.39","0.3596","6","6","3","3","","推荐面试","Java,Spring Boot,MySQL,Redis,Kafka,支付,高并发,分布式事务,风控","支付清结算平台六年，做过风控规则接入和分布式事务一致性。"
+PASS  deterministic  two runs agree
+PASS  custom.must.three  3
+PASS  custom.ranked  12
+PASS  custom.top.three.of.three  3/3
+PASS  custom.recommend.pool  6
+PASS  ui.grid.rows  13 vs 12
+PASS  ui.rows.fit.height  12*27+30 <= 360
+PASS  ui.grid.header  结论
+PASS  ui.kpi.labels  候选人数  12
+PASS  ui.kpi.detail.rows  候选人数  12
+PASS  ui.buttons.wired  7 handlers
+PASS  ui.handlers.distinct  reload/run/export differ
+PASS  ui.header.drag  header drags window
+PASS  ui.sub.fits  用途：同一 JD 比十二份简历 · 路径：运行分析 → 点姓名 → 右侧看拆解 → 导出 CSV
+PASS  ui.hint.fits  先载入，再分析；改必备条件后点「应用输入」
+PASS  ui.grid.filled  王珂
+PASS  ui.select.moves.detail  sel=4
+PASS  ui.select.second  sel=2
+PASS  ui.memo.readonly  wrapped, read only
+PASS  ui.detail.sections  score block present
+PASS  ui.detail.fits  12 lines = 240 px vs 360 px of memo
+PASS  ui.detail.fits.min  980x620: 14 lines = 280 px vs 292 px
+PASS  ui.rows.fit.min  rowH=22 h=292
+PASS  ui.columns.fit  sum<=681
+PASS  ui.list.inside.card  695<=705
+PASS  ui.detail.inside.card  489<=499
+PASS  ui.card.inside.form  1228<=1240
+
+CHECKS=57 PASS=56 FAIL=1
+TOTAL_FAIL=1
+result=FAIL
