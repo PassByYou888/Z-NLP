@@ -1,0 +1,277 @@
+object PackDeskForm: TPackDeskForm
+  Left = 240
+  Top = 120
+  Caption = '_589 NLP Pack Desk - 数据打包自检台'
+  ClientHeight = 800
+  ClientWidth = 1240
+  Color = 16316664
+  Constraints.MinHeight = 620
+  Constraints.MinWidth = 980
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  OnCreate = FormCreate
+  OnResize = FormResize
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  Position = poScreenCenter
+  Scaled = False
+  object PHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1240
+    Height = 56
+    Align = alNone
+    BevelOuter = bvNone
+    Color = 2960685
+    ParentBackground = False
+    TabOrder = 0
+    object LTitle: TLabel
+      Left = 16
+      Top = 8
+      Width = 200
+      Height = 28
+      Caption = '数据打包自检台'
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object LSub: TLabel
+      Left = 16
+      Top = 36
+      Width = 700
+      Height = 17
+      Caption = '用途：六张表打成 zlib 包放 exe 同目录，再读回来逐块核对 CRC，最后用解出来的表跑一句话。'
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object LHeaderState: TLabel
+      Left = 900
+      Top = 18
+      Width = 220
+      Height = 20
+      Alignment = taRightJustify
+      Caption = '包 → 校验 → 分词'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object PCommand: TPanel
+    Left = 0
+    Top = 56
+    Width = 1240
+    Height = 46
+    Align = alNone
+    BevelOuter = bvNone
+    Color = 15790320
+    ParentBackground = False
+    TabOrder = 1
+    object BtnRebuild: TButton
+      Left = 12
+      Top = 7
+      Width = 104
+      Height = 32
+      Caption = '重建包'
+      TabOrder = 0
+      OnClick = BtnRebuildClick
+    end
+    object BtnRun: TButton
+      Left = 124
+      Top = 7
+      Width = 104
+      Height = 32
+      Caption = '重跑'
+      TabOrder = 1
+      OnClick = BtnRunClick
+    end
+    object BtnSample: TButton
+      Left = 236
+      Top = 7
+      Width = 104
+      Height = 32
+      Caption = '换一句'
+      TabOrder = 2
+      OnClick = BtnSampleClick
+    end
+    object BtnExport: TButton
+      Left = 348
+      Top = 7
+      Width = 104
+      Height = 32
+      Caption = '导出'
+      TabOrder = 3
+      OnClick = BtnExportClick
+    end
+    object BtnExit: TButton
+      Left = 1134
+      Top = 7
+      Width = 90
+      Height = 32
+      Caption = '退出'
+      TabOrder = 4
+      OnClick = BtnExitClick
+    end
+    object LCommandHint: TLabel
+      Left = 470
+      Top = 15
+      Width = 420
+      Height = 20
+      Alignment = taRightJustify
+      Caption = '重建包 → 看每张表的原始与包内字节 → 选表看明细'
+      Font.Height = -14
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+  object PInput: TPanel
+    Left = 0
+    Top = 102
+    Width = 1240
+    Height = 84
+    Align = alNone
+    BevelOuter = bvNone
+    TabOrder = 2
+    object LInputCaption: TLabel
+      Left = 14
+      Top = 4
+      Width = 620
+      Height = 20
+      Caption = '要分析的句子：换一句再点"重跑"，分词 / 关键词 / 褒贬都会跟着变'
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object MemoInput: TMemo
+      Left = 14
+      Top = 26
+      Width = 1212
+      Height = 52
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+      ScrollBars = ssVertical
+      TabOrder = 0
+      WordWrap = True
+    end
+  end
+  object PBody: TPanel
+    Left = 0
+    Top = 186
+    Width = 1240
+    Height = 548
+    Align = alNone
+    BevelOuter = bvNone
+    TabOrder = 3
+    object GridTable: TStringGrid
+      Left = 0
+      Top = 0
+      Width = 690
+      Height = 548
+      ColCount = 5
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goRowSelect]
+      RowCount = 2
+      TabOrder = 0
+      OnSelectCell = GridTableSelectCell
+    end
+    object MemoDetail: TMemo
+      Left = 696
+      Top = 0
+      Width = 544
+      Height = 548
+      Font.Height = -16
+      Font.Name = 'Consolas'
+      ParentFont = False
+      ScrollBars = ssAutoBoth
+      TabOrder = 1
+      WordWrap = False
+    end
+  end
+  object PKpi: TPanel
+    Left = 0
+    Top = 734
+    Width = 1240
+    Height = 44
+    Align = alNone
+    BevelOuter = bvNone
+    Color = 15790320
+    ParentBackground = False
+    TabOrder = 4
+    object LKpiPack: TLabel
+      Left = 16
+      Top = 12
+      Width = 140
+      Height = 20
+      Caption = '包体积 —'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object LKpiHead: TLabel
+      Left = 260
+      Top = 12
+      Width = 120
+      Height = 20
+      Caption = '头部 —'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object LKpiPayload: TLabel
+      Left = 504
+      Top = 12
+      Width = 140
+      Height = 20
+      Caption = '载荷 —'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+    object LKpiRatio: TLabel
+      Left = 748
+      Top = 12
+      Width = 120
+      Height = 20
+      Caption = '压缩 —'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object LKpiCrc: TLabel
+      Left = 992
+      Top = 12
+      Width = 120
+      Height = 20
+      Caption = '校验 —'
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+  end
+  object PStatus: TPanel
+    Left = 0
+    Top = 778
+    Width = 1240
+    Height = 22
+    Align = alNone
+    BevelOuter = bvNone
+    Color = 16448250
+    ParentBackground = False
+    TabOrder = 5
+    object LStatus: TLabel
+      Left = 10
+      Top = 2
+      Width = 1210
+      Height = 18
+      AutoSize = False
+      Caption = '就绪'
+      Font.Height = -14
+      Font.Name = 'Microsoft YaHei UI'
+      ParentFont = False
+    end
+  end
+end
