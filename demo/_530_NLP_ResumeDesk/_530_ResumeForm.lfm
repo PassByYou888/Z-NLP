@@ -1,0 +1,445 @@
+object ResumeForm: TResumeForm
+  Left = 180
+  Top = 100
+  BorderIcons = [biSystemMenu, biMinimize, biMaximize]
+  BorderStyle = bsSizeable
+  Caption = 'NLP 530 招聘匹配台'
+  ClientHeight = 720
+  ClientWidth = 1240
+  Color = 15790320
+  DoubleBuffered = True
+  Font.Charset = GB2312_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  Font.Style = []
+  KeyPreview = True
+  Position = poScreenCenter
+  OnClose = DoFormClose
+  OnKeyDown = DoFormKeyDown
+  OnResize = DoFormResize
+  PixelsPerInch = 96
+  TextHeight = 21
+  object FHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1240
+    Height = 56
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    OnMouseDown = DoHeaderMouseDown
+    object FTitle: TLabel
+      Left = 18
+      Top = 4
+      Width = 220
+      Height = 30
+      Caption = '招聘匹配台'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 2105376
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object FSub: TLabel
+      Left = 20
+      Top = 34
+      Width = 770
+      Height = 18
+      AutoSize = False
+      Caption = '用途：同一 JD 比十二份简历 · 路径：运行分析 → 点姓名 → 右侧看拆解 → 导出 CSV'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 6710886
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FHeaderStat: TLabel
+      Left = 820
+      Top = 19
+      Width = 280
+      Height = 18
+      Alignment = taRightJustify
+      Caption = '12 份简历 · 必备 6 · 加分 3'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 8421504
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FClose: TButton
+      Left = 1116
+      Top = 12
+      Width = 108
+      Height = 32
+      Caption = '退出'
+      TabOrder = 0
+      OnClick = DoCloseClick
+    end
+  end
+  object FCommand: TPanel
+    Left = 0
+    Top = 56
+    Width = 1240
+    Height = 48
+    BevelOuter = bvNone
+    Color = 16577273
+    ParentBackground = False
+    TabOrder = 1
+    object FCommandHint: TLabel
+      Left = 576
+      Top = 15
+      Width = 650
+      Height = 18
+      Caption = '先载入，再分析；改必备条件后点「应用输入」'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 6710886
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FReloadButton: TButton
+      Left = 12
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '重新载入'
+      TabOrder = 0
+      OnClick = DoReloadClick
+    end
+    object FRunAllButton: TButton
+      Left = 124
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '运行分析'
+      TabOrder = 1
+      OnClick = DoRunAllClick
+    end
+    object FOpenButton: TButton
+      Left = 236
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '打开文件'
+      TabOrder = 2
+      OnClick = DoOpenClick
+    end
+    object FApplyButton: TButton
+      Left = 348
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '应用输入'
+      TabOrder = 3
+      OnClick = DoApplyClick
+    end
+    object FExportButton: TButton
+      Left = 460
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '导出 CSV'
+      TabOrder = 4
+      OnClick = DoExportClick
+    end
+  end
+  object FInputBand: TPanel
+    Left = 0
+    Top = 104
+    Width = 1240
+    Height = 88
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object FInputLabel: TLabel
+      Left = 14
+      Top = 6
+      Width = 720
+      Height = 18
+      Caption = '必备条件（用 / 或 , 分隔；留空则用 JD 自带的必备项）'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 6710886
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FInput: TMemo
+      Left = 14
+      Top = 26
+      Width = 1080
+      Height = 54
+      Font.Charset = GB2312_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      Lines.Strings = (
+        'Java, MySQL, Redis')
+      ParentFont = False
+      ScrollBars = ssNone
+      TabOrder = 0
+      WordWrap = True
+    end
+    object FApplyInputButton: TButton
+      Left = 1104
+      Top = 28
+      Width = 120
+      Height = 30
+      Caption = '按此重算'
+      TabOrder = 1
+      OnClick = DoApplyInputClick
+    end
+  end
+  object FKpiBar: TPanel
+    Left = 0
+    Top = 192
+    Width = 1240
+    Height = 78
+    BevelOuter = bvNone
+    Color = 15790320
+    ParentBackground = False
+    TabOrder = 3
+    object FKpiCard0: TPanel
+      Left = 12
+      Top = 4
+      Width = 296
+      Height = 70
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 0
+      object FKpiVal0: TLabel
+        Left = 12
+        Top = 4
+        Width = 272
+        Height = 30
+        Caption = '候选人数  12'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 2105376
+        Font.Height = -19
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object FKpiNote0: TLabel
+        Left = 12
+        Top = 36
+        Width = 272
+        Height = 18
+        Caption = '按同一份 JD 统一比较'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 6710886
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+    object FKpiCard1: TPanel
+      Left = 316
+      Top = 4
+      Width = 296
+      Height = 70
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 1
+      object FKpiVal1: TLabel
+        Left = 12
+        Top = 4
+        Width = 272
+        Height = 30
+        Caption = '推荐面试  4'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 2105376
+        Font.Height = -19
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object FKpiNote1: TLabel
+        Left = 12
+        Top = 36
+        Width = 272
+        Height = 18
+        Caption = '总分 ≥ 78'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 6710886
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+    object FKpiCard2: TPanel
+      Left = 620
+      Top = 4
+      Width = 296
+      Height = 70
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 2
+      object FKpiVal2: TLabel
+        Left = 12
+        Top = 4
+        Width = 272
+        Height = 30
+        Caption = '必备覆盖  89%'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 2105376
+        Font.Height = -19
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object FKpiNote2: TLabel
+        Left = 12
+        Top = 36
+        Width = 272
+        Height = 18
+        Caption = '平均覆盖 · 6 人齐全 / 6 人有缺口'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 6710886
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+    object FKpiCard3: TPanel
+      Left = 924
+      Top = 4
+      Width = 296
+      Height = 70
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 3
+      object FKpiVal3: TLabel
+        Left = 12
+        Top = 4
+        Width = 272
+        Height = 30
+        Caption = '最高匹配  89.4'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 2105376
+        Font.Height = -19
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object FKpiNote3: TLabel
+        Left = 12
+        Top = 36
+        Width = 272
+        Height = 18
+        Caption = '满分 100，按五项加权'
+        Font.Charset = GB2312_CHARSET
+        Font.Color = 6710886
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+  end
+  object FListCard: TPanel
+    Left = 12
+    Top = 270
+    Width = 694
+    Height = 412
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 4
+    object FListTitle: TLabel
+      Left = 12
+      Top = 8
+      Width = 300
+      Height = 22
+      Caption = '候选人排名（分数降序，同分按姓名）'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object FList: TStringGrid
+      Left = 10
+      Top = 38
+      Width = 674
+      Height = 364
+      AlternateColor = 16250871
+      ColCount = 8
+      DefaultRowHeight = 30
+      FixedCols = 0
+      RowCount = 1
+      Font.Charset = GB2312_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRowSelect, goThumbTracking]
+      ParentFont = False
+      TabOrder = 0
+      OnClick = DoGridClick
+    end
+  end
+  object FDetailCard: TPanel
+    Left = 718
+    Top = 270
+    Width = 510
+    Height = 412
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 5
+    object FDetailTitle: TLabel
+      Left = 12
+      Top = 8
+      Width = 300
+      Height = 22
+      Caption = '匹配拆解'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object FDetail: TMemo
+      Left = 10
+      Top = 38
+      Width = 490
+      Height = 364
+      Font.Charset = GB2312_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+      ScrollBars = ssVertical
+      TabOrder = 0
+      WordWrap = True
+    end
+  end
+  object FStatus: TStatusBar
+    Left = 0
+    Top = 694
+    Width = 1240
+    Height = 26
+    Panels = <>
+    SimplePanel = True
+    SimpleText = '就绪'
+  end
+end
