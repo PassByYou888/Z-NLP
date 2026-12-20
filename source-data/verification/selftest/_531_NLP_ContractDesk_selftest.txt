@@ -1,0 +1,79 @@
+﻿source=contract_demo
+contracts=8 required=8
+high=2 missing=13 riskpoints=15 max=79
+r1 HT-2026-002 7 条 2 4 79 分 · 高
+r2 HT-2026-006 7 条 4 4 79 分 · 高
+r3 HT-2026-003 7 条 2 3 47 分 · 需复核
+r4 HT-2026-008 5 条 2 2 47 分 · 需复核
+r5 HT-2026-004 8 条 0 2 30 分 · 需复核
+r6 HT-2026-005 6 条 3 0 18 分 · 较低
+r7 HT-2026-001 9 条 0 0 0 分 · 较低
+r8 HT-2026-007 8 条 0 0 0 分 · 较低
+--- checks
+PASS  prepare  
+PASS  title  合同条款体检台
+PASS  contracts.eight  8
+PASS  columns.six  6
+PASS  required.eight.classes  8
+PASS  kpi.four  4
+PASS  kpi.high.two  2
+PASS  kpi.missing.total  13
+PASS  kpi.risk.total  15
+PASS  scores.sorted  descending by risk score
+PASS  score.range  every score inside 0..100
+PASS  level.bands  threshold 60 / 30 respected per row
+PASS  missing.in.range  no row misses more clauses than exist
+PASS  hit.plus.missing  hit + missing = required on every row
+PASS  missing.sum  13
+PASS  risk.sum  15
+PASS  max.score  79
+PASS  codes.distinct  eight contract codes, no duplicate
+PASS  top.code  HT-2026-002
+PASS  top.level.high  79 分 · 高
+PASS  top.detail.sections  
+PASS  top.risk.count  【合同】HT-2026-002 · 供应链管�
+PASS  top.risk.evidence  
+PASS  row.004.found  4
+PASS  row.004.score  30
+PASS  row.004.clean.missing  0
+PASS  row.001.zero  0
+PASS  row.001.low  0 分 · 较低
+PASS  bars.top.six  6
+PASS  csv.write  8 rows
+PASS  csv.header.12  12
+PASS  csv.rows.nine  9
+PASS  csv.fields.12.every.row  no stray delimiter from escaping
+PASS  csv.order.matches.grid  "HT-2026-002","供应链管理系统开发合同","成都锦城科技有限公司","成都锐思软件有限公司","7","验收、争议","2","4","79","高","单方解除权(高,+20):第五条 甲方有权随时单方解除合同，无需提前通知乙方 | 责任无上限(高,+20):第六条 乙方对甲方因使用系统产生的全部损失承担连带责任 | 自动续约(中,+12):第七条 合同到期后自动续约一年，除非一方提前三十日书面… | 账期 90 日(高,+15):第三条 甲方在项目上线后 90 日内支付全部款项，付款方式为…","甲方 乙方 开发 合同 上线 提前"
+PASS  deterministic  two runs agree
+PASS  custom.required.ten  10
+PASS  custom.rows.stable  8
+PASS  custom.max.rises  91
+PASS  custom.detail.two.missing  【合同】HT-2026-002 · 供应链管理系统开发合同
+PASS  custom.top.capped  91
+PASS  reload.restores.eight  8
+PASS  ui.grid.rows  9 vs 8
+PASS  ui.rows.fit.height  8*34+30 <= 360
+PASS  ui.grid.header  风险分
+PASS  ui.kpi.labels  合同份数  8
+PASS  ui.kpi.detail.rows  合同份数  8
+PASS  ui.buttons.wired  7 handlers
+PASS  ui.handlers.distinct  reload/run/export differ
+PASS  ui.header.drag  header drags window
+PASS  ui.sub.fits  用途：八份合同同表体检 · 路径：运行体检 → 点编号 → 看证据句 → 导出 CSV
+PASS  ui.hint.fits  先载入再体检；追加条款后点「应用输入」，清空则回到八类必备
+PASS  ui.grid.filled  供应链管理系统开发合同
+PASS  ui.select.moves.detail  sel=4
+PASS  ui.select.second  sel=2
+PASS  ui.memo.readonly  wrapped, read only
+PASS  ui.detail.sections  contract block present
+PASS  ui.detail.fits  15 lines = 300 px vs 360 px of memo
+PASS  ui.detail.min.reachable  980x620: 16 lines = 320 px vs 292 px, bars=yes
+PASS  ui.rows.fit.min  rowH=32 h=292
+PASS  ui.columns.fit  690<=694
+PASS  ui.list.inside.card  708<=718
+PASS  ui.detail.inside.card  476<=486
+PASS  ui.card.inside.form  1228<=1240
+
+CHECKS=63 PASS=63 FAIL=0
+TOTAL_FAIL=0
+result=PASS
