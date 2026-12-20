@@ -1,0 +1,207 @@
+﻿object DedupForm: TDedupForm
+  Left = 0
+  Top = 0
+  Caption = 'NLP 505 近重复归并台：余弦聚类，把同一段话只留一份'
+  ClientHeight = 728
+  ClientWidth = 1240
+  Color = clBtnFace
+  Constraints.MinHeight = 680
+  Constraints.MinWidth = 1100
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  Scaled = False
+  OnClose = DoFormClose
+  PixelsPerInch = 96
+  TextHeight = 20
+  object FTitleLabel: TLabel
+    Left = 12
+    Top = 2
+    Width = 1000
+    Height = 22
+    Anchors = [akLeft, akTop]
+    AutoSize = False
+    Caption = 'NLP 505 近重复归并台 - TF-IDF 余弦两两比较、阈值合并、代表文本，去重率与命中/误报当场算出来'
+    Layout = tlCenter
+  end
+  object FHeadline: TLabel
+    Left = 12
+    Top = 26
+    Width = 900
+    Height = 20
+    Anchors = [akLeft, akTop]
+    AutoSize = False
+    Caption = '用途：相近短评聚成一组只留一份，去重率当场算 · 路径：生成基准 → 近重复归并 → 点组看代表文本'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    Layout = tlCenter
+    Transparent = True
+  end
+  object FStatusLabel: TLabel
+    Left = 556
+    Top = 51
+    Width = 544
+    Height = 20
+    Anchors = [akLeft, akTop]
+    AutoSize = False
+    Caption = '就绪'
+  end
+  object FInputLabel: TLabel
+    Left = 12
+    Top = 82
+    Width = 470
+    Height = 20
+    AutoSize = False
+    Caption = '待归并文本：一行一条（基准 = 60 真实 + 30 改写 + 5 重复）'
+    Layout = tlCenter
+  end
+  object FGridLabel: TLabel
+    Left = 496
+    Top = 82
+    Width = 720
+    Height = 20
+    Caption = '归并结果：簇号 / 成员数 / 角色 / 最近相似度 / 来源'
+  end
+  object FSummaryLabel: TLabel
+    Left = 12
+    Top = 444
+    Width = 1212
+    Height = 20
+    Anchors = [akLeft, akTop, akRight]
+    AutoSize = False
+    Caption = '汇总：尚未生成基准'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object FCloseButton: TButton
+    Left = 1116
+    Top = 6
+    Width = 108
+    Height = 30
+    Anchors = [akTop, akRight]
+    Caption = '关闭'
+    TabOrder = 7
+    OnClick = DoCloseClick
+  end
+  object FSampleButton: TButton
+    Left = 12
+    Top = 43
+    Width = 100
+    Height = 30
+    Caption = '生成基准'
+    TabOrder = 2
+    OnClick = DoSampleClick
+  end
+  object FClusterButton: TButton
+    Left = 120
+    Top = 43
+    Width = 100
+    Height = 30
+    Caption = '近重复归并'
+    TabOrder = 3
+    OnClick = DoClusterClick
+  end
+  object FExportButton: TButton
+    Left = 228
+    Top = 43
+    Width = 100
+    Height = 30
+    Caption = '导出 CSV'
+    TabOrder = 4
+    OnClick = DoExportClick
+  end
+  object FSweepButton: TButton
+    Left = 336
+    Top = 43
+    Width = 100
+    Height = 30
+    Caption = '阈值扫描'
+    TabOrder = 5
+    OnClick = DoSweepClick
+  end
+  object FRunAllButton: TButton
+    Left = 444
+    Top = 43
+    Width = 100
+    Height = 30
+    Caption = '全流程'
+    TabOrder = 6
+    OnClick = DoRunAllClick
+  end
+  object FInputMemo: TMemo
+    Left = 12
+    Top = 104
+    Width = 470
+    Height = 330
+    Anchors = [akLeft, akTop]
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    ScrollBars = ssVertical
+    TabOrder = 0
+    WordWrap = True
+  end
+  object FGrid: TStringGrid
+    Left = 496
+    Top = 104
+    Width = 728
+    Height = 330
+    Anchors = [akLeft, akTop, akRight]
+    ColCount = 7
+    DefaultRowHeight = 30
+    FixedCols = 0
+    RowCount = 2
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRowSelect]
+    TabOrder = 1
+    ColWidths = (
+      40
+      46
+      46
+      46
+      88
+      46
+      416)
+  end
+  object FInfoMemo: TMemo
+    Left = 12
+    Top = 470
+    Width = 1212
+    Height = 236
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 8
+    WordWrap = True
+    Lines.Strings = (
+      'Demo 505 - 近重复归并：同一段话被两个账号发了两遍、被转载时改了标题、被复制到三张工单，人只需要读一次。'
+      '「生成基准」从 clean_sentiment_pos 等间隔取 60 条真实书评当基准，再为前 30 条各造一条改写（保留前 72%，尾部换成转载常见的口水句），最后补 5 条与原句完全相同的副本——95 条里共有 35 组“确实是重复”的答案，精度和召回才有分母。'
+      '「近重复归并」对 95 条逐条分词、在这批文本上重建 IDF、算 TF-IDF 向量并归一化，然后两两求余弦；≥ 0.80 的对用并查集合并，所以 A~B、B~C 会自然收敛成一个簇。'
+      '    簇内最长的文本当代表（截断过的改写永远比原句短，所以代表一定是原文）；「最近相似」给的是该条与最近邻的余弦，能看出合并的依据有多硬。'
+      '    为什么不直接用库里现成的 Similar_：那要对每一对重新分词、重新向量化，95 条 4465 对会慢一个数量级；这里一次建向量、之后只做点积。'
+      '「阈值扫描」跑 0.70 / 0.75 / 0.80 / 0.85 四档，把命中、误报、簇数并排列出来：阈值低了会把不同人的评论并在一起，高了会漏掉改写，操作点应当按这组数字定。'
+      '「导出 CSV」写 exe 同目录的 <exe>_dedup.csv（UTF-8 带 BOM），每行带簇号、成员数、角色、最近相似度与来源。'
+      '「全流程」= 生成基准 -> 近重复归并 -> 导出 CSV。'
+      '自动化：--selftest 写 selftest.txt / screen.png / preview.png；--clicks 真实按下五个按钮并写 clicks.png、clicks.txt；--shot=<文件> 只截图；三种模式写完自动退出。'
+      '关闭用「关闭」按钮、窗口 X 或 Alt+F4。')
+  end
+end
