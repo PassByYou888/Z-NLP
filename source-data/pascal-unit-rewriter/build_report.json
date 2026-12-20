@@ -1,0 +1,16 @@
+{
+  "command": "build",
+  "status": "ok",
+  "message": "build ok",
+  "spec": "D:\\Temp\\znlp_scb\\prp\\job.json",
+  "workspace_output": "D:\\Temp\\znlp_scb\\prp\\Z-NLP.OX2",
+  "model_output": "D:\\Temp\\znlp_scb\\prp\\Z-NLP_Model.OX2",
+  "stats": {
+    "define": 0,
+    "unit": 0,
+    "pattern": 0,
+    "custom": 0
+  },
+  "warnings": [
+  ]
+}
