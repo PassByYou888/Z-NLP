@@ -1,0 +1,44 @@
+# Z-NLP
+
+> Pure Object Pascal (Free Pascal 3.2.2 / Lazarus 4.8, verified on Windows x64) Chinese NLP toolkit: segmentation, normalisation, correction, PII masking, keywords, extractive summary, sentiment, similarity, search, Naive Bayes classification, new-word discovery, a structured parsing suite (Z.NLP.Parse.*: 15 atom kinds, field schemas, pasted-table parsing, pattern induction), a pipeline facade (TNLP_Pipeline), a zlib data pack format (Z.NLP.DataPack) and the GBK pinyin / simplified-traditional layer. The repository bundles the Z base dependency closure (dep\), 89 Lazarus/FPC demo desks (demo\), 8 offline lexicon/corpus builder tools (tools\), runnable lexicons and corpora (nlp_data\) and the GBK dictionaries (GBK\). License: MIT (root LICENSE); third-party provenance in THIRD_PARTY_NOTICES.md. GitHub: https://github.com/PassByYou888/Z-NLP
+
+## Summary
+
+- Language / toolchain: Object Pascal in Delphi syntax mode (FPC_DELPHI_MODE), compiled with FPC 3.2.2 and lazbuild 4.8 on Windows x64; no C library, no external DLL, no GPU.
+- Repository layout: `src\` (34 files: 30 .pas = 25 Z.NLP.* incl. 8-file Z.NLP.Parse suite + 4 Z.GBK* + Z.FastGBK, plus GBK.RES / FastGBK.RES / GBK.rc / FastGBK.rc; ~20,608 lines), `dep\` (90 files: 40 .pas + 48 .inc + 2 .obj Z base closure, original Z.* names), `demo\` (89 Lazarus/FPC desks _501.._589 with .lpr/.pas/.lfm/.lpi, Common\NLPDemo.Kit.pas, pmmake.pms, screenshots\ 9 JPGs), `tools\` (8 tool_*.pas), `nlp_data\` (109 files, 85.2 MB: lexicon\ 18 tables, corpus\ 84 docs incl. industry\, contract_demo\, resume_demo\ ..., lexicon_src\ 7 files), `GBK\` (16 *.BuildIn dictionaries), `docs\upstream\` (8 parent documents incl. NLP_README.md), `source-data\` (CodeBuilder config, PRP identity job + OX2 models, verification records).
+- Namespace: Z.NLP.* / Z.GBK.* / Z.FastGBK in `src\`, Z.* unchanged in `dep\`. No rename was done in this release (the owner did not specify a new prefix; PascalUnitRewriteTool was run with an empty-rule model and changed only a UTF-8 BOM on one demo form).
+- Data root: Z.NLP.Env resolves `nlp_data\` by walking up from the executable/working directory (`NLP_DataRoot_`, `NLP_SetDataRoot_`, `NLP_DataPath_`). `TNLP_Pipeline.Init_` loads stopwords_all.txt, freq_all.txt, clean_thuocl_domain.txt, idf_all.txt, learned_sentiment.txt (plus optional *_ext.txt) from `nlp_data\lexicon\`.
+
+## Key facts
+
+- Core facade: `TNLP_Pipeline` in `src\Z.NLP.Pipeline.pas`: `Init_(Root_ = '')`, `Ready_`, `Tokenize_`, `TokenizeText_`, `Keywords_`, `FitLines_`, `Score_`, `Polarity_`, `Sentiment_`, `Similar_`, `TrainLines_`, `TrainFile_`, `Classify_`, `AttachDomain_`; `NLP_Pipeline_SelfTest_(Root_)` smoke-tests every stage.
+- Parsing suite: `Z.NLP.Parse` (facade) over Parse.Core / Parse.Atom / Parse.Match / Parse.Pattern / Parse.Schema / Parse.Table / Parse.Induce; helpers `NLP_Take_`, `NLP_Take_All_`, `NLP_Take_Field_`, `NLP_Take_Table_`, `NLP_Take_Amount_/Number_/Percent_/Quantity_/Date_/Time_/Duration_/Range_/Phone_/ID_/Order_/Email_/Url_`, class `TNLP_Parser`.
+- Other units: Z.NLP.Tokenizer, .Normalize, .Correct, .Mask, .Bayes, .Vector, .Keyword, .Sentiment, .Summary, .Search, .Extract, .NewWord, .Corpus, .Tables, .DataPack, .Env; Z.GBK, Z.FastGBK, Z.GBKBig, Z.GBKVec, Z.GBKMediaCenter.
+- Build paths: put `src\` and `dep\` (and `demo\Common` for demos) on the unit search path: FPC `-Fu<repo>\src -Fu<repo>\dep -Fi<repo>\src -Fi<repo>\dep`; Lazarus OtherUnitFiles `..;..\Common;..\..\src;..\..\dep` (already in every generated .lpi); Delphi `-U`. Include directives are source-relative (`{$I ..\dep\Z.Define.inc}` in src, `{$I Z.Define.inc}` in dep).
+- Demo build: `pmmake demo\pmmake.pms` (generate/correct 89 .lpi) then `pmmake --build-tree=demo --jobs=8 --mode=Release` (outputs demo\Binary\, intermediates demo\Temp\, both git-ignored). Before running demos copy `GBK\` to `demo\Binary\GBK\`. Any desk can be driven headlessly: `demo\Binary\_501_NLP_TextLab.exe --selftest` (exit code 0, writes <desk>_selftest.txt / _result.csv / _run.log / screenshot PNG).
+- Tools: `tools\tool_corpusimport.pas`, tool_corpusclean.pas, tool_batch3import.pas, tool_freqmerge.pas, tool_idfbuild.pas, tool_lexbuild.pas, tool_sentlearn.pas, tool_bigwordmerge.pas are `program`-style .pas files that compile directly with `fpc -Fu src;dep -Fi src;dep`. Not part of the pmmake gate; no exe is committed.
+
+## Verified in this release (2026-12-20, AIBASE3 / Windows Server 2025 x64)
+
+- CodeBuilder: 9 rules, 616 files exported (558 copied, 57 patched, 18 includes added), directives bad 0, errors 0, RESULT SUCCESS; second run 0 changes (idempotent).
+- pmmake baseline: 89/89 demos build ok, 0 failed (8 jobs, 164.3 s).
+- PRP empty-rule model (no rename): on a 581-file copy, 580 files byte-identical, `demo\_504_NLP_TriageDesk\_504_TriageForm.pas` got a UTF-8 BOM (+3 bytes); applied; clean second full rebuild 89/89 ok (137.6 s).
+- `--selftest` with the exes built from this repo: _501 17/17, _502 11/11, _516 16/16 (needs GBK\ beside exe; 15/16 without), _530 56/57, _531 63/63, _540 89/89, _583 92/92, _586 100/100, _589 72/72. Total 516/517.
+- _530's single failure `source.file` is the demo's hard-coded check for an exe-side file name (`_530_NLP_ResumeDesk_resumes.txt`); in a clean repo the demo falls back to `nlp_data\corpus\resume_demo\resumes.txt` and all functional checks pass. Demo source was not modified.
+- 8/8 tools compile with FPC 3.2.2. README znlp_hello example compiles and prints ready=TRUE / tokens / polarity=positive / score=1.421386.
+
+## Boundaries
+
+- Only Windows x64 + FPC 3.2.2 + Lazarus 4.8 verified; Delphi, Linux and macOS not tested in this round; no .dproj shipped.
+- Only the 89 Lazarus/FPC desks are included; the parent's 89 Delphi VCL desks (S:\NLP_Demo) are not.
+- Not included: parent raw corpora (nlp_data\raw, ~506 MB), Dict\ (~295 MB), *.OXC prebuilt packs. Lexicons in nlp_data\lexicon are cleaned/merged from public sources (THUOCL, jieba dict/IDF, funNLP 30wdict/httpcws_dict, name corpus) by tools\; corpora are demo/self-test grade.
+- No LLM / neural network / generation; no legal, medical or financial advice.
+
+## Files of interest
+
+- README.md (Chinese, with 9 screenshots), README_en.md (English), THIRD_PARTY_NOTICES.md, LICENSE (MIT), llms.txt
+- dep\README.md — what the dependency closure is and how to set search paths
+- docs\upstream\NLP_README.md — parent manual (unit design, data structures, algorithms)
+- docs\upstream\Z.NLP.Parse.md, docs\upstream\Z.NLP.DataPack.md, docs\upstream\NLP_HANDOVER.md, docs\upstream\NLP_AUDIT_REPORT.md, docs\upstream\NLP_CORPUS_LOADING_REPORT.md, docs\upstream\NLP_XPLAT_MATRIX.md, docs\upstream\NLP_XPLAT_REPORT.md
+- demo\pmmake.pms — the demo build script
+- source-data\codebuilder\Z-NLP.code_cfg, source-data\pascal-unit-rewriter\job.json (+ Z-NLP.OX2, Z-NLP_Model.OX2), source-data\verification\summary.md, source-data\verification\selftest\*_selftest.txt
