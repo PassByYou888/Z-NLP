@@ -1,0 +1,469 @@
+object ReadForm: TReadForm
+  Left = 240
+  Top = 150
+  BorderIcons = [biSystemMenu, biMinimize, biMaximize]
+  BorderStyle = bsSizeable
+  Caption = 'NLP 521 可读性体检台'
+  ClientHeight = 720
+  ClientWidth = 1240
+  Color = 15790320
+  DoubleBuffered = True
+  Font.Charset = GB2312_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  KeyPreview = True
+  Position = poScreenCenter
+  OnClose = DoFormClose
+  OnKeyDown = DoFormKeyDown
+  OnResize = DoFormResize
+  PixelsPerInch = 96
+  TextHeight = 21
+  object FHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1240
+    Height = 56
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    OnMouseDown = DoHeaderMouseDown
+    object FTitle: TLabel
+      Left = 20
+      Top = 6
+      Width = 260
+      Height = 30
+      Caption = '可读性体检台'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 2105376
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object FSubTitle: TLabel
+      Left = 22
+      Top = 36
+      Width = 830
+      Height = 18
+      Caption = '用途：逐句量长度、分句和生词，找出读者会卡住的那几句 · 路径：体检 → 拖门限 → 点一行看整句'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 5263440
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FStateLabel: TLabel
+      Left = 856
+      Top = 22
+      Width = 244
+      Height = 18
+      Alignment = taRightJustify
+      Caption = '长度 + 分句 + 生词'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 5263440
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FCloseButton: TButton
+      Left = 1136
+      Top = 14
+      Width = 84
+      Height = 30
+      Caption = '关闭'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = DoCloseClick
+    end
+  end
+  object FCommand: TPanel
+    Left = 0
+    Top = 56
+    Width = 1240
+    Height = 48
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 1
+    OnMouseDown = DoHeaderMouseDown
+    object FRunButton: TButton
+      Left = 16
+      Top = 8
+      Width = 84
+      Height = 32
+      Caption = '体检'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 0
+      OnClick = DoRunClick
+    end
+    object FCsvButton: TButton
+      Left = 108
+      Top = 8
+      Width = 100
+      Height = 32
+      Caption = '导出 CSV'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      OnClick = DoExportClick
+    end
+    object FAllButton: TButton
+      Left = 216
+      Top = 8
+      Width = 88
+      Height = 32
+      Caption = '全流程'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 2
+      OnClick = DoAllClick
+    end
+    object FHintLabel: TLabel
+      Left = 320
+      Top = 16
+      Width = 280
+      Height = 18
+      Caption = 'F5 体检 · Ctrl+E 导出 · Esc 关闭'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 5263440
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FGateLabel: TLabel
+      Left = 700
+      Top = 16
+      Width = 210
+      Height = 18
+      Caption = '长度门限 40 字'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 6710886
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FSlider: TScrollBar
+      Left = 850
+      Top = 14
+      Width = 372
+      Height = 18
+      Max = 70
+      Min = 20
+      PageSize = 0
+      Position = 40
+      TabOrder = 3
+      OnChange = DoSliderChange
+    end
+  end
+  object FKpiCount: TPanel
+    Left = 20
+    Top = 116
+    Width = 292
+    Height = 74
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object FCountCap: TLabel
+      Left = 14
+      Top = 4
+      Width = 40
+      Height = 18
+      Caption = '句子'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 5263440
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FCountVal: TLabel
+      Left = 14
+      Top = 20
+      Width = 90
+      Height = 28
+      Caption = '—'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 10376704
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object FCountSub: TLabel
+      Left = 14
+      Top = 52
+      Width = 264
+      Height = 16
+      Caption = '一则通知的十个句子'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 6579300
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object FKpiAvg: TPanel
+    Left = 326
+    Top = 116
+    Width = 292
+    Height = 74
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 3
+    object FAvgCap: TLabel
+      Left = 14
+      Top = 4
+      Width = 80
+      Height = 18
+      Caption = '平均长度'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 5263440
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FAvgVal: TLabel
+      Left = 14
+      Top = 20
+      Width = 90
+      Height = 28
+      Caption = '—'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 24576
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object FAvgSub: TLabel
+      Left = 14
+      Top = 52
+      Width = 264
+      Height = 16
+      Caption = '每句多少字'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 6579300
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object FKpiLong: TPanel
+    Left = 632
+    Top = 116
+    Width = 292
+    Height = 74
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 4
+    object FLongCap: TLabel
+      Left = 14
+      Top = 4
+      Width = 60
+      Height = 18
+      Caption = '最长一句'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 5263440
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FLongVal: TLabel
+      Left = 14
+      Top = 20
+      Width = 90
+      Height = 28
+      Caption = '—'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 5263616
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object FLongSub: TLabel
+      Left = 14
+      Top = 52
+      Width = 264
+      Height = 16
+      Caption = '字数和句号位置'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 6579300
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object FKpiBad: TPanel
+    Left = 938
+    Top = 116
+    Width = 292
+    Height = 74
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 5
+    object FBadCap: TLabel
+      Left = 14
+      Top = 4
+      Width = 60
+      Height = 18
+      Caption = '被标记'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 5263440
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FBadVal: TLabel
+      Left = 14
+      Top = 20
+      Width = 90
+      Height = 28
+      Caption = '—'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 11272192
+      Font.Height = -21
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object FBadSub: TLabel
+      Left = 14
+      Top = 52
+      Width = 264
+      Height = 16
+      Caption = '超门限或分数偏高'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 6579300
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      ParentFont = False
+    end
+  end
+  object FCard: TPanel
+    Left = 20
+    Top = 200
+    Width = 1200
+    Height = 464
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 6
+    object FCardTitle: TLabel
+      Left = 14
+      Top = 7
+      Width = 900
+      Height = 20
+      Caption = '逐句体检 · 点一行看整句，分数≥60 判为拗口'
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 2105376
+      Font.Height = -18
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object FHead: TPaintBox
+      Left = 14
+      Top = 34
+      Width = 1172
+      Height = 20
+      OnPaint = DoHeadPaint
+    end
+    object FGrid: TStringGrid
+      Left = 14
+      Top = 54
+      Width = 1172
+      Height = 380
+      Anchors = [akLeft, akTop, akRight, akBottom]
+      BorderStyle = bsNone
+      Color = clWhite
+      ColCount = 6
+      DefaultColWidth = 96
+      DefaultRowHeight = 32
+      DoubleBuffered = True
+      FixedCols = 0
+      FixedRows = 0
+      Font.Charset = GB2312_CHARSET
+      Font.Color = 2105376
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei UI'
+      Font.Style = []
+      Options = [goRowSelect, goColSizing, goThumbTracking]
+      ParentFont = False
+      RowCount = 1
+      ScrollBars = ssVertical
+      TabOrder = 0
+      OnDrawCell = DoGridDraw
+      OnSelectCell = DoGridSelect
+      ColWidths = (
+        38
+        330
+        96
+        96
+        96
+        516)
+    end
+  end
+  object FSummaryLabel: TLabel
+    Left = 20
+    Top = 670
+    Width = 1200
+    Height = 18
+    Caption = '尚未分析'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = 6710886
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FStatusLabel: TLabel
+    Left = 20
+    Top = 692
+    Width = 1200
+    Height = 18
+    Caption = '就绪'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = 5263440
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+end
