@@ -1,0 +1,104 @@
+﻿PASS  startup-pos-file  _586_NLP_InduceDesk_data_pos.txt
+PASS  startup-neg-file  _586_NLP_InduceDesk_data_neg.txt
+PASS  startup-apply-file  _586_NLP_InduceDesk_data_apply.txt
+PASS  startup-pos-lines  3
+PASS  startup-neg-lines  2
+PASS  startup-apply-lines  3
+PASS  startup-pos-has-arrow  text => value
+PASS  startup-apply-has-order  landing text mentions an order number
+PASS  ctx-default  12
+PASS  s0-ok  True
+PASS  s0-positives  3
+PASS  s0-positives-hit  3
+PASS  s0-negatives  2
+PASS  s0-negatives-hit  0
+PASS  s0-level  0
+PASS  s0-pattern  [订单 %编码 ]
+PASS  s0-slot  [%编码]
+PASS  s0-left  [订单 ]
+PASS  s0-right  [ ]
+PASS  s0-error-empty  []
+PASS  s0-apply-hits  2
+PASS  s0-hit-1  line 1
+PASS  s0-hit-2  line 2
+PASS  s0-miss-wh  different prefix, must not hit
+PASS  s0-res-conclusion  归纳成功：规则已通过正例与反例复验
+PASS  s0-res-pattern  [订单 %编码 ]
+PASS  s0-slot-rows  4
+PASS  s0-slot-chain-atom  SO2026118801	%编码  →  [\w]{12}  →  [\w]{11,13}
+PASS  s0-slot-total  合计	3 条正例、3 个不同的值参与取槽
+PASS  s0-apply-rows  2
+PASS  s0-apply-fields  SO2026120101
+PASS  s0-apply-line  1
+PASS  s0-apply-start  1
+PASS  s0-apply-start2  32
+PASS  s0-notes  18
+PASS  s0-log  4
+PASS  s0-elapsed  0
+PASS  s0-text-len  139
+PASS  grid-rows  3
+PASS  grid-cols  6
+PASS  grid-header-0  序号
+PASS  grid-header-5  片段
+PASS  grid-cell-value  SO2026120101
+PASS  grid-cell-start  32
+PASS  kpi-pos  正例覆盖 3 / 3
+PASS  kpi-neg  反例命中 0 / 2
+PASS  kpi-level  归纳级别 0 保留上下文
+PASS  kpi-apply  落点命中 2 处
+PASS  s0-ctx3-ok  True
+PASS  s0-ctx3-same-pattern  [订单 %编码 ]
+PASS  s0-ctx3-level  0
+PASS  s0-ctx3-hits  2
+PASS  s0-ctx0-ok  True
+PASS  s0-ctx0-level  1
+PASS  s0-ctx0-pattern  [[\w]{12}]
+PASS  s0-ctx0-no-context  []
+PASS  s0-ctx0-hits  2
+PASS  s0-ctx0-start  4
+PASS  s1-not-ok  False
+PASS  s1-positives  2
+PASS  s1-positives-hit  2
+PASS  s1-negatives-hit  1
+PASS  s1-level  2
+PASS  s1-error  没有任何候选同时过两关；最好的一次是 值 %金额（正例 2/2、反例命中 1）；第一次尝试：值 %金额 正例 2/2、反例命中 1
+PASS  s1-error-mentions-atom  没有任何候选同时过两关；最好的一次是 值 %金额（正例 2/2、反例命中 1）；第一次尝试：值 %金额 正例 2/2、反例命中 1
+PASS  s1-no-pattern  []
+PASS  s1-no-hits  0
+PASS  s1-grid-says-none  没有可用规则
+PASS  s1-status  归纳失败：没有任何候选同时过两关；最好的一次是 值 %金额（正例 2/2、反例命中 1）；第一次尝试：值 %金额 正例 2/2、反例命中 1（正例 2/2、反例命中 1）
+PASS  s2-not-ok  False
+PASS  s2-no-examples  0
+PASS  s2-error  没有可用的正例：每一行都要写成 “文本 => 值”
+PASS  s2-apply-none  0
+PASS  s2-grid-says-no-rule  没有可用规则
+PASS  back-to-s0  订单 %编码 
+PASS  font-min-body  -16
+PASS  font-min-detail  -16
+PASS  font-min-title  -22
+PASS  header-dark  2960685
+PASS  title-white  16777215
+PASS  detail-tinted  16316664
+PASS  cols-sum  624 vs 624
+PASS  cols-no-zero  133
+PASS  grid-above-zero  512
+PASS  detail-right-of-grid  630 vs 624
+PASS  detail-fills-width  1200 vs 1200
+PASS  bands-no-overlap  274 vs 274
+PASS  status-at-bottom  860 vs 860
+PASS  kpi-above-status  838 vs 838
+PASS  body-meets-kpi  786 vs 794
+PASS  splitter-hidden-width  6
+PASS  splitter-not-left-aligned  alNone expected
+PASS  memo-pos-wide  435
+PASS  memo-apply-visible  264
+PASS  status-text  归纳成功：订单 %编码 （正例 3/3、反例命中 0、级别 0）
+PASS  export-csv  report.csv
+PASS  export-txt  report.txt
+PASS  export-txt-pattern  pattern line
+PASS  export-csv-header  csv header
+PASS  shot-selftest  selftest.png
+
+CHECKS=100 PASS=100 FAIL=0
+TOTAL_FAIL=0
+result=PASS
