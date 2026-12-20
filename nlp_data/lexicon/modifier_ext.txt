@@ -1,0 +1,79 @@
+并不	neg
+并没有	neg
+并不是	neg
+并非	neg
+绝非	neg
+决不	neg
+绝不	neg
+从不	neg
+从未	neg
+未曾	neg
+尚未	neg
+尚未能	neg
+毫无	neg
+毫不	neg
+无从	neg
+谈不上	neg
+说不上	neg
+算不上	neg
+不算	neg
+不够	neg
+不怎么	neg
+不大	neg
+不太	neg
+不会	neg
+不能	neg
+别再	neg
+勿	neg
+弗	neg
+毋	neg
+无须	neg
+无需	neg
+极其	deg	2.2
+极度	deg	2.2
+极为	deg	2.0
+无比	deg	2.1
+非常	deg	1.9
+十分	deg	1.8
+特别	deg	1.7
+格外	deg	1.7
+相当	deg	1.6
+尤其	deg	1.6
+尤为	deg	1.6
+分外	deg	1.6
+过于	deg	1.6
+过分	deg	1.6
+更为	deg	1.5
+更加	deg	1.5
+愈发	deg	1.5
+越发	deg	1.5
+越来越	deg	1.4
+简直就是	deg	1.9
+堪称	deg	1.8
+实属	deg	1.6
+属实	deg	1.5
+挺	deg	1.3
+蛮	deg	1.3
+颇	deg	1.4
+颇有些	deg	1.3
+比较	deg	1.2
+较为	deg	1.2
+相对	deg	1.15
+还算	deg	1.1
+略	deg	0.7
+略微	deg	0.7
+稍	deg	0.72
+稍微	deg	0.75
+稍显	deg	0.72
+有些	deg	0.7
+有点	deg	0.68
+有点儿	deg	0.68
+一点点	deg	0.7
+些许	deg	0.7
+微微	deg	0.75
+勉强	deg	0.6
+基本	deg	0.85
+基本上	deg	0.85
+大致	deg	0.8
+大体	deg	0.8
+略为	deg	0.7
