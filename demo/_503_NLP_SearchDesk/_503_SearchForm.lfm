@@ -1,0 +1,171 @@
+object SearchForm: TSearchForm
+  Left = 0
+  Top = 0
+  Caption = 'NLP 503 文本搜索台：建库 / 载入 / 特征 / 检索'
+  ClientHeight = 736
+  ClientWidth = 1240
+  Color = clBtnFace
+  Constraints.MinHeight = 620
+  Constraints.MinWidth = 1000
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  Scaled = False
+  OnClose = DoFormClose
+  PixelsPerInch = 96
+  TextHeight = 20
+  object lblTitle: TLabel
+    Left = 12
+    Top = 10
+    Width = 900
+    Height = 20
+    Caption = 'NLP 503 文本搜索台 - 建库、载入、取特征，再按特征检索'
+  end
+  object lblUsage: TLabel
+    Left = 12
+    Top = 30
+    Width = 1090
+    Height = 20
+    Anchors = [akLeft, akTop, akRight]
+    AutoSize = False
+    Caption = '用途：建倒排库后按特征检索，得分与命中词并排看 · 路径：建库 → 载入库 → 取特征 → 检索'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clGray
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    Layout = tlCenter
+  end
+  object btnClose: TButton
+    Left = 1116
+    Top = 6
+    Width = 108
+    Height = 30
+    Anchors = [akTop, akRight]
+    Caption = '关闭'
+    TabOrder = 0
+    OnClick = DoCloseClick
+  end
+  object btnBuild: TButton
+    Left = 12
+    Top = 51
+    Width = 88
+    Height = 30
+    Caption = '建库'
+    TabOrder = 1
+    OnClick = DoBuildClick
+  end
+  object btnLoad: TButton
+    Left = 104
+    Top = 51
+    Width = 88
+    Height = 30
+    Caption = '载入库'
+    TabOrder = 2
+    OnClick = DoLoadClick
+  end
+  object btnSearch: TButton
+    Left = 196
+    Top = 51
+    Width = 88
+    Height = 30
+    Caption = '搜索'
+    TabOrder = 3
+    OnClick = DoSearchClick
+  end
+  object btnRunAll: TButton
+    Left = 288
+    Top = 51
+    Width = 96
+    Height = 30
+    Caption = '全流程'
+    TabOrder = 4
+    OnClick = DoRunAllClick
+  end
+  object lblStatus: TLabel
+    Left = 396
+    Top = 56
+    Width = 820
+    Height = 20
+    Anchors = [akLeft, akTop, akRight]
+    AutoSize = False
+    Caption = '启动中 ...'
+  end
+  object lblQuery: TLabel
+    Left = 12
+    Top = 82
+    Width = 460
+    Height = 20
+    Caption = '查询：一段话（可直接改，点「搜索」）'
+  end
+  object memQuery: TMemo
+    Left = 12
+    Top = 104
+    Width = 460
+    Height = 300
+    Anchors = [akLeft, akTop, akBottom]
+    ScrollBars = ssVertical
+    TabOrder = 5
+    WordWrap = True
+  end
+  object lblFeature: TLabel
+    Left = 12
+    Top = 414
+    Width = 460
+    Height = 20
+    Anchors = [akLeft, akBottom]
+    Caption = '特征：这段话被切成哪些词、各占多少权重'
+  end
+  object memFeature: TMemo
+    Left = 12
+    Top = 436
+    Width = 460
+    Height = 112
+    Anchors = [akLeft, akBottom]
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 6
+    WordWrap = True
+  end
+  object lblResult: TLabel
+    Left = 484
+    Top = 90
+    Width = 744
+    Height = 20
+    Caption = '结果：按余弦相似度排序'
+  end
+  object memResult: TMemo
+    Left = 484
+    Top = 112
+    Width = 744
+    Height = 444
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 7
+    WordWrap = True
+  end
+  object memInfo: TMemo
+    Left = 12
+    Top = 568
+    Width = 1216
+    Height = 168
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 8
+    Lines.Strings = (
+      'Demo 503 - 一个可以自己验收的文本搜索：建库、载入、取特征、按特征检索，全在一个窗口里完成。'
+      '「建库」把评论语料读进来（每条一行），拟合 IDF，再把文档与 IDF 表写成一个索引文件；'
+      '「载入库」只读这个索引文件，不碰语料，所以能独立验证"数据库"确实存在；'
+      '「搜索」先把你写的那段话切成特征词（下方特征框会列出词和权重），再用这些权重和每篇文档算余弦，取最像的若干篇；'
+      '「全流程」按 建库 → 载入库 → 搜索 走一遍，最后一步回答问题时用的是从文件重新载入的库。'
+      '索引文件在 exe 同目录的 nlp_data\index\reviews.idx；程序内部没有写死的路径，由 Z.NLP.Env 反推数据根目录。'
+      '自动化：--selftest 写出 screen.png、preview.png、selftest.txt、search.csv；--clicks 真实按下每个按钮并写出 clicks.png、clicks.txt；'
+      '--shot=<文件> 只截图；三种模式都在写完后自行退出。关闭方式：右下角「关闭」、窗口右上角 X、或 Alt+F4。')
+  end
+end
