@@ -1,0 +1,4 @@
+# Demo sentences for the sentiment stage: each line is one sentence.
+这台服务器运行非常稳定，性能优秀。
+这个版本太糟糕了，经常崩溃，非常失望。
+这次的服务不好，界面也差。
