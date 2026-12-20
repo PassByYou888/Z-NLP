@@ -1,0 +1,468 @@
+object RnDForm: TRnDForm
+  Left = 200
+  Top = 90
+  BorderIcons = [biSystemMenu, biMinimize, biMaximize]
+  BorderStyle = bsSizeable
+  Caption = 'NLP 579 加计扣除台'
+  ClientHeight = 900
+  ClientWidth = 1240
+  Color = 15790320
+  DoubleBuffered = True
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei'
+  Font.Style = []
+  KeyPreview = True
+  Position = poScreenCenter
+  OnClose = DoFormClose
+  OnKeyDown = DoFormKeyDown
+  OnResize = DoFormResize
+  PixelsPerInch = 96
+  TextHeight = 21
+  object FHeader: TPanel
+    Left = 0
+    Top = 0
+    Width = 1240
+    Height = 56
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 0
+    OnMouseDown = DoHeaderMouseDown
+    object FTitle: TLabel
+      Left = 18
+      Top = 4
+      Width = 290
+      Height = 30
+      Caption = '研发费用加计扣除归集审核闭环台'
+      Font.Color = 2105376
+      Font.Height = -22
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object FSub: TLabel
+      Left = 20
+      Top = 34
+      Width = 780
+      Height = 18
+      AutoSize = False
+      Caption = '用途：一套归集资料审出审核结论、风险等级、根因与归集组 · 路径：运行闭环 → 分析这句 → 高优先级 → 只看错判 → 导出 CSV'
+      Font.Color = 6710886
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FHeaderStat: TLabel
+      Left = 820
+      Top = 19
+      Width = 280
+      Height = 18
+      Alignment = taRightJustify
+      Caption = '72 套 · 结论 94% → 0% · 回灌 0'
+      Font.Color = 8421504
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FClose: TButton
+      Left = 1116
+      Top = 12
+      Width = 108
+      Height = 32
+      Caption = '退出'
+      TabOrder = 0
+      OnClick = DoCloseClick
+    end
+  end
+  object FCommand: TPanel
+    Left = 0
+    Top = 56
+    Width = 1240
+    Height = 48
+    BevelOuter = bvNone
+    Color = 16577273
+    ParentBackground = False
+    TabOrder = 1
+    object FCommandHint: TLabel
+      Left = 576
+      Top = 15
+      Width = 650
+      Height = 18
+      Caption = '字符二元组朴素贝叶斯 · 六个归集结论 · 固定测试集 18 条 · 训练 42 条'
+      Font.Color = 6710886
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FReloadButton: TButton
+      Left = 12
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '重新载入'
+      TabOrder = 0
+      OnClick = DoReloadClick
+    end
+    object FRunAllButton: TButton
+      Left = 124
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '运行闭环'
+      TabOrder = 1
+      OnClick = DoRunAllClick
+    end
+    object FOpenButton: TButton
+      Left = 236
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '回灌验证集'
+      TabOrder = 2
+      OnClick = DoOpenClick
+    end
+    object FApplyButton: TButton
+      Left = 348
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '只看错判'
+      TabOrder = 3
+      OnClick = DoApplyClick
+    end
+    object FUrgentButton: TButton
+      Left = 460
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '高优先级'
+      TabOrder = 4
+      OnClick = DoUrgentClick
+    end
+    object FExportButton: TButton
+      Left = 572
+      Top = 9
+      Width = 104
+      Height = 30
+      Caption = '导出 CSV'
+      TabOrder = 5
+      OnClick = DoExportClick
+    end
+  end
+  object FInputBand: TPanel
+    Left = 0
+    Top = 104
+    Width = 1240
+    Height = 84
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 2
+    object FInputLabel: TLabel
+      Left = 14
+      Top = 6
+      Width = 600
+      Height = 18
+      Caption = '输入一套归集资料（例如 非研发人员工资计入研发），点右侧「分析这句」看审核结论、风险等级、归集组与建议回复'
+      Font.Color = 6710886
+      Font.Height = -13
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+    end
+    object FInput: TMemo
+      Left = 14
+      Top = 26
+      Width = 1080
+      Height = 50
+      Lines.Strings = (
+        '非研发人员工资计入研发')
+      Font.Color = 2105376
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      WantTabs = True
+    end
+    object FApplyInputButton: TButton
+      Left = 1104
+      Top = 28
+      Width = 120
+      Height = 30
+      Caption = '分析这句'
+      TabOrder = 1
+      OnClick = DoApplyInputClick
+    end
+  end
+  object FKpiBar: TPanel
+    Left = 0
+    Top = 188
+    Width = 1240
+    Height = 74
+    BevelOuter = bvNone
+    Color = 15790320
+    ParentBackground = False
+    TabOrder = 3
+    object FKpiCard0: TPanel
+      Left = 12
+      Top = 4
+      Width = 236
+      Height = 66
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 0
+      object FKpiVal0: TLabel
+        Left = 12
+        Top = 4
+        Width = 212
+        Height = 26
+        Caption = '标注样本  72 条'
+        Font.Color = 2105376
+        Font.Height = -19
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object FKpiNote0: TLabel
+        Left = 12
+        Top = 38
+        Width = 212
+        Height = 18
+        Caption = '训练 42 / 验证 12 / 测试 18'
+        Font.Color = 8421504
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+    object FKpiCard1: TPanel
+      Left = 256
+      Top = 4
+      Width = 236
+      Height = 66
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 1
+      object FKpiVal1: TLabel
+        Left = 12
+        Top = 4
+        Width = 212
+        Height = 26
+        Caption = '数据切分  42 / 12 / 18'
+        Font.Color = 2105376
+        Font.Height = -19
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object FKpiNote1: TLabel
+        Left = 12
+        Top = 38
+        Width = 212
+        Height = 18
+        Caption = '按 72 条数据的划分列统计'
+        Font.Color = 8421504
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+    object FKpiCard2: TPanel
+      Left = 500
+      Top = 4
+      Width = 236
+      Height = 66
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 2
+      object FKpiVal2: TLabel
+        Left = 12
+        Top = 4
+        Width = 212
+        Height = 26
+        Caption = '审核结论准确率  0%'
+        Font.Color = 2105376
+        Font.Height = -19
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object FKpiNote2: TLabel
+        Left = 12
+        Top = 38
+        Width = 212
+        Height = 18
+        Caption = '只有 42 条训练样本'
+        Font.Color = 8421504
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+    object FKpiCard3: TPanel
+      Left = 744
+      Top = 4
+      Width = 236
+      Height = 66
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 3
+      object FKpiVal3: TLabel
+        Left = 12
+        Top = 4
+        Width = 212
+        Height = 26
+        Caption = '主动回灌  0 条'
+        Font.Color = 2105376
+        Font.Height = -19
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object FKpiNote3: TLabel
+        Left = 12
+        Top = 38
+        Width = 212
+        Height = 18
+        Caption = '验证样本经确认后回灌训练集'
+        Font.Color = 8421504
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+    object FKpiCard4: TPanel
+      Left = 988
+      Top = 4
+      Width = 236
+      Height = 66
+      BevelOuter = bvNone
+      Color = clWhite
+      ParentBackground = False
+      TabOrder = 4
+      object FKpiVal4: TLabel
+        Left = 12
+        Top = 4
+        Width = 212
+        Height = 26
+        Caption = '已隐藏（本台只显示四张卡）'
+        Font.Color = 2105376
+        Font.Height = -19
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object FKpiNote4: TLabel
+        Left = 12
+        Top = 38
+        Width = 212
+        Height = 18
+        Caption = '已隐藏'
+        Font.Color = 8421504
+        Font.Height = -13
+        Font.Name = 'Microsoft YaHei'
+        Font.Style = []
+        ParentFont = False
+      end
+    end
+  end
+  object FListCard: TPanel
+    Left = 12
+    Top = 262
+    Width = 742
+    Height = 600
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 4
+    object FListTitle: TLabel
+      Left = 12
+      Top = 8
+      Width = 500
+      Height = 22
+      Caption = '归集资料台账（点行看右侧审核卡 · 窄窗可横向滚动）'
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object FList: TStringGrid
+      Left = 10
+      Top = 38
+      Width = 722
+      Height = 552
+      ColCount = 6
+      DefaultColWidth = 88
+      DefaultRowHeight = 28
+      FixedCols = 0
+      RowCount = 2
+      Font.Color = 2105376
+      Font.Height = -12
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 0
+      OnClick = DoGridClick
+    end
+  end
+  object FDetailCard: TPanel
+    Left = 766
+    Top = 262
+    Width = 462
+    Height = 600
+    BevelOuter = bvNone
+    Color = clWhite
+    ParentBackground = False
+    TabOrder = 5
+    object FDetailTitle: TLabel
+      Left = 12
+      Top = 8
+      Width = 300
+      Height = 22
+      Caption = '样本详情（分析这句后显示判定依据与建议回复）'
+      Font.Color = 2105376
+      Font.Height = -16
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object FDetail: TMemo
+      Left = 10
+      Top = 38
+      Width = 442
+      Height = 552
+      Font.Color = 2105376
+      Font.Height = -15
+      Font.Name = 'Microsoft YaHei'
+      Font.Style = []
+      Lines.Strings = (
+        '尚未分析。')
+      ParentFont = False
+      ReadOnly = True
+      ScrollBars = ssVertical
+      TabOrder = 0
+    end
+  end
+  object FStatus: TStatusBar
+    Left = 0
+    Top = 874
+    Width = 1240
+    Height = 26
+    Panels = <>
+    SimplePanel = True
+  end
+end
