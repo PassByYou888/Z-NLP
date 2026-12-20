@@ -1,0 +1,221 @@
+object ClassifyForm: TClassifyForm
+  Left = 0
+  Top = 0
+  Caption = 'NLP 502 分类工作台：训练 / 评估 / 分类 / 相似度'
+  ClientHeight = 760
+  ClientWidth = 1240
+  Color = clBtnFace
+  Constraints.MinHeight = 620
+  Constraints.MinWidth = 1000
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  Position = poScreenCenter
+  Scaled = False
+  OnClose = DoFormClose
+  PixelsPerInch = 96
+  TextHeight = 20
+  object lblTitle: TLabel
+    Left = 12
+    Top = 10
+    Width = 900
+    Height = 20
+    Caption = 'NLP 502 分类工作台 - 用评论语料训练一个可测量的朴素贝叶斯分类器'
+  end
+  object lblUsage: TLabel
+    Left = 12
+    Top = 30
+    Width = 1090
+    Height = 20
+    Anchors = [akLeft, akTop, akRight]
+    AutoSize = False
+    Caption = '用途：用评论语料训练朴素贝叶斯并当场评估准确率 · 路径：构建数据集 → 训练 → 评估 → 分类'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clGray
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    Layout = tlCenter
+  end
+  object btnClose: TButton
+    Left = 1116
+    Top = 6
+    Width = 108
+    Height = 30
+    Anchors = [akTop, akRight]
+    Caption = '关闭'
+    TabOrder = 0
+    OnClick = DoCloseClick
+  end
+  object btnBuild: TButton
+    Left = 12
+    Top = 51
+    Width = 108
+    Height = 30
+    Caption = '构建数据集'
+    TabOrder = 1
+    OnClick = DoBuildClick
+  end
+  object btnTrain: TButton
+    Left = 128
+    Top = 51
+    Width = 88
+    Height = 30
+    Caption = '训练'
+    TabOrder = 2
+    OnClick = DoTrainClick
+  end
+  object btnEval: TButton
+    Left = 224
+    Top = 51
+    Width = 88
+    Height = 30
+    Caption = '评估'
+    TabOrder = 3
+    OnClick = DoEvalClick
+  end
+  object btnClassify: TButton
+    Left = 320
+    Top = 51
+    Width = 88
+    Height = 30
+    Caption = '分类'
+    TabOrder = 4
+    OnClick = DoClassifyClick
+  end
+  object btnSim: TButton
+    Left = 416
+    Top = 51
+    Width = 88
+    Height = 30
+    Caption = '相似度'
+    TabOrder = 5
+    OnClick = DoSimClick
+  end
+  object btnRunAll: TButton
+    Left = 512
+    Top = 51
+    Width = 96
+    Height = 30
+    Caption = '全部运行'
+    TabOrder = 6
+    OnClick = DoRunAllClick
+  end
+  object lblStatus: TLabel
+    Left = 620
+    Top = 56
+    Width = 600
+    Height = 20
+    Anchors = [akLeft, akTop, akRight]
+    AutoSize = False
+    Caption = '启动中 ...'
+  end
+  object lblInput: TLabel
+    Left = 12
+    Top = 90
+    Width = 560
+    Height = 20
+    Caption = '待分类文本（可直接编辑，点「分类」）'
+  end
+  object memInput: TMemo
+    Left = 12
+    Top = 112
+    Width = 560
+    Height = 268
+    Anchors = [akLeft, akTop, akBottom]
+    ScrollBars = ssVertical
+    TabOrder = 7
+    WordWrap = True
+  end
+  object lblCompare: TLabel
+    Left = 12
+    Top = 388
+    Width = 560
+    Height = 20
+    Anchors = [akLeft, akBottom]
+    Caption = '用于比较的文本（点「相似度」）'
+  end
+  object memCompare: TMemo
+    Left = 12
+    Top = 410
+    Width = 560
+    Height = 152
+    Anchors = [akLeft, akBottom]
+    ScrollBars = ssVertical
+    TabOrder = 8
+    WordWrap = True
+  end
+  object lblResult: TLabel
+    Left = 588
+    Top = 90
+    Width = 600
+    Height = 20
+    Caption = '结果'
+  end
+  object memResult: TMemo
+    Left = 588
+    Top = 112
+    Width = 640
+    Height = 258
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    ReadOnly = True
+    ScrollBars = ssBoth
+    TabOrder = 9
+    WordWrap = False
+  end
+  object lblRead: TLabel
+    Left = 588
+    Top = 380
+    Width = 600
+    Height = 20
+    Anchors = [akLeft, akBottom]
+    Caption = '口径：上面这些数怎么读'
+  end
+  object memRead: TMemo
+    Left = 588
+    Top = 402
+    Width = 640
+    Height = 160
+    Anchors = [akLeft, akRight, akBottom]
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 10
+    Lines.Strings = (
+      '对数得分 = log P(词|类别) 累加 + log P(类别)，两个类别各一个数；'
+      '　越大越像该类，两数之差是对数似然比：差 2.3 约 10 倍、4.6 约 100 倍。'
+      '获胜类别 = 得分较大者；两数相差不到 1 说明证据不足，别当强结论。'
+      '余弦相似度 = TF-IDF 向量夹角余弦，0–1（不是百分比）：0＝无共同有效词，'
+      '　越接近 1 用词越像，1.000 只在两段文字用词完全相同时出现。'
+      '有效词数 = 进入向量的词条数（已去停用词和单次词）；少于 10 个余弦不可靠。'
+      '准确率 = 留出测试集 400 篇判对比例；训练 1200 篇与测试集完全不重叠。')
+  end
+  object memInfo: TMemo
+    Left = 12
+    Top = 574
+    Width = 1216
+    Height = 180
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 11
+    Lines.Strings = (
+      'Demo 502 - 一个可以自己测量的分类器，全部操作在这一个窗口里完成。'
+      '「构建数据集」把 clean_sentiment_pos.txt 的头部标成 positive、clean_sentiment_neg.txt 的头部标成 negative；'
+      '两个文件的后半段留作测试集，训练时完全不碰，因此「评估」给出的是诚实的留出集准确率。'
+      '「分类」把左侧文本框送进模型，结果里同时给出获胜类别和两个类别的对数得分。'
+      '「相似度」对两个文本框做 TF-IDF 余弦，并打印各自的有效词数；词数能区分「没有共同词汇」和「向量计算出错」。'
+      '「全部运行」按 构建数据集 → 训练 → 评估 → 分类 → 相似度 的顺序依次执行，日志读起来和数据流一致。'
+      '数据由 Z.NLP.Env 从可执行文件位置反推数据根目录，程序内部没有写死的路径。'
+      '自动化：--selftest 写出 screen.png、preview.png、selftest.txt、classify.csv；--clicks 真实按下每个按钮并写出 clicks.png、clicks.txt；'
+      '--shot=<文件> 只截图；三种模式都在写完后自行退出。')
+  end
+end
