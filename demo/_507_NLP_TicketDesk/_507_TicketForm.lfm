@@ -1,0 +1,262 @@
+object TicketForm: TTicketForm
+  Left = 60
+  Top = 40
+  Caption = 'NLP 507 工单信息抽取台：从一段自由文字里取出手机、订单、金额、日期、地址'
+  ClientHeight = 728
+  ClientWidth = 1500
+  Color = clWhite
+  Constraints.MinHeight = 700
+  Constraints.MinWidth = 1280
+  Font.Charset = GB2312_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -16
+  Font.Name = 'Microsoft YaHei UI'
+  Font.Style = []
+  OnClose = DoFormClose
+  Position = poScreenCenter
+  object FTitleLabel: TLabel
+    Left = 12
+    Top = 0
+    Width = 1180
+    Height = 22
+    AutoSize = False
+    Caption = 'NLP 507 工单信息抽取台 - 规则抽取 + 归一化 + 隐私打码，精确率与召回率逐项算给你看'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clNavy
+    Font.Height = -17
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object FHeadline: TLabel
+    Left = 12
+    Top = 22
+    Width = 1460
+    Height = 20
+    AutoSize = False
+    Caption = '用途：从自由文字里抽手机、订单、金额、日期、地址并打码 · 路径：生成工单 → 抽取字段 → 点行看明细'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clGray
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FStatusLabel: TLabel
+    Left = 556
+    Top = 52
+    Width = 920
+    Height = 20
+    Alignment = taRightJustify
+    AutoSize = False
+    Caption = '就绪'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clTeal
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FListLabel: TLabel
+    Left = 12
+    Top = 82
+    Width = 470
+    Height = 18
+    AutoSize = False
+    Caption = '工单清单：一行一单（原文已打码，点行看抽取明细）'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clBlack
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FGridLabel: TLabel
+    Left = 496
+    Top = 82
+    Width = 996
+    Height = 18
+    AutoSize = False
+    Caption = '抽取结果：手机 / 订单号 / 金额 / 日期 / 地址 / 缺字段 / 原文开头'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clBlack
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FDetailLabel: TLabel
+    Left = 12
+    Top = 336
+    Width = 1476
+    Height = 18
+    AutoSize = False
+    Caption = '选中工单：掩码原文 + 抽取值与真值对照（点上面任意一行切换）'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clBlack
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+  end
+  object FSummaryLabel: TLabel
+    Left = 12
+    Top = 556
+    Width = 1476
+    Height = 20
+    AutoSize = False
+    Caption = '汇总：尚未生成工单'
+    Font.Charset = GB2312_CHARSET
+    Font.Color = clMaroon
+    Font.Height = -14
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object FCloseButton: TButton
+    Left = 1376
+    Top = 4
+    Width = 108
+    Height = 28
+    Anchors = [akTop, akRight]
+    Caption = '关闭'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 0
+    OnClick = DoCloseClick
+  end
+  object FGenButton: TButton
+    Left = 12
+    Top = 46
+    Width = 100
+    Height = 28
+    Caption = '生成工单'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 1
+    OnClick = DoGenClick
+  end
+  object FExtractButton: TButton
+    Left = 120
+    Top = 46
+    Width = 100
+    Height = 28
+    Caption = '抽取字段'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 2
+    OnClick = DoExtractClick
+  end
+  object FMissingButton: TButton
+    Left = 228
+    Top = 46
+    Width = 100
+    Height = 28
+    Caption = '补录清单'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 3
+    OnClick = DoMissingClick
+  end
+  object FExportButton: TButton
+    Left = 336
+    Top = 46
+    Width = 100
+    Height = 28
+    Caption = '导出 CSV'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 4
+    OnClick = DoExportClick
+  end
+  object FRunAllButton: TButton
+    Left = 444
+    Top = 46
+    Width = 100
+    Height = 28
+    Caption = '全流程'
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -15
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    TabOrder = 5
+    OnClick = DoRunAllClick
+  end
+  object FListMemo: TMemo
+    Left = 12
+    Top = 102
+    Width = 470
+    Height = 226
+    Anchors = [akLeft, akTop]
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -14
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 6
+    WordWrap = True
+  end
+  object FGrid: TStringGrid
+    Left = 496
+    Top = 102
+    Width = 996
+    Height = 226
+    Anchors = [akLeft, akTop, akRight]
+    ColCount = 9
+    DefaultRowHeight = 30
+    FixedCols = 0
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goRowSelect]
+    TabOrder = 7
+    OnSelectCell = DoGridSelect
+  end
+  object FDetailMemo: TMemo
+    Left = 12
+    Top = 354
+    Width = 1476
+    Height = 196
+    Anchors = [akLeft, akTop, akRight]
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -14
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssBoth
+    TabOrder = 8
+    WordWrap = True
+  end
+  object FInfoMemo: TMemo
+    Left = 12
+    Top = 576
+    Width = 1476
+    Height = 144
+    Anchors = [akLeft, akTop, akRight, akBottom]
+    Font.Charset = GB2312_CHARSET
+    Font.Height = -13
+    Font.Name = 'Microsoft YaHei UI'
+    Font.Style = []
+    ParentFont = False
+    ReadOnly = True
+    ScrollBars = ssVertical
+    TabOrder = 9
+    WordWrap = True
+  end
+end
