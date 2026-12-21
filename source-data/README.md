@@ -17,7 +17,7 @@
 ## 原始绝对路径与重跑前提
 
 - `Z-NLP.code_cfg` 的源目录指向母体 `<core-lib>\Chinese`、`<core-lib>`、`<core-lib>\ObjectData` 与演示盘 `<demos>\NLP_Demo`，目标目录 `<repos>\Z-NLP`；`job.json` 的 `source_dir` 为 `<repos>\Z-NLP`，`workspace_output` / `model_output` 为 `<temp>\znlp_scb\prp\`。
-- 这些路径是构建机（TestHost-3，Windows Server 2025）的盘符映射：`<core-lib>` 为 Z 系核心库共享盘，`<repos>` 为 Git 仓库共享盘，`<demos>` 为 Lazarus/FPC 演示盘。换机器重跑前请按实际挂载点调整。
+- 这些路径是构建机（CPU 环境，Windows Server 2025）的盘符映射：`<core-lib>` 为 Z 系核心库共享盘，`<repos>` 为 Git 仓库共享盘，`<demos>` 为 Lazarus/FPC 演示盘。换机器重跑前请按实际挂载点调整。
 - 复现顺序：
   1. 在干净的目标目录用 `codebuilder\Z-NLP.code_cfg` 重新导出（CodeBuilder 会把所有 `{$I}` 改写为相对路径、清洗 `Z.Define.inc`、给无 include 的演示 `.lpr` 补 `{$I ..\..\dep\Z.Define.inc}`；`*.RES` 等二进制不处理）；
   2. `pmmake demo\pmmake.pms` 生成 89 个 `.lpi`，再 `pmmake --build-tree=demo --jobs=8 --mode=Release` 全量编译；

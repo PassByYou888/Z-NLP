@@ -1,4 +1,4 @@
-# Z-NLP 发布构建与实测记录（2026-12-20，TestHost-3 / Windows Server 2025 x64）
+# Z-NLP 发布构建与实测记录（2026-12-20，CPU 环境 / Windows Server 2025 x64）
 
 本目录保存本次发布时在构建机上的原始输出摘要与 9 台演示的自检文本。所有命令均为实际执行，未做手工改写（自检文本原样复制自 `demo\Binary\*_selftest.txt`）。
 

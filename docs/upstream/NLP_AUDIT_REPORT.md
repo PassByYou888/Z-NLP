@@ -187,7 +187,7 @@ FPC 侧 Windows x64 / FreeBSD 15.1 / Linux arm64 的探针整包重编通过（`
 # FreeBSD（同网段）
 python <core-lib>\server\CrossSocket_FPC\ai_test\tools\rssh_port.py 192.0.2.105 22 root <password> exec 'cd /tmp/nlpx && ./arm_run.sh'
 
-# Linux arm64（先切到 Win11-TestHost 环境，VM 未起则先跑 <temp>\temp4\aarch64\start_debian_headless.ps1）
+# Linux arm64（先切到 Win11-测试环境 环境，VM 未起则先跑 <temp>\temp4\aarch64\start_debian_headless.ps1）
 python <core-lib>\server\CrossSocket_FPC\ai_test\tools\rssh_port.py 127.0.0.1 2226 root <password> exec 'cd /tmp/nlpx && ./arm_run.sh'
 
 # Delphi 泄漏
