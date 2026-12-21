@@ -52,7 +52,7 @@
 
 - `nlp_data\lexicon\`、`nlp_data\corpus\`、`nlp_data\GBK` 的整理过程记录在 `docs\upstream\NLP_CORPUS_LOADING_REPORT.md`、`docs\upstream\NLP_README.md` 与 `tools\tool_*.pas` 中：它们由项目脚本清洗、构建或合成，作为演示与自检语料随仓库分发。
 - `nlp_data\lexicon_src\` 是词表的可读来源文件。
-- 本次发布未逐份追查每条语料的原始出处；母体 `X:\Chinese\nlp_data\raw\`（约 506 MB 的原始下载语料）**没有**收进本仓库。
+- 本次发布未逐份追查每条语料的原始出处；母体 `<core-lib>\Chinese\nlp_data\raw\`（约 506 MB 的原始下载语料）**没有**收进本仓库。
 
 ### 1.9 演示程序（`demo\`）与代码生成工具配置（`source-data\`）
 

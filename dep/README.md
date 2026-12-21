@@ -2,7 +2,7 @@
 
 本目录不是可选的“示例依赖”，而是 `src\` 里的 30 个中文 NLP / GBK 单元与 `tools\` 的 8 个命令行工具能够编译、`demo\` 的 89 个演示台能够运行所需的**最小传递闭包**，共 **90 个文件**（40 个 `.pas`、48 个 `.inc`、2 个 `.obj`）。
 
-它由 `src\` 与 `tools\` 的源码按编译期真实引用关系（`uses` + `{$I}` + `{$L}` + `{$RESOURCE}`，并递归扫描 `.inc` 中的 include）计算得出；文件来自 Z 系母体根目录 `X:\`（39 个单元）与 `X:\ObjectData\`（`Z.ZDB.FilePackage_LIB.pas`），保留 `Z.*` 原文件名，没有改名。
+它由 `src\` 与 `tools\` 的源码按编译期真实引用关系（`uses` + `{$I}` + `{$L}` + `{$RESOURCE}`，并递归扫描 `.inc` 中的 include）计算得出；文件来自 Z 系母体根目录 `<core-lib>`（39 个单元）与 `<core-lib>\ObjectData\`（`Z.ZDB.FilePackage_LIB.pas`），保留 `Z.*` 原文件名，没有改名。
 
 ## 为什么中文 NLP 本体需要这个目录
 

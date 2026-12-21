@@ -128,10 +128,10 @@ Current results (verified after the layout migration):
 ## The FMX desks on V:
 
 Thirty-four NLP demos (501-534), each a self-contained project under
-`V:\_501_*` .. `V:\_534_*` with its own `.dpr / .dproj / .fmx / .pas`.
+`<demos>\_501_*` .. `<demos>\_534_*` with its own `.dpr / .dproj / .fmx / .pas`.
 
 All 501-534 are **FMX interactive desks**: they share
-`V:\Common\NlpDemo.Desk.pas` (`TDeskDemo` + `TDeskShell`), so every one of them
+`<demos>\Common\NlpDemo.Desk.pas` (`TDeskDemo` + `TDeskShell`), so every one of them
 has a real scrollable table of clickable rows, a detail memo, an explanation
 memo, an optional input box, and Run / Open file / Export CSV / Copy detail /
 Reset buttons. Visual language is shared on purpose (deep navy, one accent bar,
@@ -244,7 +244,7 @@ NLP_DataRootSource_    // 'search:<dir>' / 'env:NLP_DATA' / 'override' / 'fallba
 NLP_DataPath_('lexicon\freq_all.txt')
 NLP_RootPath_('Dict\BIG-TEXT')            // inputs that are not part of the data set
 NLP_ScratchPath_('demo_engine.txt')       // writable area: nlp_test\build\scratch
-NLP_SetDataRoot_('D:\my_data')            // explicit override, tests only
+NLP_SetDataRoot_('<workspace>')            // explicit override, tests only
 ```
 
 Resolution order: explicit override, then `NLP_DATA`, then the working directory

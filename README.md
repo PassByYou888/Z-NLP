@@ -129,7 +129,7 @@ score= 1.4213860000000000E+000
 
 要点：
 
-- `TNLP_Pipeline.Init_` 从 `nlp_data\lexicon\` 读取 `stopwords_all.txt`、`freq_all.txt`、`clean_thuocl_domain.txt`、`idf_all.txt`、`learned_sentiment.txt`（以及可选的 `*_ext.txt`），报告中的计数 0 表示该资源未加载；`Init_` 不会硬失败。也可以用 `NLP_SetDataRoot_('D:\my_data')` 显式指定数据根。
+- `TNLP_Pipeline.Init_` 从 `nlp_data\lexicon\` 读取 `stopwords_all.txt`、`freq_all.txt`、`clean_thuocl_domain.txt`、`idf_all.txt`、`learned_sentiment.txt`（以及可选的 `*_ext.txt`），报告中的计数 0 表示该资源未加载；`Init_` 不会硬失败。也可以用 `NLP_SetDataRoot_('<workspace>')` 显式指定数据根。
 - 其它能力入口：`Z.NLP.Parse`（`NLP_Take_` / `NLP_Take_All_` / `NLP_Take_Field_` / `NLP_Take_Table_`），`Z.NLP.Tables` 的类型化表，`Z.NLP.DataPack` 的打包读写，`Z.NLP.Search` 的检索，`Z.NLP.Bayes` 的训练与分类。
 
 ### 构建与演示
@@ -173,10 +173,10 @@ demo\Binary\_501_NLP_TextLab.exe --selftest
 - `_530_NLP_ResumeDesk --selftest` 在干净仓库里是 56/57：唯一失败项 `source.file` 是演示自检把默认语料文件名硬编码断言为 exe 旁的 `_530_NLP_ResumeDesk_resumes.txt`；而演示的 `LoadDefault` 在没有 exe 旁文件时会按设计回退到 `nlp_data\corpus\resume_demo\resumes.txt`（本次即如此），候选 12 条、8 列、排序等 56 项全部通过。这是演示断言只适配了母体二进制盘的布局，不是库或数据缺失；本次没有改动演示源码。
 - `_516_NLP_SentimentDesk` 等演示需要 `GBK\CharDict.BuildIn` 在 exe 旁边才能拿满词典分词；仓库根 `GBK\` 复制到 `demo\Binary\GBK\` 后 16/16 通过（未复制时 15/16，并打印 WARN）。
 - 只在 **Windows x64 + FPC 3.2.2 + Lazarus 4.8** 实测；Delphi（Win32/Win64）、Linux、macOS 未实测。`.lpi` 由 pmmake 生成，未提供 `.dproj`。
-- 母体 Delphi VCL 演示盘（`S:\NLP_Demo`，89 台）**没有**收进本仓库，本仓库只有 Lazarus/FPC 版 89 台（`demo\`）。
+- 母体 Delphi VCL 演示盘（`<demos>\NLP_Demo`，89 台）**没有**收进本仓库，本仓库只有 Lazarus/FPC 版 89 台（`demo\`）。
 - 母体 `nlp_data\raw\`（约 506 MB 原始下载语料）、`Dict\`（约 295 MB 大词典）、`*.OXC` 预编译包没有收进仓库；`nlp_data\` 只带词表与演示语料。
 - `Z.NLP.Parse.*` 在母体交接文档里有自己的兼容性/边界记录（见 `docs\upstream\NLP_HANDOVER.md`、`docs\upstream\Z.NLP.Parse.md`）；本次 8 个 Parse 演示台的编译与 583/586 的自检通过，不等于对任意文本的完备性保证。
-- `demo\screenshots\` 的 9 张图来自本次发布的 exe 实跑：PNG 由演示自检写出，再用 Z 系 MemoryRaster 光栅库（`C:\Temp\png2jpg\png2jpg.exe`，质量 85）转为 JPG 后入库；UI 文字图 JPG 体积（合计约 1.6 MB）反而大于原 PNG（约 0.57 MB），属于预期现象。
+- `demo\screenshots\` 的 9 张图来自本次发布的 exe 实跑：PNG 由演示自检写出，再用 Z 系 MemoryRaster 光栅库（`<temp>\png2jpg\png2jpg.exe`，质量 85）转为 JPG 后入库；UI 文字图 JPG 体积（合计约 1.6 MB）反而大于原 PNG（约 0.57 MB），属于预期现象。
 
 ## 算法、著作权、专利与许可说明
 

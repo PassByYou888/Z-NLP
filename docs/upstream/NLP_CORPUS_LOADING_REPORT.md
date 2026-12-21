@@ -1,6 +1,6 @@
 ﻿# 自然语言知识体系：语料库载入（单文件 / 目录递归 / 内置）与 demo 对齐报告
 
-日期：2026-12-01　库根：`X:\Chinese`　demo 根：`V:\_5NN_NLP_*`　二进制：`V:\Binary\_5NN_NLP_*.exe`
+日期：2026-12-01　库根：`<core-lib>\Chinese`　demo 根：`<demos>\_5NN_NLP_*`　二进制：`<demos>\Binary\_5NN_NLP_*.exe`
 
 ## 一、这一轮做了什么
 
@@ -37,7 +37,7 @@
 
 ## 四、测试矩阵
 
-回归程序 `X:\Chinese\nlp_tools\load_test.dpr`：全部 fixture 在运行时生成，25 项断言，覆盖编码矩阵、换行、二进制、空文件、注释、256KB 单行、带空格中文路径、目录递归/掩码/上限、内置根、pack→boot→载入。
+回归程序 `<core-lib>\Chinese\nlp_tools\load_test.dpr`：全部 fixture 在运行时生成，25 项断言，覆盖编码矩阵、换行、二进制、空文件、注释、256KB 单行、带空格中文路径、目录递归/掩码/上限、内置根、pack→boot→载入。
 
 | 目标 | 编译器 | 结果 |
 | --- | --- | --- |
@@ -58,7 +58,7 @@
 
 ## 五、demo 侧
 
-**全量重编**：`C:\temp\build_all_nlp.ps1`，按项目年代分两组开关（501–582 含 `ReleaseL0` + `ObjectData`，583–588 与它们自己的 `build_NNN.ps1` 一致），589 单独跑 `build_589.ps1`（带打包与资源链接）。
+**全量重编**：`<temp>\build_all_nlp.ps1`，按项目年代分两组开关（501–582 含 `ReleaseL0` + `ObjectData`，583–588 与它们自己的 `build_NNN.ps1` 一致），589 单独跑 `build_589.ps1`（带打包与资源链接）。
 
 - 88 个 demo：**88 通过**，0 失败。
 - 过程中定位到两个构建侧问题，与库无关：
@@ -72,7 +72,7 @@
 3. 状态栏显示 `NLP_Load_Stat_Text_` + 实际源路径 + 数据根；
 4. 自检扩展到 17 项，三种来源各断言一次：`source_dir_recursive docs=400`、`source_single_file docs=3`、`source_built_in docs=3`，末了回落到默认内置语料。
 
-501 自检结果：**CHECKS=17 PASS=17 FAIL=0**（`V:\Binary\nlp_data\output\501\selftest.txt`）。
+501 自检结果：**CHECKS=17 PASS=17 FAIL=0**（`<demos>\Binary\nlp_data\output\501\selftest.txt`）。
 
 顺带验证的重型 demo：**583 解析知识台 48/48 PASS**。
 
@@ -89,17 +89,17 @@
 
 ```powershell
 # 五个目标的语料载入回归（Windows FPC）
-cd X:\
-ppcx64 -Mdelphi -O- -B -FE C:\temp\loadtest\win -FU C:\temp\loadtest\win\pu `
+cd <core-lib>
+ppcx64 -Mdelphi -O- -B -FE <temp>\loadtest\win -FU <temp>\loadtest\win\pu `
   -FuX:\Chinese -FuX:\ -FuX:\ObjectData -FiX:\ -FiX:\Chinese `
-  X:\Chinese\nlp_tools\load_test.dpr
-C:\temp\loadtest\win\load_test.exe
+  <core-lib>\Chinese\nlp_tools\load_test.dpr
+<temp>\loadtest\win\load_test.exe
 
 # demo 全量重编
-pwsh -File C:\temp\build_all_nlp.ps1
-pwsh -File C:\temp\build_all_nlp.ps1 -Only '_501_NLP_TextLab'
+pwsh -File <temp>\build_all_nlp.ps1
+pwsh -File <temp>\build_all_nlp.ps1 -Only '_501_NLP_TextLab'
 
 # 501 自检
-V:\Binary\_501_NLP_TextLab.exe --selftest
-# 结果：V:\Binary\nlp_data\output\501\selftest.txt
+<demos>\Binary\_501_NLP_TextLab.exe --selftest
+# 结果：<demos>\Binary\nlp_data\output\501\selftest.txt
 ```

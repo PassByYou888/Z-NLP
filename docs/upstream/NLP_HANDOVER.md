@@ -358,7 +358,7 @@ digest meant anything:
   zero tokens, no error). It now follows the same order as `Z.GBKMediaCenter`:
   `$Z_GBK_DIR`, exe, `exe\GBK`, `exe\gbk`, cwd, `cwd\GBK`, `cwd\gbk`.
 - **Nothing may overwrite the mirror's includes** - `xplat_stage.ps1` used to
-  copy `X:\*.inc` over the copies in `nlp_test\zsrc`, which is a few revisions
+  copy `<core-lib>\*.inc` over the copies in `nlp_test\zsrc`, which is a few revisions
   older and ships its own `Z.Core.pas`. Mixing the new include with the old
   unit fails on ARM64 with nine `Identifier not found "FTrack_Queue"` errors.
   The stage now takes the mirror's includes first and fills gaps only.
@@ -370,18 +370,18 @@ the same units compiled fine everywhere else; deleting 74 artefacts fixed it.
 ### 10.2 Rebuild command that actually replaces the binary
 
 `fpc` wants `-FE<dir>` and `-FU<dir>` joined, not a separate argument. Passing
-`-FE`, `X:\...\out_win` makes fpc treat the directory as a source file
+`-FE`, `<core-lib>\...\out_win` makes fpc treat the directory as a source file
 (`Only one source file supported`) and drop the new exe in the current directory,
 leaving the old binary in place — this produced two false "the patch did not
 work" conclusions.
 
 ```powershell
-$fpc = 'C:\lazarus\fpc\3.2.2\bin\x86_64-win64\ppcx64.exe'
+$fpc = '<Lazarus>\fpc\3.2.2\bin\x86_64-win64\ppcx64.exe'
 & $fpc -Mdelphi -O- -B -FuX:\Chinese\nlp_test\zsrc -FuX:\Chinese -FuX:\ObjectData `
        -FiX:\Chinese\nlp_test\zsrc -FiX:\Chinese `
        -FUX:\Chinese\nlp_test\xplat\units_win -FEX:\Chinese\nlp_test\xplat\out_win `
        -kX:\Chinese\nlp_test\build\res\fastgbk_res.obj `
-       -kX:\Chinese\nlp_test\build\res\gbk_res.obj X:\Chinese\nlp_test\xplat\nlp_xplat.pas
+       -kX:\Chinese\nlp_test\build\res\gbk_res.obj <core-lib>\Chinese\nlp_test\xplat\nlp_xplat.pas
 ```
 
 `-O-` is not optional for FPC 3.2.2/3.2.3: at the default `-O2` it aborts

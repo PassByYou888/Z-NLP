@@ -1,6 +1,6 @@
 # Z.NLP 逐文件跨平台编译 + 运行时验证报告（第二轮）
 
-口径没变：单元清单取自 `X:\Chinese\Z.NLP*.pas`，共 **27 个**，每个单元在目标平台上单独
+口径没变：单元清单取自 `<core-lib>\Chinese\Z.NLP*.pas`，共 **27 个**，每个单元在目标平台上单独
 产出自己的 `.ppu` / `.dcu`，缺一个都不算通过。本轮把上一轮那份矩阵**整轮重跑**了一遍，
 并在此基础上把 FreeBSD / Linux-ARM64 的中文分词运行时也跑通了。
 
@@ -47,8 +47,8 @@
 
 ## 三、这轮挖出来的五个问题（全部已修，都不是「库编不过」）
 
-1. **stage 把两棵源码树的 include 混在了一起**。`X:\` 根目录的 `Z.Core.Hash_Tool.inc` 是
-   新版（48230 字节，含 `FTrack_Queue`），`X:\Chinese\nlp_test\zsrc` 镜像自带的是旧版
+1. **stage 把两棵源码树的 include 混在了一起**。`<core-lib>` 根目录的 `Z.Core.Hash_Tool.inc` 是
+   新版（48230 字节，含 `FTrack_Queue`），`<core-lib>\Chinese\nlp_test\zsrc` 镜像自带的是旧版
    （47926），而镜像的 `Z.Core.pas` 也是旧版。`xplat_stage.ps1` 原来无条件用根目录的 include
    覆盖镜像版，结果「旧 `Z.Core.pas` + 新 include」在 ARM64 上炸出 9 处
    `Identifier not found "FTrack_Queue"`。已改为**先取镜像自带、只补缺失、绝不覆盖**。
@@ -73,11 +73,11 @@
 
 | 文件 | 改动 |
 |---|---|
-| `X:\Chinese\Z.FastGBK.pas` | 字典搜索加 `GBK` / `gbk` 子目录（exe 与 cwd 各一遍），与 `Z.GBKMediaCenter` 对齐；已同步 `zsrc` 镜像与三台机器 |
-| `X:\Chinese\nlp_tools\xplat_stage.ps1` | include 改为按树隔离、只补缺失；保留 `lexicon/corpus` 计数校验 |
-| `X:\Chinese\nlp_tools\xplat_matrix_win.ps1` | 加 `-O-`（默认 -O2 会在同一行炸出内部错误）、命中内部错误清缓存重编一次并标注 |
-| `X:\Chinese\nlp_tools\xplat_report.ps1` | 修 per-unit 单元格空白（`PSCustomObject` 不支持字符串索引） |
-| `X:\Chinese\nlp_test\xplat\nlp_xplat.pas` | `Add_` 改走 `UnicodeString → UTF-8`；DIGEST 成为跨平台不变量 |
+| `<core-lib>\Chinese\Z.FastGBK.pas` | 字典搜索加 `GBK` / `gbk` 子目录（exe 与 cwd 各一遍），与 `Z.GBKMediaCenter` 对齐；已同步 `zsrc` 镜像与三台机器 |
+| `<core-lib>\Chinese\nlp_tools\xplat_stage.ps1` | include 改为按树隔离、只补缺失；保留 `lexicon/corpus` 计数校验 |
+| `<core-lib>\Chinese\nlp_tools\xplat_matrix_win.ps1` | 加 `-O-`（默认 -O2 会在同一行炸出内部错误）、命中内部错误清缓存重编一次并标注 |
+| `<core-lib>\Chinese\nlp_tools\xplat_report.ps1` | 修 per-unit 单元格空白（`PSCustomObject` 不支持字符串索引） |
+| `<core-lib>\Chinese\nlp_test\xplat\nlp_xplat.pas` | `Add_` 改走 `UnicodeString → UTF-8`；DIGEST 成为跨平台不变量 |
 
 `Z.NLP.DataPack.pas` 与 `Z.NLP.DemoUI.pas` 的平台处理沿用上一轮（真移植 / 守卫
 `{$IF DEFINED(FPC) OR NOT DEFINED(MSWINDOWS)}`），本轮重跑全部通过，无回退。
@@ -119,21 +119,21 @@ polarity     : positive
 
 ```powershell
 # stage（先跑这个，两台 unix 机器用的是同一份）
-pwsh -File X:\Chinese\nlp_tools\xplat_stage.ps1            # 输出 data staged: lexicon=17 corpus=15
-tar -czf C:\temp\nlpx.tgz -C C:\temp nlpx
+pwsh -File <core-lib>\Chinese\nlp_tools\xplat_stage.ps1            # 输出 data staged: lexicon=17 corpus=15
+tar -czf <temp>\nlpx.tgz -C <temp> nlpx
 
 # Windows / FPC 逐文件
-pwsh -File X:\Chinese\nlp_tools\xplat_matrix_win.ps1 -Out C:\temp\nlp_matrix_win.csv
+pwsh -File <core-lib>\Chinese\nlp_tools\xplat_matrix_win.ps1 -Out <temp>\nlp_matrix_win.csv
 
 # Delphi 桌面 + 交叉（每个目标一条）
-pwsh -File X:\Chinese\nlp_tools\xplat_matrix_delphi_x.ps1 -Compiler "...\bin\dcc32.exe"       -Lib "...\lib\win32\release"       -Out C:\temp\nlp_matrix_delphi32.csv   -Work C:\temp\dx\win32
-pwsh -File X:\Chinese\nlp_tools\xplat_matrix_delphi_x.ps1 -Compiler "...\bin\dccaarm64.exe"   -Lib "...\lib\android64\release"   -Out C:\temp\nlp_matrix_android64.csv -Work C:\temp\dx\android64
+pwsh -File <core-lib>\Chinese\nlp_tools\xplat_matrix_delphi_x.ps1 -Compiler "...\bin\dcc32.exe"       -Lib "...\lib\win32\release"       -Out <temp>\nlp_matrix_delphi32.csv   -Work <temp>\dx\win32
+pwsh -File <core-lib>\Chinese\nlp_tools\xplat_matrix_delphi_x.ps1 -Compiler "...\bin\dccaarm64.exe"   -Lib "...\lib\android64\release"   -Out <temp>\nlp_matrix_android64.csv -Work <temp>\dx\android64
 
 # FreeBSD / Linux-ARM64（FPC）
 sh ./xplat_matrix_posix.sh /tmp/nlpx /tmp/nlp_matrix.csv shared
 
 # 汇总
-pwsh -File X:\Chinese\nlp_tools\xplat_report.ps1 -Out X:\Chinese\NLP_XPLAT_MATRIX.md
+pwsh -File <core-lib>\Chinese\nlp_tools\xplat_report.ps1 -Out <core-lib>\Chinese\NLP_XPLAT_MATRIX.md
 ```
 
 探针（运行时）：

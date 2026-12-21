@@ -52,9 +52,9 @@ NLP_Boot_('');                                   // 有内嵌包就解包并接�
 | `dsAuto` 自动 | 有内置包用包，否则交给 `Z.NLP.Env` 找磁盘 | 兼容老代码，也是 `NLP_Boot_` 的默认行为 |
 
 ```pascal
-NLP_Boot_Ex_(dsDirectory, 'D:\nlp_data');                       // 就地用目录
-NLP_Boot_Ex_(dsPackFile, 'D:\packs\data.zdb');                  // 用包文件
-NLP_Boot_Ex_(dsPackFile, 'D:\packs\data.zdb', 'D:\my_cache');   // 换缓存根
+NLP_Boot_Ex_(dsDirectory, '<workspace>');                       // 就地用目录
+NLP_Boot_Ex_(dsPackFile, '<workspace>\data.zdb');                  // 用包文件
+NLP_Boot_Ex_(dsPackFile, '<workspace>\data.zdb', '<workspace>');   // 换缓存根
 NLP_Boot_Ex_(dsEmbedded, '');                                   // 用 exe 里那份
 NLP_Boot_('');                                                  // 自动
 ```
@@ -65,10 +65,10 @@ NLP_Boot_('');                                                  // 自动
 `NLP_Boot_` 的程序都自动支持**：
 
 ```
-app.exe --nlp-data=D:\some\nlp_data      目录，就地读，不复制
-app.exe --nlp-pack=D:\packs\data.zdb     包文件，先解到缓存
+app.exe --nlp-data=<workspace>\nlp_data      目录，就地读，不复制
+app.exe --nlp-pack=<workspace>\data.zdb     包文件，先解到缓存
 app.exe --nlp-embed                      强制用 exe 自带的包
-app.exe --nlp-cache=D:\cache             改缓存根（默认 %LOCALAPPDATA%\Z.NLP.DataPack）
+app.exe --nlp-cache=<workspace>             改缓存根（默认 %LOCALAPPDATA%\Z.NLP.DataPack）
 ```
 
 `=` 可以换成空格；路径带空格时加双引号。开关优先于内置包：给了 `--nlp-data` 就不会再去解包。
@@ -92,7 +92,7 @@ app.exe --nlp-cache=D:\cache             改缓存根（默认 %LOCALAPPDATA%\Z.
 **压缩放在容器外面，整包压一次。** 三万字表内部全是高频重复词形，整包压比分文件压更划算
 （跨文件共享字典），实现也只有一处。
 
-可选算法都来自 X 盘现成的库：`X:\Z.MemoryStream.pas` 的 `TMS64` 提供自描述接口
+可选算法都来自 核心库现成的库：`<core-lib>\Z.MemoryStream.pas` 的 `TMS64` 提供自描述接口
 `SelectCompressStream(scm, src, dst)` 写 1 字节方法号，`SelectDecompressStream(src, dst,
 var scm)` 自动识别，枚举是 `TSelectCompressionMethod`；ZLIB 走 Delphi 原生
 `TCompressionStream`（zlib DLL），速度是原生的。同一份 33.2 MB 数据实测七种算法：
@@ -219,7 +219,7 @@ else if not Ready then
 
 ## 7. 打包 CLI：`pack_nlp_data.exe`
 
-`X:\Chinese\nlp_tools\pack_nlp_data.dpr` 编译出 `V:\Binary\pack_nlp_data.exe`：
+`<core-lib>\Chinese\nlp_tools\pack_nlp_data.dpr` 编译出 `<demos>\Binary\pack_nlp_data.exe`：
 
 ```
 pack_nlp_data.exe <dataRoot> <outFile> [subdirs] [-codec=zlib|zlib_fast|zlib_max|lz4|snappy|none]
@@ -232,7 +232,7 @@ pack_nlp_data.exe <dataRoot> <outFile> [subdirs] [-codec=zlib|zlib_fast|zlib_max
 **排除 `raw\`**：那 506 MB 是原始语料，运行时没有任何加载器读它；要全量就把 `raw` 写进
 第三个参数（589 打包台左栏的「连 raw\ 一起打（全量，约 540 MB）」就是这个开关）。
 
-实测（数据源 `X:\Chinese\nlp_data`，共 171 文件 539.8 MB）：
+实测（数据源 `<core-lib>\Chinese\nlp_data`，共 171 文件 539.8 MB）：
 
 | 项 | 数字 |
 |---|---|
@@ -254,8 +254,8 @@ dpr 里 {$R 'nlp_pack.res'}                     编进 exe
 ```
 
 `NLP_Pack_Resource_Name = 'NLP_DATA_PACK'` 必须和 `.rc` 第一字段一致，类型是
-`RT_RCDATA`。`V:\_589_NLP_PackDesk\build_589.ps1` 把整条链串起来了，加 `-Repack`
-就从 `X:\Chinese\nlp_data` 重新生成包；不加就复用已有 `.RES`，只重编代码。
+`RT_RCDATA`。`<demos>\_589_NLP_PackDesk\build_589.ps1` 把整条链串起来了，加 `-Repack`
+就从 `<core-lib>\Chinese\nlp_data` 重新生成包；不加就复用已有 `.RES`，只重编代码。
 
 压缩前 exe 40.3 MB，压缩后 **18.3 MB**（省 22 MB）。
 
@@ -285,7 +285,7 @@ dpr 里 {$R 'nlp_pack.res'}                     编进 exe
 - **每份包占一份磁盘缓存**（33 MB）。同一指纹的多个程序共享一份；改过数据就是新指纹、
   新目录，旧的不会自动删，需要自己清 `%LOCALAPPDATA%\Z.NLP.DataPack`。
 - **压缩只对整包做**，解包时整包解压到临时文件再展开，所以**不支持**从压缩包里随机读单个
-  文件。真需要逐文件随机访问，得走另一条路（`X:\ObjectData\Z.ZDB2.FileEncoder.pas` 的
+  文件。真需要逐文件随机访问，得走另一条路（`<core-lib>\ObjectData\Z.ZDB2.FileEncoder.pas` 的
   分块并行压缩 + MD5 元数据），代价是容器格式整体换掉。
 - **`raw\` 默认不打。** 需要全量时显式把 `raw` 写进 `subdirs`，压缩后仍有百 MB 级。
 - **同名文件跨目录**会被拒绝打包（`-1` + `Status_` 说明是哪两个）。

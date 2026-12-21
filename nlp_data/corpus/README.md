@@ -1,6 +1,6 @@
 # corpus/ 清单
 
-数据根：`V:\Binary\nlp_data`。所有文本均为 UTF-8、无 BOM、CRLF，一个物理行 = 一条记录（`*.txt` 之外的目录为多文件样例集）。
+数据根：`<demos>\Binary\nlp_data`。所有文本均为 UTF-8、无 BOM、CRLF，一个物理行 = 一条记录（`*.txt` 之外的目录为多文件样例集）。
 本清单与 `corpus_audit.ps1` 的检查项对应：任何新增文件都必须写明格式与消费者，否则审计会在 `missing=` 一栏报出来。
 
 ## 一、标注语料（训练 / 评估）

@@ -1,6 +1,6 @@
 # docs —— 母体文档（原样收录）
 
-本目录的 `upstream\` 子目录是从母体 `X:\Chinese\` 原样复制（未改写字节）的 8 份工程文档：
+本目录的 `upstream\` 子目录是从母体 `<core-lib>\Chinese\` 原样复制（未改写字节）的 8 份工程文档：
 
 | 文件 | 内容 |
 |---|---|
@@ -15,6 +15,6 @@
 
 ## 阅读提示
 
-- 这些文档写于母体开发期，里面提到的 `X:\Chinese\`、`Q:\NLP_Demo\` 等绝对路径以及 `nlp_test\`、`nlp_tools\*.lpi` 等开发期文件**在仓库中不存在**，请按本仓库的目录结构（`src\` / `dep\` / `demo\` / `tools\` / `nlp_data\` / `GBK\`）对应阅读。
-- 文档中关于 Delphi 演示（`S:\NLP_Demo`，89 台 VCL 版）的描述属于母体历史，本仓库只收录并实测了 Lazarus/FPC 的 89 台演示（`demo\`）。
+- 这些文档写于母体开发期，里面提到的 `<core-lib>\Chinese\`、`<demos>\NLP_Demo\` 等绝对路径以及 `nlp_test\`、`nlp_tools\*.lpi` 等开发期文件**在仓库中不存在**，请按本仓库的目录结构（`src\` / `dep\` / `demo\` / `tools\` / `nlp_data\` / `GBK\`）对应阅读。
+- 文档中关于 Delphi 演示（`<demos>\NLP_Demo`，89 台 VCL 版）的描述属于母体历史，本仓库只收录并实测了 Lazarus/FPC 的 89 台演示（`demo\`）。
 - 母体文档里的实测数字与本次发布在干净仓库内重跑的数字可能不同；本次的构建与自检记录见 `source-data\verification\summary.md`。

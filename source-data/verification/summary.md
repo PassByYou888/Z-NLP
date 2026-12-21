@@ -1,4 +1,4 @@
-# Z-NLP 发布构建与实测记录（2026-12-20，AIBASE3 / Windows Server 2025 x64）
+# Z-NLP 发布构建与实测记录（2026-12-20，TestHost-3 / Windows Server 2025 x64）
 
 本目录保存本次发布时在构建机上的原始输出摘要与 9 台演示的自检文本。所有命令均为实际执行，未做手工改写（自检文本原样复制自 `demo\Binary\*_selftest.txt`）。
 
@@ -57,7 +57,7 @@ pmmake --build-tree=demo --jobs=8 --mode=Release
                                    -> tree=89 ok=89 failed=0 skipped=0 elapsed=137.6s
 ```
 
-## 5. 本仓库 exe 的运行自检（`--selftest`，数据根由 `Z.NLP.Env` 自动搜索到 `R:\Z-NLP\nlp_data`）
+## 5. 本仓库 exe 的运行自检（`--selftest`，数据根由 `Z.NLP.Env` 自动搜索到 `<repos>\Z-NLP\nlp_data`）
 
 | Demo | 自检结果 | 备注 |
 |---|---|---|
