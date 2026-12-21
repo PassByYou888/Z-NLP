@@ -10,6 +10,16 @@ GitHub: <https://github.com/PassByYou888/Z-NLP> ｜ 中文版: [README.md](READM
 
 `Z-NLP` targets engineering problems of the kind "turn Chinese text into a computable, structured result". There is no large language model, no neural network and no GPU: everything is dictionary + statistics + rules + finite-state scanning, suited to **offline, embeddable, explainable and reproducible** Delphi / Lazarus programs.
 
+```mermaid
+flowchart LR
+    T["Chinese text"] --> N["Normalisation and correction"]
+    N --> S["Segmentation and stop-word filtering"]
+    S --> K["Keywords and summary"]
+    S --> E["Sentiment and similarity"]
+    S --> B["Naive Bayes classification"]
+    S --> P["Parse suite: entities / fields / tables"]
+```
+
 ### Typical uses
 
 - **Text analysis desk**: Chinese word segmentation, stop-word filtering, keyword extraction (TF-IDF / weighted tables), extractive summary, sentence/document sentiment scoring, cosine similarity between two texts, exact full-text search.
@@ -27,16 +37,16 @@ GitHub: <https://github.com/PassByYou888/Z-NLP> ｜ 中文版: [README.md](READM
 
 ## Dependencies and repository layout
 
-| Folder | Contents | Size |
-|---|---|---|
-| `src\` | The Chinese NLP and GBK library: 30 `.pas` (25 `Z.NLP.*` including the 8-stage `Z.NLP.Parse` suite, 4 `Z.GBK*` and `Z.FastGBK`) + `GBK.RES`, `FastGBK.RES`, `GBK.rc`, `FastGBK.rc` | 34 files, ~20,608 lines, 2.5 MB |
-| `dep\` | Minimal compile-time transitive closure of the Z base library: 40 `.pas` + 48 `.inc` + 2 `.obj` (`Z.MD5_32.obj`, `Z.MD5_64.obj`); grouping in [dep/README.md](dep/README.md) | 90 files, 4.8 MB |
-| `demo\` | 89 Lazarus/FPC demo desks (`_501`–`_589`, each with `.lpr` / `.pas` / `.lfm` / `.lpi`), `Common\NLPDemo.Kit.pas` and inspection scripts, `pmmake.pms`, `screenshots\` | 441 source files (incl. 89 `.lpi`), 9.1 MB |
-| `tools\` | 8 upstream command-line tools `tool_*.pas` that build the lexicons/corpora, see [tools/README.md](tools/README.md) | 8 files, 1,475 lines |
-| `nlp_data\` | Runtime data root: `lexicon\` (18 tables, 30.8 MB: `freq_all.txt`, `idf_all.txt`, `clean_thuocl_*.txt`, `stopwords_all.txt`, `learned_sentiment.txt` …), `corpus\` (84 corpus/demo documents, 54.4 MB, incl. `industry\`, `contract_demo\`, `resume_demo\` …), `lexicon_src\` (7 source files) | 109 files, 85.2 MB |
-| `GBK\` | 16 GBK `*.BuildIn` dictionaries (pinyin, simplified/traditional, CharDict …); demos expect a copy beside the exe | 16 files, 4.8 MB |
-| `docs\` | 8 parent-project documents (`upstream\NLP_README.md` …) and [docs/README.md](docs/README.md) | 0.2 MB |
-| `source-data\` | The actual CodeBuilder config, the PRP identity job and `.OX2` models, build & verification records ([source-data/README.md](source-data/README.md)) | — |
+Folders are laid out by responsibility; the contents and size of each are listed below.
+
+- `src\` — the Chinese NLP and GBK library: 30 `.pas` files (25 `Z.NLP.*` including the 8-unit `Z.NLP.Parse` suite, 4 `Z.GBK*` and `Z.FastGBK`) plus `GBK.RES`, `FastGBK.RES`, `GBK.rc` and `FastGBK.rc`; 34 files, about 20,608 lines, 2.5 MB.
+- `dep\` — minimal compile-time transitive closure of the Z base library: 40 `.pas`, 48 `.inc` and 2 `.obj` (`Z.MD5_32.obj`, `Z.MD5_64.obj`); 90 files, 4.8 MB; grouping and provenance are in [dep/README.md](dep/README.md).
+- `demo\` — 89 Lazarus/FPC demo desks (`_501`–`_589`, each with `.lpr`, `.pas`, `.lfm` and `.lpi`), `Common\NLPDemo.Kit.pas` and inspection scripts, the `pmmake.pms` build script and `screenshots\`; 441 source files (including 89 `.lpi`), 9.1 MB.
+- `tools\` — 8 upstream command-line tools `tool_*.pas` that build the lexicons and corpora; 8 files, 1,475 lines, documented in [tools/README.md](tools/README.md).
+- `nlp_data\` — runtime data root: `lexicon\` (18 tables, 30.8 MB, including `freq_all.txt`, `idf_all.txt`, `clean_thuocl_*.txt`, `stopwords_all.txt`, `learned_sentiment.txt`), `corpus\` (84 corpus/demo documents, 54.4 MB, including `industry\`, `contract_demo\`, `resume_demo\`), `lexicon_src\` (7 source files); 109 files, 85.2 MB.
+- `GBK\` — 16 GBK `*.BuildIn` dictionaries (pinyin, simplified/traditional, CharDict and so on), 4.8 MB; demos expect a copy beside the exe.
+- `docs\` — 8 parent-project documents (`upstream\NLP_README.md` and others) plus [docs/README.md](docs/README.md), 0.2 MB.
+- `source-data\` — the CodeBuilder config actually used for this release, the PRP identity job and `.OX2` models, build and verification records; see [source-data/README.md](source-data/README.md).
 
 **Compiler and platform**: verified on Windows Server 2025 x64 with FPC 3.2.2 + Lazarus 4.8 (`lazbuild`) for all 89 demo desks. The units are written in Delphi syntax mode (`FPC_DELPHI_MODE`) and contain `{$IFDEF FPC}` / `MSWINDOWS` / `POSIX` branches, but **Delphi, Linux and macOS were not compiled or run in this round**.
 
@@ -44,34 +54,41 @@ GitHub: <https://github.com/PassByYou888/Z-NLP> ｜ 中文版: [README.md](READM
 
 ## Unit map (`src\`)
 
-| Group | Unit | Purpose |
-|---|---|---|
-| Token basics | `Z.NLP.Tokenizer.pas` | Chinese segmentation (dictionary + statistics + new-word fallback) |
-| | `Z.NLP.Normalize.pas` | Text normalisation (width, whitespace, invisible characters, unified forms) |
-| | `Z.NLP.Correct.pas` | Typo / confusable-character correction with context constraints |
-| | `Z.NLP.Mask.pas` | PII masking (phone, ID, e-mail, licence plate …) |
-| Statistics & models | `Z.NLP.Bayes.pas` | Naive Bayes text classification |
-| | `Z.NLP.Vector.pas` | Sparse term vectors and similarity |
-| | `Z.NLP.Keyword.pas` | Keyword extraction (TF-IDF / weight maps) |
-| | `Z.NLP.Sentiment.pas` | Lexicon-driven sentiment score and polarity |
-| | `Z.NLP.Summary.pas` | Sentence-level extractive summary |
-| | `Z.NLP.Search.pas` | Exact text search |
-| | `Z.NLP.Extract.pas` | Structured fields out of free text |
-| | `Z.NLP.NewWord.pas` | Candidate new-word mining with two statistics |
-| Corpus & packaging | `Z.NLP.Corpus.pas` | Corpus and lexicon I/O |
-| | `Z.NLP.Tables.pas` | Typed table containers (no Variant anywhere) |
-| | `Z.NLP.DataPack.pas` | zlib data pack with header and verification |
-| | `Z.NLP.Env.pas` | Data-root resolution: walks up from the exe / working directory looking for `nlp_data\` (`NLP_DataRoot_`, `NLP_SetDataRoot_`, `NLP_DataPath_`) |
-| | `Z.NLP.Pipeline.pas` | Facade `TNLP_Pipeline` (tokenise → keywords → sentiment → similarity → classify) and `NLP_Pipeline_SelfTest_` |
-| Parse suite | `Z.NLP.Parse.pas` | Facade: `uses Z.NLP.Parse` is enough |
-| | `Z.NLP.Parse.Core.pas` | Shared types and language knowledge |
-| | `Z.NLP.Parse.Atom.pas` | Position-anchored scanners for 15 atom kinds (Chinese and English) |
-| | `Z.NLP.Parse.Match.pas` | Token-aware candidates, gazetteer, validation, overlap resolution |
-| | `Z.NLP.Parse.Pattern.pas` | A small declarative pattern language |
-| | `Z.NLP.Parse.Schema.pas` | Named fields with one rule per field |
-| | `Z.NLP.Parse.Table.pas` | Pasted tabular text → rows and cells |
-| | `Z.NLP.Parse.Induce.pas` | Pattern induction from a few positive/negative examples |
-| GBK family | `Z.GBK.pas`, `Z.FastGBK.pas`, `Z.GBKBig.pas`, `Z.GBKVec.pas`, `Z.GBKMediaCenter.pas` | GBK pinyin encoding, simplified/traditional conversion, BigKey/BigWord dictionaries, GBK vector queries, GBK media lexicon |
+The 30 units in `src\` fall into six groups. The token basics group cleans and segments raw text; statistics and models provide keywords, summaries, sentiment, similarity, search, classification and new words; corpus and packaging cover lexicons, typed tables, data packs and data-root resolution; the `Z.NLP.Parse` suite reads free text as entities, fields, tables and rules; and the GBK family supplies pinyin, simplified/traditional conversion and large dictionaries. Their layers are shown below.
+
+```mermaid
+flowchart TD
+    TEXT["Chinese text"] --> BASE["Token basics: Normalize / Correct / Mask / Tokenizer"]
+    BASE --> STAT["Statistics and models: Keyword / Summary / Sentiment / Vector / Search / Extract / Bayes / NewWord"]
+    BASE --> PARSE["Parse suite Z.NLP.Parse: entities / fields / tables / rules"]
+    STAT --> PIPE["One-stop facade Z.NLP.Pipeline"]
+    PARSE --> PIPE
+    DATA["Corpus and packaging: Corpus / Tables / DataPack / Env"] --> PIPE
+    GBK["GBK family: pinyin / conversion / dictionaries / media lexicon"] --> BASE
+```
+
+**Token basics**: `Z.NLP.Tokenizer.pas` does Chinese segmentation (dictionary + statistics + new-word fallback); `Z.NLP.Normalize.pas` normalises text (full-width/half-width, whitespace, invisible characters, unified forms); `Z.NLP.Correct.pas` corrects typos and confusable characters with context constraints; `Z.NLP.Mask.pas` masks PII such as phone numbers, ID numbers, e-mail addresses and licence plates.
+
+**Statistics and models**: `Z.NLP.Bayes.pas` is Naive Bayes text classification; `Z.NLP.Vector.pas` builds sparse term vectors and computes similarity; `Z.NLP.Keyword.pas` extracts keywords (TF-IDF / weight maps); `Z.NLP.Sentiment.pas` scores sentiment and polarity from lexicons; `Z.NLP.Summary.pas` produces sentence-level extractive summaries; `Z.NLP.Search.pas` provides exact text search; `Z.NLP.Extract.pas` pulls structured fields (keywords, summary, classification aids) out of free text; `Z.NLP.NewWord.pas` mines candidate new words with two statistics.
+
+**Corpus and packaging**: `Z.NLP.Corpus.pas` reads and writes corpora and lexicons; `Z.NLP.Tables.pas` provides typed table containers (no Variant anywhere); `Z.NLP.DataPack.pas` is a zlib data pack with a header and checksums for single-file distribution of lexicons, corpora and resources; `Z.NLP.Env.pas` resolves the data root by walking up from the exe or working directory looking for `nlp_data\` (`NLP_DataRoot_`, `NLP_SetDataRoot_`, `NLP_DataPath_`); `Z.NLP.Pipeline.pas` is the one-stop facade `TNLP_Pipeline` (tokenise, keywords, sentiment, similarity, classify) plus `NLP_Pipeline_SelfTest_`.
+
+**Parse suite `Z.NLP.Parse`**: `Z.NLP.Parse.pas` is the facade (a single `uses Z.NLP.Parse` is enough); `Z.NLP.Parse.Core.pas` holds shared types and language knowledge; `Z.NLP.Parse.Atom.pas` provides position-anchored scanners for 15 atom kinds in Chinese and English; `Z.NLP.Parse.Match.pas` handles token-aware candidates, gazetteer lookup, validation and overlap resolution; `Z.NLP.Parse.Pattern.pas` is a small declarative pattern language; `Z.NLP.Parse.Schema.pas` extracts named fields with one rule per field; `Z.NLP.Parse.Table.pas` turns pasted tabular text into rows and cells; `Z.NLP.Parse.Induce.pas` induces rules and patterns from a few positive and negative examples. A piece of free text can take four paths at once inside the parse suite and finally converge into fields and rules:
+
+```mermaid
+flowchart LR
+    T["Free text"] --> A["Atom scan: 15 entity kinds"]
+    T --> S["Field schema: one rule per field"]
+    T --> G["Tabular text: rows and cells"]
+    T --> E["Positive and negative examples: rule induction"]
+    A --> M["Candidate match and overlap resolution"]
+    S --> M
+    M --> OUT["Entities / fields / tables / rules"]
+    G --> OUT
+    E --> OUT
+```
+
+**GBK family**: `Z.GBK.pas`, `Z.FastGBK.pas`, `Z.GBKBig.pas`, `Z.GBKVec.pas` and `Z.GBKMediaCenter.pas` together provide GBK pinyin encoding, simplified/traditional/Hong-Kong conversion, BigKey/BigWord dictionaries, GBK vector queries and the GBK media lexicon.
 
 Design details are in `docs\upstream\NLP_README.md`, `docs\upstream\Z.NLP.DataPack.md` and `docs\upstream\Z.NLP.Parse.md`.
 

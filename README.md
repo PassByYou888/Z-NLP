@@ -10,6 +10,16 @@ GitHub: <https://github.com/PassByYou888/Z-NLP> ｜ English README: [README_en.m
 
 `Z-NLP` 面向“把中文文本变成可计算的结构化结果”这一类工程问题：没有大模型、没有神经网络、不需要 GPU，全部由词典 + 统计 + 规则 + 有限状态扫描完成，适合需要**离线、可嵌入、可解释、结果可复现**的桌面或服务端 Delphi / Lazarus 程序。
 
+```mermaid
+flowchart LR
+    T["中文文本"] --> N["规范化与纠错"]
+    N --> S["分词与停用词过滤"]
+    S --> K["关键词与摘要"]
+    S --> E["情感与相似度"]
+    S --> B["朴素贝叶斯分类"]
+    S --> P["解析套件：实体 / 字段 / 表格"]
+```
+
 ### 适用场景
 
 - **文本分析台**：中文分词、停用词过滤、关键词抽取（TF-IDF / 权重表）、抽取式摘要、句级/篇级情感打分、两段文本的余弦相似度、全文检索。
@@ -27,16 +37,16 @@ GitHub: <https://github.com/PassByYou888/Z-NLP> ｜ English README: [README_en.m
 
 ## 依赖与仓库结构
 
-| 目录 | 内容 | 规模 |
-|---|---|---|
-| `src\` | 中文 NLP 与 GBK 本体：30 个 `.pas`（25 个 `Z.NLP.*`，其中含 `Z.NLP.Parse` 解析套件 8 个；另有 `Z.GBK*` 4 个与 `Z.FastGBK`）+ `GBK.RES`、`FastGBK.RES`、`GBK.rc`、`FastGBK.rc` | 34 个文件，约 20,608 行，2.5 MB |
-| `dep\` | 编译期最小传递闭包：Z 系基础库 40 个 `.pas` + 48 个 `.inc` + 2 个 `.obj`（`Z.MD5_32.obj`、`Z.MD5_64.obj`）；来源与分组见 [dep\README.md](dep/README.md) | 90 个文件，4.8 MB |
-| `demo\` | 89 个 Lazarus/FPC 演示台（`_501`–`_589`，每个含 `.lpr` / `.pas` / `.lfm` / `.lpi`）、`Common\NLPDemo.Kit.pas` 与巡检脚本、`pmmake.pms` 构建脚本、`screenshots\` 实拍截图 | 441 个源文件（含 89 个 `.lpi`），9.1 MB |
-| `tools\` | 8 个上游命令行工具 `tool_*.pas`（词表/语料构建），说明见 [tools\README.md](tools/README.md) | 8 个文件，1,475 行 |
-| `nlp_data\` | 运行数据根：`lexicon\`（18 个词表，30.8 MB，含 `freq_all.txt`、`idf_all.txt`、`clean_thuocl_*.txt`、`stopwords_all.txt`、`learned_sentiment.txt` 等）、`corpus\`（84 个语料/演示文档，54.4 MB，含 `industry\`、`contract_demo\`、`resume_demo\` 等）、`lexicon_src\`（词表来源 7 个文件） | 109 个文件，85.2 MB |
-| `GBK\` | 16 个 GBK `*.BuildIn` 字典文件（拼音、简繁、CharDict 等），演示台运行时需要把它放到 exe 旁边 | 16 个文件，4.8 MB |
-| `docs\` | 母体文档 8 份（`upstream\NLP_README.md` 等）与阅读提示 [docs\README.md](docs/README.md) | 0.2 MB |
-| `source-data\` | 本次发布实际使用的 CodeBuilder 配置、PRP 空规则任务单与 `.OX2` 模型、构建与实测记录（[source-data\README.md](source-data/README.md)） | — |
+仓库按职责分目录平铺，每个目录的内容与规模如下。
+
+- `src\` —— 中文 NLP 与 GBK 本体：30 个 `.pas`（25 个 `Z.NLP.*`，其中含 `Z.NLP.Parse` 解析套件 8 个；另有 `Z.GBK*` 4 个与 `Z.FastGBK`）加上 `GBK.RES`、`FastGBK.RES`、`GBK.rc`、`FastGBK.rc`，共 34 个文件，约 20,608 行，2.5 MB。
+- `dep\` —— 编译期最小传递闭包：Z 系基础库 40 个 `.pas`、48 个 `.inc`、2 个 `.obj`（`Z.MD5_32.obj`、`Z.MD5_64.obj`），共 90 个文件，4.8 MB；来源与分组见 [dep\README.md](dep/README.md)。
+- `demo\` —— 89 个 Lazarus/FPC 演示台（`_501`–`_589`，每个含 `.lpr`、`.pas`、`.lfm`、`.lpi`）、`Common\NLPDemo.Kit.pas` 与巡检脚本、`pmmake.pms` 构建脚本、`screenshots\` 实拍截图，共 441 个源文件（含 89 个 `.lpi`），9.1 MB。
+- `tools\` —— 8 个上游命令行工具 `tool_*.pas`（词表/语料构建），共 8 个文件、1,475 行，说明见 [tools\README.md](tools/README.md)。
+- `nlp_data\` —— 运行数据根：`lexicon\`（18 个词表，30.8 MB，含 `freq_all.txt`、`idf_all.txt`、`clean_thuocl_*.txt`、`stopwords_all.txt`、`learned_sentiment.txt` 等）、`corpus\`（84 个语料/演示文档，54.4 MB，含 `industry\`、`contract_demo\`、`resume_demo\` 等）、`lexicon_src\`（词表来源 7 个文件），共 109 个文件，85.2 MB。
+- `GBK\` —— 16 个 GBK `*.BuildIn` 字典文件（拼音、简繁、CharDict 等），4.8 MB；演示台运行时需要把它放到 exe 旁边。
+- `docs\` —— 母体文档 8 份（`upstream\NLP_README.md` 等）与阅读提示 [docs\README.md](docs/README.md)，0.2 MB。
+- `source-data\` —— 本次发布实际使用的 CodeBuilder 配置、PRP 空规则任务单与 `.OX2` 模型、构建与实测记录，见 [source-data\README.md](source-data/README.md)。
 
 **编译器与平台**：本次在 Windows Server 2025 x64 上用 FPC 3.2.2 + Lazarus 4.8（`lazbuild`）实测编译全部 89 个演示台；单元代码按 Delphi 语法模式（`FPC_DELPHI_MODE`）书写，源码含 `{$IFDEF FPC}` / `MSWINDOWS` / `POSIX` 分支，但**本轮没有在 Delphi、Linux、macOS 上编译或运行**，请以实测范围为准。
 
@@ -44,34 +54,41 @@ GitHub: <https://github.com/PassByYou888/Z-NLP> ｜ English README: [README_en.m
 
 ## 单元地图（`src\`）
 
-| 分组 | 单元 | 作用 |
-|---|---|---|
-| 字词基础 | `Z.NLP.Tokenizer.pas` | 中文分词（词典 + 统计 + 新词回退） |
-| | `Z.NLP.Normalize.pas` | 文本规范化（全半角、空白、不可见字符、统一写法） |
-| | `Z.NLP.Correct.pas` | 错别字 / 混淆字纠正（带上下文约束） |
-| | `Z.NLP.Mask.pas` | 敏感信息掩码（手机号、证件号、邮箱、车牌等） |
-| 统计与模型 | `Z.NLP.Bayes.pas` | 朴素贝叶斯文本分类 |
-| | `Z.NLP.Vector.pas` | 稀疏词项向量与相似度计算 |
-| | `Z.NLP.Keyword.pas` | 关键词抽取（TF-IDF / 权重表） |
-| | `Z.NLP.Sentiment.pas` | 词典驱动的情感打分与极性判定 |
-| | `Z.NLP.Summary.pas` | 句子级抽取式摘要 |
-| | `Z.NLP.Search.pas` | 精确文本检索 |
-| | `Z.NLP.Extract.pas` | 从自由文本抽取结构化字段（关键词、摘要、分类辅助） |
-| | `Z.NLP.NewWord.pas` | 候选新词发现（两类统计量） |
-| 语料与打包 | `Z.NLP.Corpus.pas` | 语料与词表读写 |
-| | `Z.NLP.Tables.pas` | 类型化表容器（全程不用 Variant） |
-| | `Z.NLP.DataPack.pas` | zlib 数据包（词表/语料/资源的单文件分发与校验） |
-| | `Z.NLP.Env.pas` | 数据根解析：从 exe 或工作目录向上搜索 `nlp_data\`（`NLP_DataRoot_`、`NLP_SetDataRoot_`、`NLP_DataPath_` 等） |
-| | `Z.NLP.Pipeline.pas` | 一站式门面 `TNLP_Pipeline`（分词→关键词→情感→相似→分类）与 `NLP_Pipeline_SelfTest_` |
-| 解析套件 | `Z.NLP.Parse.pas` | 套件门面（只 `uses Z.NLP.Parse` 即可） |
-| | `Z.NLP.Parse.Core.pas` | 共享类型与语言知识（楼层） |
-| | `Z.NLP.Parse.Atom.pas` | 位置锚定的 15 类原子扫描器（中英文） |
-| | `Z.NLP.Parse.Match.pas` | 词元感知的候选、地名词典、校验、重叠消解 |
-| | `Z.NLP.Parse.Pattern.pas` | 小型声明式模式语言 |
-| | `Z.NLP.Parse.Schema.pas` | 按“每字段一条规则”的具名字段抽取 |
-| | `Z.NLP.Parse.Table.pas` | 粘贴的表格文本 → 行列 |
-| | `Z.NLP.Parse.Induce.pas` | 从少量正反示例归纳规则/模式 |
-| GBK 体系 | `Z.GBK.pas`、`Z.FastGBK.pas`、`Z.GBKBig.pas`、`Z.GBKVec.pas`、`Z.GBKMediaCenter.pas` | GBK 拼音编码、简繁/港繁转换、BigKey/BigWord 大词典、GBK 向量查询、GBK 媒体词库 |
+`src\` 的 30 个单元分成六组：字词基础负责把原始文本切干净、切正确；统计与模型给出关键词、摘要、情感、相似度、检索、分类与新词；语料与打包负责词表语料、类型化表、数据包与数据根路径；`Z.NLP.Parse` 解析套件把一段文本读成实体、字段、表格与规则；GBK 体系提供拼音、简繁与大数据词典。它们之间的层次关系如下图。
+
+```mermaid
+flowchart TD
+    TEXT["中文文本"] --> BASE["字词基础：Normalize / Correct / Mask / Tokenizer"]
+    BASE --> STAT["统计与模型：Keyword / Summary / Sentiment / Vector / Search / Extract / Bayes / NewWord"]
+    BASE --> PARSE["解析套件 Z.NLP.Parse：实体 / 字段 / 表格 / 规则"]
+    STAT --> PIPE["一站式门面 Z.NLP.Pipeline"]
+    PARSE --> PIPE
+    DATA["语料与打包：Corpus / Tables / DataPack / Env"] --> PIPE
+    GBK["GBK 体系：拼音 / 简繁 / 大词典 / 媒体词库"] --> BASE
+```
+
+**字词基础**：`Z.NLP.Tokenizer.pas` 负责中文分词（词典 + 统计 + 新词回退）；`Z.NLP.Normalize.pas` 负责文本规范化（全半角、空白、不可见字符、统一写法）；`Z.NLP.Correct.pas` 负责错别字与混淆字纠正（带上下文约束）；`Z.NLP.Mask.pas` 负责敏感信息掩码（手机号、证件号、邮箱、车牌等）。
+
+**统计与模型**：`Z.NLP.Bayes.pas` 是朴素贝叶斯文本分类；`Z.NLP.Vector.pas` 是稀疏词项向量与相似度计算；`Z.NLP.Keyword.pas` 做关键词抽取（TF-IDF / 权重表）；`Z.NLP.Sentiment.pas` 做词典驱动的情感打分与极性判定；`Z.NLP.Summary.pas` 做句子级抽取式摘要；`Z.NLP.Search.pas` 做精确文本检索；`Z.NLP.Extract.pas` 从自由文本抽取结构化字段（关键词、摘要、分类辅助）；`Z.NLP.NewWord.pas` 用两类统计量发现候选新词。
+
+**语料与打包**：`Z.NLP.Corpus.pas` 负责语料与词表读写；`Z.NLP.Tables.pas` 是类型化表容器（全程不用 Variant）；`Z.NLP.DataPack.pas` 是带表头与校验的 zlib 数据包（词表/语料/资源的单文件分发）；`Z.NLP.Env.pas` 负责数据根解析，从 exe 或工作目录向上搜索 `nlp_data\`（`NLP_DataRoot_`、`NLP_SetDataRoot_`、`NLP_DataPath_` 等）；`Z.NLP.Pipeline.pas` 是一站式门面 `TNLP_Pipeline`（分词→关键词→情感→相似→分类）与 `NLP_Pipeline_SelfTest_`。
+
+**解析套件 `Z.NLP.Parse`**：`Z.NLP.Parse.pas` 是套件门面（只 `uses Z.NLP.Parse` 即可）；`Z.NLP.Parse.Core.pas` 提供共享类型与语言知识（楼层）；`Z.NLP.Parse.Atom.pas` 是位置锚定的 15 类原子扫描器（中英文）；`Z.NLP.Parse.Match.pas` 做词元感知的候选、地名词典、校验与重叠消解；`Z.NLP.Parse.Pattern.pas` 是一种小型声明式模式语言；`Z.NLP.Parse.Schema.pas` 按“每字段一条规则”抽取具名字段；`Z.NLP.Parse.Table.pas` 把粘贴的表格文本转成行列；`Z.NLP.Parse.Induce.pas` 从少量正反示例归纳规则与模式。一段自由文本进入解析套件后可以同时走四条路径，最后汇成字段与规则：
+
+```mermaid
+flowchart LR
+    T["自由文本"] --> A["原子扫描：15 类实体"]
+    T --> S["字段模式：每字段一条规则"]
+    T --> G["表格文本：转行列"]
+    T --> E["正反示例：归纳规则"]
+    A --> M["候选匹配与重叠消解"]
+    S --> M
+    M --> OUT["实体 / 字段 / 表格 / 规则"]
+    G --> OUT
+    E --> OUT
+```
+
+**GBK 体系**：`Z.GBK.pas`、`Z.FastGBK.pas`、`Z.GBKBig.pas`、`Z.GBKVec.pas`、`Z.GBKMediaCenter.pas` 共同提供 GBK 拼音编码、简繁/港繁转换、BigKey/BigWord 大词典、GBK 向量查询与 GBK 媒体词库。
 
 更详细的单元设计与数据结构见 `docs\upstream\NLP_README.md`、`docs\upstream\Z.NLP.DataPack.md`、`docs\upstream\Z.NLP.Parse.md`。
 
