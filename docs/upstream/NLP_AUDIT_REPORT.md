@@ -49,7 +49,7 @@ fs := TCore_FileStream.Create(fn, fmCreate);   // 无条件写
 | `../../evil.txt` | `evil.txt` |
 | `/etc/passwd` | `etc\passwd` |
 | `<Windows>\x.txt` | `Windows\x.txt` |
-| `\\server\share\x.txt` | `server\share\x.txt` |
+| `<share>\x.txt` | `server\share\x.txt` |
 | `a/../../../../etc/passwd` | `a\etc\passwd` |
 
 ### 2. 无字典时 nil 解引用崩溃（稳定性，`Z.NLP.Tokenizer.pas`）
