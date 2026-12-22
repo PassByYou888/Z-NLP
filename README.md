@@ -8,6 +8,8 @@
 
 GitHub: <https://github.com/PassByYou888/Z-NLP> ｜ English README: [README_en.md](README_en.md) ｜ 给 AI 的精简说明: [llms.txt](llms.txt)
 
+---
+
 ## 这个仓库有什么用
 
 `Z-NLP` 面向“把中文文本变成可计算的结构化结果”这一类工程问题：没有大模型、没有神经网络、不需要 GPU，全部由词典 + 统计 + 规则 + 有限状态扫描完成，适合需要**离线、可嵌入、可解释、结果可复现**的桌面或服务端 Delphi / Lazarus 程序。
@@ -37,22 +39,7 @@ flowchart LR
 - 情感、分类、摘要的质量取决于词表与语料，仓库自带的是**演示级**数据（见 `nlp_data\` 与 `docs\upstream\`），不是为生产精度调优的行业语料库。
 - 不提供法律、医疗、财务等专业结论；行业演示台只是文本抽取与规则匹配的示例。
 
-## 依赖与仓库结构
-
-仓库按职责分目录平铺，每个目录的内容与规模如下。
-
-- `src\` —— 中文 NLP 与 GBK 本体：30 个 `.pas`（25 个 `Z.NLP.*`，其中含 `Z.NLP.Parse` 解析套件 8 个；另有 `Z.GBK*` 4 个与 `Z.FastGBK`）加上 `GBK.RES`、`FastGBK.RES`、`GBK.rc`、`FastGBK.rc`，共 34 个文件，约 20,608 行，2.5 MB。
-- `dep\` —— 编译期最小传递闭包：Z 系基础库 40 个 `.pas`、48 个 `.inc`、2 个 `.obj`（`Z.MD5_32.obj`、`Z.MD5_64.obj`），共 90 个文件，4.8 MB；来源与分组见 [dep\README.md](dep/README.md)。
-- `demo\` —— 89 个 Lazarus/FPC 演示台（`_501`–`_589`，每个含 `.lpr`、`.pas`、`.lfm`、`.lpi`）、`Common\NLPDemo.Kit.pas` 与巡检脚本、`pmmake.pms` 构建脚本、`screenshots\` 实拍截图，共 441 个源文件（含 89 个 `.lpi`），9.1 MB。
-- `tools\` —— 8 个上游命令行工具 `tool_*.pas`（词表/语料构建），共 8 个文件、1,475 行，说明见 [tools\README.md](tools/README.md)。
-- `nlp_data\` —— 运行数据根：`lexicon\`（18 个词表，30.8 MB，含 `freq_all.txt`、`idf_all.txt`、`clean_thuocl_*.txt`、`stopwords_all.txt`、`learned_sentiment.txt` 等）、`corpus\`（84 个语料/演示文档，54.4 MB，含 `industry\`、`contract_demo\`、`resume_demo\` 等）、`lexicon_src\`（词表来源 7 个文件），共 109 个文件，85.2 MB。
-- `GBK\` —— 16 个 GBK `*.BuildIn` 字典文件（拼音、简繁、CharDict 等），4.8 MB；演示台运行时需要把它放到 exe 旁边。
-- `docs\` —— 母体文档 8 份（`upstream\NLP_README.md` 等）与阅读提示 [docs\README.md](docs/README.md)，0.2 MB。
-- `source-data\` —— 本次发布实际使用的 CodeBuilder 配置、PRP 空规则任务单与 `.OX2` 模型、构建与实测记录，见 [source-data\README.md](source-data/README.md)。
-
-**编译器与平台**：本次在 Windows Server 2025 x64 上用 FPC 3.2.2 + Lazarus 4.8（`lazbuild`）实测编译全部 89 个演示台；单元代码按 Delphi 语法模式（`FPC_DELPHI_MODE`）书写，源码含 `{$IFDEF FPC}` / `MSWINDOWS` / `POSIX` 分支，但**本轮没有在 Delphi、Linux、macOS 上编译或运行**，请以实测范围为准。
-
-**数据说明**：`nlp_data\lexicon\` 的词表由 `tools\` 的脚本把公开资源（THUOCL 词库、jieba 词典与 IDF 表、funNLP 30wdict / httpcws_dict、人名语料等，见各 `tool_*.pas` 头注释）清洗合并而成；`nlp_data\corpus\` 是项目自建或清洗的演示/自检语料。母体约 506 MB 的原始下载语料与 `Dict\` 词库没有收进本仓库；第三方来源登记见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+---
 
 ## 单元地图（`src\`）
 
@@ -93,6 +80,8 @@ flowchart LR
 **GBK 体系**：`Z.GBK.pas`、`Z.FastGBK.pas`、`Z.GBKBig.pas`、`Z.GBKVec.pas`、`Z.GBKMediaCenter.pas` 共同提供 GBK 拼音编码、简繁/港繁转换、BigKey/BigWord 大词典、GBK 向量查询与 GBK 媒体词库。
 
 更详细的单元设计与数据结构见 `docs\upstream\NLP_README.md`、`docs\upstream\Z.NLP.DataPack.md`、`docs\upstream\Z.NLP.Parse.md`。
+
+---
 
 ## 最小使用方式
 
@@ -160,6 +149,8 @@ demo\Binary\_501_NLP_TextLab.exe --selftest
 
 `tools\` 的 8 个 `tool_*.pas` 是上游构建词表/语料的离线工具，可直接用 FPC 编译（见 [tools\README.md](tools/README.md)），本次发布已逐一试编通过，未纳入 pmmake 门禁。
 
+---
+
 ## 项目状态与边界
 
 **本次发布实际做过的验证**（原始记录见 `source-data\verification\summary.md`）：
@@ -180,19 +171,73 @@ demo\Binary\_501_NLP_TextLab.exe --selftest
 - `Z.NLP.Parse.*` 在母体交接文档里有自己的兼容性/边界记录（见 `docs\upstream\NLP_HANDOVER.md`、`docs\upstream\Z.NLP.Parse.md`）；本次 8 个 Parse 演示台的编译与 583/586 的自检通过，不等于对任意文本的完备性保证。
 - `demo\screenshots\` 的 9 张图来自本次发布的 exe 实跑：PNG 由演示自检写出，再用 Z 系 MemoryRaster 光栅库（`<temp>\png2jpg\png2jpg.exe`，质量 85）转为 JPG 后入库；UI 文字图 JPG 体积（合计约 1.6 MB）反而大于原 PNG（约 0.57 MB），属于预期现象。
 
+---
+
 ## 算法、著作权、专利与许可说明
 
 - `Z.NLP.*` 与 `Z.GBK*` / `Z.FastGBK` 单元为本项目原创实现；所用算法（TF-IDF、朴素贝叶斯、余弦相似度、句子打分等）均为公开的统计/规则方法，不涉及专利池。
 - `dep\` 中的第三方来源登记见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)：`Z.Delphi.JsonDataObjects.pas`（JsonDataObjects，MIT）、`Z.Cipher.imp_TBlowfish.inc`（mbed TLS Blowfish，Apache-2.0 移植）、`Z.Cipher.imp_TSerpent.inc`（Serpent 参考实现移植）、`Z.AES.pas`（基于 EldoS / Alexander Ionov 原作的优化版）、`Z.MD5.pas` 汇编（基于 Peter Sawatzki / Maxim Masiutin 的公开工作）。
 - 词表与语料：见上文“数据说明”与 `docs\upstream\NLP_CORPUS_LOADING_REPORT.md`；公开词表的原始许可请以各上游项目为准。
 
+---
+
 ## 许可证
 
 根目录 [LICENSE](LICENSE) 为 **MIT License**（仓库初始化时确定）。`dep\` 与 `nlp_data\` 中的第三方来源与数据说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-## 关于作者
+---
 
-老张（PassByYou888），Z 系 Object Pascal 开源库作者。仓库：<https://github.com/PassByYou888>
+## 依赖与仓库结构
+
+仓库按职责分目录平铺，每个目录的内容与规模如下。
+
+- `src\` —— 中文 NLP 与 GBK 本体：30 个 `.pas`（25 个 `Z.NLP.*`，其中含 `Z.NLP.Parse` 解析套件 8 个；另有 `Z.GBK*` 4 个与 `Z.FastGBK`）加上 `GBK.RES`、`FastGBK.RES`、`GBK.rc`、`FastGBK.rc`，共 34 个文件，约 20,608 行，2.5 MB。
+- `dep\` —— 编译期最小传递闭包：Z 系基础库 40 个 `.pas`、48 个 `.inc`、2 个 `.obj`（`Z.MD5_32.obj`、`Z.MD5_64.obj`），共 90 个文件，4.8 MB；来源与分组见 [dep\README.md](dep/README.md)。
+- `demo\` —— 89 个 Lazarus/FPC 演示台（`_501`–`_589`，每个含 `.lpr`、`.pas`、`.lfm`、`.lpi`）、`Common\NLPDemo.Kit.pas` 与巡检脚本、`pmmake.pms` 构建脚本、`screenshots\` 实拍截图，共 441 个源文件（含 89 个 `.lpi`），9.1 MB。
+- `tools\` —— 8 个上游命令行工具 `tool_*.pas`（词表/语料构建），共 8 个文件、1,475 行，说明见 [tools\README.md](tools/README.md)。
+- `nlp_data\` —— 运行数据根：`lexicon\`（18 个词表，30.8 MB，含 `freq_all.txt`、`idf_all.txt`、`clean_thuocl_*.txt`、`stopwords_all.txt`、`learned_sentiment.txt` 等）、`corpus\`（84 个语料/演示文档，54.4 MB，含 `industry\`、`contract_demo\`、`resume_demo\` 等）、`lexicon_src\`（词表来源 7 个文件），共 109 个文件，85.2 MB。
+- `GBK\` —— 16 个 GBK `*.BuildIn` 字典文件（拼音、简繁、CharDict 等），4.8 MB；演示台运行时需要把它放到 exe 旁边。
+- `docs\` —— 母体文档 8 份（`upstream\NLP_README.md` 等）与阅读提示 [docs\README.md](docs/README.md)，0.2 MB。
+- `source-data\` —— 本次发布实际使用的 CodeBuilder 配置、PRP 空规则任务单与 `.OX2` 模型、构建与实测记录，见 [source-data\README.md](source-data/README.md)。
+
+**编译器与平台**：本次在 Windows Server 2025 x64 上用 FPC 3.2.2 + Lazarus 4.8（`lazbuild`）实测编译全部 89 个演示台；单元代码按 Delphi 语法模式（`FPC_DELPHI_MODE`）书写，源码含 `{$IFDEF FPC}` / `MSWINDOWS` / `POSIX` 分支，但**本轮没有在 Delphi、Linux、macOS 上编译或运行**，请以实测范围为准。
+
+**数据说明**：`nlp_data\lexicon\` 的词表由 `tools\` 的脚本把公开资源（THUOCL 词库、jieba 词典与 IDF 表、funNLP 30wdict / httpcws_dict、人名语料等，见各 `tool_*.pas` 头注释）清洗合并而成；`nlp_data\corpus\` 是项目自建或清洗的演示/自检语料。母体约 506 MB 的原始下载语料与 `Dict\` 词库没有收进本仓库；第三方来源登记见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+---
+
+## 技术体系构成
+
+按项目源码文件归类：
+
+- NLP 与中文体系（S11）
+- 基础库体系（S01）
+
+---
+
+## 代码量统计
+
+- 代码行（非空、非注释）：345,152 行
+- 物理行：418,964 行
+- 代码文件：389 个
+- 语言构成：Pascal 344,293 行（99.8%）；Shell/Bat/PS 616 行（0.2%）；C# 243 行（0.1%）
+- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
+
+---
+
+## AI 重生成成本假设估算
+
+> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
+>
+> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
+
+- 源码规模：约 4,169,981 tokens（按 3.34 字符/token 抽样换算）
+- 假设 token 消耗：输入约 83,399,620 tokens、输出约 33,359,848 tokens
+- DeepSeek（deepseek-v4-pro 白天价）：约 ¥1,651（$233）
+- Claude（Claude Sonnet 5.5/5.6）：约 ¥3,553（$500）
+- GPT（GPT-6.2 Sol）：约 ¥3,553（$500）
+
+---
 
 ## 全部 Demo 界面截图
 
@@ -238,31 +283,6 @@ demo\Binary\_501_NLP_TextLab.exe --selftest
 
 ---
 
-## 技术体系构成
+## 关于作者
 
-按项目源码文件归类：
-
-- NLP 与中文体系（S11）
-- 基础库体系（S01）
-
-## 代码量统计
-
-- 代码行（非空、非注释）：345,152 行
-- 物理行：418,964 行
-- 代码文件：389 个
-- 语言构成：Pascal 344,293 行（99.8%）；Shell/Bat/PS 616 行（0.2%）；C# 243 行（0.1%）
-- 统计口径：代码行为非空且非注释行，不统计二进制、窗体与工程描述文件。
-
----
-
-## AI 重生成成本假设估算
-
-> 说明：本仓库代码不一定是全部由 AI 生成，很多可能由人工编写；以下仅为“如果本项目全部代码由 AI 从零重新生成”的假设性估算，不代表实际发生费用。价格按 2026 年 12 月 API 标价（1 美元 ≈ 7.1 元人民币）；假设白天工作（不使用 DeepSeek 夜间空闲折扣），按统计学估算，平均每个项目会失败 3 次以上；这里按 3 次失败保守计算（1 次成功 + 3 次失败重试，共 4 次尝试），每轮尝试按源码 token 的输入 5 倍、输出 2 倍计算，不含缓存与 Batch 折扣。
->
-> 所有项目都不是凭空造出来的，而是在反反复复的失败、跌倒与重试中不断尝试做出来的，这也是 AI 智能体开发项目的常态。在智能体与 AI 时代普及之前，作者经常推翻自己的设计与架构；每一次推翻都是一次进步，每一次推翻也都是从头再来。大家可以从 ZServer4D，以及从 ZNet 到 ZNetV2 等项目的演进中看到这种蛛丝马迹。
-
-- 源码规模：约 4,169,981 tokens（按 3.34 字符/token 抽样换算）
-- 假设 token 消耗：输入约 83,399,620 tokens、输出约 33,359,848 tokens
-- DeepSeek（deepseek-v4-pro 白天价）：约 ¥1,651（$233）
-- Claude（Claude Sonnet 5.5/5.6）：约 ¥3,553（$500）
-- GPT（GPT-6.2 Sol）：约 ¥3,553（$500）
+老张（PassByYou888），Z 系 Object Pascal 开源库作者。仓库：<https://github.com/PassByYou888>

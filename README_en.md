@@ -8,6 +8,8 @@
 
 GitHub: <https://github.com/PassByYou888/Z-NLP> ｜ 中文版: [README.md](README.md) ｜ for AI: [llms.txt](llms.txt)
 
+---
+
 ## What this repository is for
 
 `Z-NLP` targets engineering problems of the kind "turn Chinese text into a computable, structured result". There is no large language model, no neural network and no GPU: everything is dictionary + statistics + rules + finite-state scanning, suited to **offline, embeddable, explainable and reproducible** Delphi / Lazarus programs.
@@ -37,22 +39,7 @@ flowchart LR
 - Sentiment, classification and summary quality depends on the lexicons and corpora. The bundled data are **demo-grade** (see `nlp_data\` and `docs\upstream\`), not industry-tuned production corpora.
 - No legal, medical or financial advice; the industry demo desks are examples of text extraction and rule matching.
 
-## Dependencies and repository layout
-
-Folders are laid out by responsibility; the contents and size of each are listed below.
-
-- `src\` — the Chinese NLP and GBK library: 30 `.pas` files (25 `Z.NLP.*` including the 8-unit `Z.NLP.Parse` suite, 4 `Z.GBK*` and `Z.FastGBK`) plus `GBK.RES`, `FastGBK.RES`, `GBK.rc` and `FastGBK.rc`; 34 files, about 20,608 lines, 2.5 MB.
-- `dep\` — minimal compile-time transitive closure of the Z base library: 40 `.pas`, 48 `.inc` and 2 `.obj` (`Z.MD5_32.obj`, `Z.MD5_64.obj`); 90 files, 4.8 MB; grouping and provenance are in [dep/README.md](dep/README.md).
-- `demo\` — 89 Lazarus/FPC demo desks (`_501`–`_589`, each with `.lpr`, `.pas`, `.lfm` and `.lpi`), `Common\NLPDemo.Kit.pas` and inspection scripts, the `pmmake.pms` build script and `screenshots\`; 441 source files (including 89 `.lpi`), 9.1 MB.
-- `tools\` — 8 upstream command-line tools `tool_*.pas` that build the lexicons and corpora; 8 files, 1,475 lines, documented in [tools/README.md](tools/README.md).
-- `nlp_data\` — runtime data root: `lexicon\` (18 tables, 30.8 MB, including `freq_all.txt`, `idf_all.txt`, `clean_thuocl_*.txt`, `stopwords_all.txt`, `learned_sentiment.txt`), `corpus\` (84 corpus/demo documents, 54.4 MB, including `industry\`, `contract_demo\`, `resume_demo\`), `lexicon_src\` (7 source files); 109 files, 85.2 MB.
-- `GBK\` — 16 GBK `*.BuildIn` dictionaries (pinyin, simplified/traditional, CharDict and so on), 4.8 MB; demos expect a copy beside the exe.
-- `docs\` — 8 parent-project documents (`upstream\NLP_README.md` and others) plus [docs/README.md](docs/README.md), 0.2 MB.
-- `source-data\` — the CodeBuilder config actually used for this release, the PRP identity job and `.OX2` models, build and verification records; see [source-data/README.md](source-data/README.md).
-
-**Compiler and platform**: verified on Windows Server 2025 x64 with FPC 3.2.2 + Lazarus 4.8 (`lazbuild`) for all 89 demo desks. The units are written in Delphi syntax mode (`FPC_DELPHI_MODE`) and contain `{$IFDEF FPC}` / `MSWINDOWS` / `POSIX` branches, but **Delphi, Linux and macOS were not compiled or run in this round**.
-
-**About the data**: `nlp_data\lexicon\` was cleaned and merged by the `tools\` scripts from public resources (THUOCL, the jieba dictionary and IDF table, funNLP 30wdict / httpcws_dict, a personal-name corpus … see the header comments of each `tool_*.pas`); `nlp_data\corpus\` holds project-built or cleaned demo/self-test corpora. The parent's ~506 MB raw download corpus and the `Dict\` dictionaries are not shipped. Third-party provenance is listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+---
 
 ## Unit map (`src\`)
 
@@ -93,6 +80,8 @@ flowchart LR
 **GBK family**: `Z.GBK.pas`, `Z.FastGBK.pas`, `Z.GBKBig.pas`, `Z.GBKVec.pas` and `Z.GBKMediaCenter.pas` together provide GBK pinyin encoding, simplified/traditional/Hong-Kong conversion, BigKey/BigWord dictionaries, GBK vector queries and the GBK media lexicon.
 
 Design details are in `docs\upstream\NLP_README.md`, `docs\upstream\Z.NLP.DataPack.md` and `docs\upstream\Z.NLP.Parse.md`.
+
+---
 
 ## Minimal usage
 
@@ -152,6 +141,8 @@ demo\Binary\_501_NLP_TextLab.exe --selftest             # drive one desk, writes
 
 The 8 `tools\tool_*.pas` are the upstream offline builders for lexicons and corpora. They compile directly with FPC (see [tools/README.md](tools/README.md)); all 8 compiled in this release and they are not part of the pmmake gate.
 
+---
+
 ## Project status and boundaries
 
 **What was actually verified in this release** (raw records in `source-data\verification\summary.md`):
@@ -172,19 +163,73 @@ The 8 `tools\tool_*.pas` are the upstream offline builders for lexicons and corp
 - `Z.NLP.Parse.*` has its own compatibility/boundary notes in the parent handover documents (`docs\upstream\NLP_HANDOVER.md`, `docs\upstream\Z.NLP.Parse.md`); compiling the 8 Parse demos and passing 583/586 self-tests is not a completeness guarantee for arbitrary text.
 - The 9 images in `demo\screenshots\` come from this release's exes: the PNG was written by the demo self-test and converted to JPG with the Z MemoryRaster raster library (`<temp>\png2jpg\png2jpg.exe`, quality 85). For UI-text screenshots the JPGs (about 1.6 MB in total) are larger than the PNGs (about 0.57 MB), which is expected.
 
+---
+
 ## Algorithms, copyright, patents and licenses
 
 - `Z.NLP.*`, `Z.GBK*` and `Z.FastGBK` are original implementations by the project author; the algorithms used (TF-IDF, Naive Bayes, cosine similarity, sentence scoring …) are public statistical/rule methods, not patent-pool standards.
 - Third-party provenance in `dep\` is recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): `Z.Delphi.JsonDataObjects.pas` (JsonDataObjects, MIT), `Z.Cipher.imp_TBlowfish.inc` (mbed TLS Blowfish, Apache-2.0 port), `Z.Cipher.imp_TSerpent.inc` (Serpent reference port), `Z.AES.pas` (optimised from the original work of EldoS / Alexander Ionov), `Z.MD5.pas` assembly (based on public work of Peter Sawatzki / Maxim Masiutin).
 - Lexicons and corpora: see "About the data" above and `docs\upstream\NLP_CORPUS_LOADING_REPORT.md`; the original licences of the public dictionaries follow their upstream projects.
 
+---
+
 ## License
 
 The root [LICENSE](LICENSE) is the **MIT License** (as fixed when the repository was created). Third-party and data notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## About the author
+---
 
-老张 (PassByYou888), author of the Z-family Object Pascal open-source libraries. <https://github.com/PassByYou888>
+## Dependencies and repository layout
+
+Folders are laid out by responsibility; the contents and size of each are listed below.
+
+- `src\` — the Chinese NLP and GBK library: 30 `.pas` files (25 `Z.NLP.*` including the 8-unit `Z.NLP.Parse` suite, 4 `Z.GBK*` and `Z.FastGBK`) plus `GBK.RES`, `FastGBK.RES`, `GBK.rc` and `FastGBK.rc`; 34 files, about 20,608 lines, 2.5 MB.
+- `dep\` — minimal compile-time transitive closure of the Z base library: 40 `.pas`, 48 `.inc` and 2 `.obj` (`Z.MD5_32.obj`, `Z.MD5_64.obj`); 90 files, 4.8 MB; grouping and provenance are in [dep/README.md](dep/README.md).
+- `demo\` — 89 Lazarus/FPC demo desks (`_501`–`_589`, each with `.lpr`, `.pas`, `.lfm` and `.lpi`), `Common\NLPDemo.Kit.pas` and inspection scripts, the `pmmake.pms` build script and `screenshots\`; 441 source files (including 89 `.lpi`), 9.1 MB.
+- `tools\` — 8 upstream command-line tools `tool_*.pas` that build the lexicons and corpora; 8 files, 1,475 lines, documented in [tools/README.md](tools/README.md).
+- `nlp_data\` — runtime data root: `lexicon\` (18 tables, 30.8 MB, including `freq_all.txt`, `idf_all.txt`, `clean_thuocl_*.txt`, `stopwords_all.txt`, `learned_sentiment.txt`), `corpus\` (84 corpus/demo documents, 54.4 MB, including `industry\`, `contract_demo\`, `resume_demo\`), `lexicon_src\` (7 source files); 109 files, 85.2 MB.
+- `GBK\` — 16 GBK `*.BuildIn` dictionaries (pinyin, simplified/traditional, CharDict and so on), 4.8 MB; demos expect a copy beside the exe.
+- `docs\` — 8 parent-project documents (`upstream\NLP_README.md` and others) plus [docs/README.md](docs/README.md), 0.2 MB.
+- `source-data\` — the CodeBuilder config actually used for this release, the PRP identity job and `.OX2` models, build and verification records; see [source-data/README.md](source-data/README.md).
+
+**Compiler and platform**: verified on Windows Server 2025 x64 with FPC 3.2.2 + Lazarus 4.8 (`lazbuild`) for all 89 demo desks. The units are written in Delphi syntax mode (`FPC_DELPHI_MODE`) and contain `{$IFDEF FPC}` / `MSWINDOWS` / `POSIX` branches, but **Delphi, Linux and macOS were not compiled or run in this round**.
+
+**About the data**: `nlp_data\lexicon\` was cleaned and merged by the `tools\` scripts from public resources (THUOCL, the jieba dictionary and IDF table, funNLP 30wdict / httpcws_dict, a personal-name corpus … see the header comments of each `tool_*.pas`); `nlp_data\corpus\` holds project-built or cleaned demo/self-test corpora. The parent's ~506 MB raw download corpus and the `Dict\` dictionaries are not shipped. Third-party provenance is listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- NLP & Chinese Processing (S11)
+- Core Library (S01)
+
+---
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 345,152
+- Physical lines: 418,964
+- Code files: 389
+- Language breakdown: Pascal 344,293 (99.8%); Shell/Bat/PS 616 (0.2%); C# 243 (0.1%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
+
+---
+
+## Hypothetical AI Regeneration Cost Estimate
+
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+>
+> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
+
+- Source size: about 4,169,981 tokens (estimated at 3.34 characters/token)
+- Estimated token consumption: about 83,399,620 input tokens, about 33,359,848 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥1,651 ($233)
+- Claude (Claude Sonnet 5.5/5.6): about ¥3,553 ($500)
+- GPT (GPT-6.2 Sol): about ¥3,553 ($500)
+
+---
 
 ## All demo screenshots
 
@@ -230,31 +275,6 @@ These 9 screenshots were written by the exes built from this repository (`pmmake
 
 ---
 
-## Technology Systems
+## About the author
 
-Classified by source files:
-
-- NLP & Chinese Processing (S11)
-- Core Library (S01)
-
-## Code Statistics
-
-- Code lines (non-empty, non-comment): 345,152
-- Physical lines: 418,964
-- Code files: 389
-- Language breakdown: Pascal 344,293 (99.8%); Shell/Bat/PS 616 (0.2%); C# 243 (0.1%)
-- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
-
----
-
-## Hypothetical AI Regeneration Cost Estimate
-
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
->
-> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
-
-- Source size: about 4,169,981 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 83,399,620 input tokens, about 33,359,848 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥1,651 ($233)
-- Claude (Claude Sonnet 5.5/5.6): about ¥3,553 ($500)
-- GPT (GPT-6.2 Sol): about ¥3,553 ($500)
+老张 (PassByYou888), author of the Z-family Object Pascal open-source libraries. <https://github.com/PassByYou888>
