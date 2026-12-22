@@ -225,3 +225,20 @@ These 9 screenshots were written by the exes built from this repository (`pmmake
 ![_589_NLP_PackDesk](demo/screenshots/_589_NLP_PackDesk_selftest.jpg)
 
 > The names and self-test entry points of the other 80 desks are in the `.lpr` header comment of each `demo\_5xx_*\` folder; they are built by the same `demo\pmmake.pms`.
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- NLP & Chinese Processing (S11)
+- Core Library (S01)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 345,152
+- Physical lines: 418,964
+- Code files: 389
+- Language breakdown: Pascal 344,293 (99.8%); Shell/Bat/PS 616 (0.2%); C# 243 (0.1%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
