@@ -1,5 +1,9 @@
 # Z-NLP
 
+> **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net/capabilities.html?cat=voice](https://zpascal.net/capabilities.html?cat=voice) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/Z-NLP/issues)
+
+> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md)
+
 > **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
 
 > A pure Object Pascal (**Free Pascal 3.2.2 / Lazarus 4.8, verified**) toolkit for **Chinese natural language processing**: segmentation, normalisation and spelling correction, PII masking, keywords, extractive summary, sentiment, similarity, search, Naive Bayes classification, new-word discovery, a structured parsing suite (`Z.NLP.Parse.*`) that reads free text as entities / fields / tables / rules, and the GBK pinyin / simplified–traditional layer.
