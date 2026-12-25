@@ -6,7 +6,7 @@
 >
 > The repository ships the complete 30 Chinese units, the dependency closure (`dep\`), **89 Lazarus/FPC demo desks** (`demo\`), 8 command-line tools (`tools\`), ready-to-run lexicons and corpora (`nlp_data\`), and needs no C library or external DLL.
 
-GitHub: <https://github.com/PassByYou888/Z-NLP> ｜ 中文版: [README.md](README.md) ｜ for AI: [llms.txt](llms.txt)
+GitHub: <https://github.com/PassByYou888/Z-NLP> ｜ Chinese version: [README.md](README.md) ｜ for AI: [llms.txt](llms.txt)
 
 ---
 
@@ -277,7 +277,7 @@ These 9 screenshots were written by the exes built from this repository (`pmmake
 
 ## About the author
 
-老张 (PassByYou888), author of the Z-family Object Pascal open-source libraries. <https://github.com/PassByYou888>
+Lao Zhang (PassByYou888), author of the Z-family Object Pascal open-source libraries. <https://github.com/PassByYou888>
 
 <!-- ZMODELS:START -->
 ## Available Models (ModelScope PassByYou888)
