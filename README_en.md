@@ -278,3 +278,11 @@ These 9 screenshots were written by the exes built from this repository (`pmmake
 ## About the author
 
 老张 (PassByYou888), author of the Z-family Object Pascal open-source libraries. <https://github.com/PassByYou888>
+
+<!-- ZMODELS:START -->
+## Available Models (ModelScope PassByYou888)
+
+The local models used by this project are hosted by [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) on ModelScope (1 applicable models). See [MODELS.md](MODELS.md) for each model's role in this project, upstream origin, license and download command. Web archive: [zpascal.net/models.html](https://zpascal.net/models.html).
+
+Applicable models: `bge-large-zh-v1.5-gguf`
+<!-- ZMODELS:END -->

@@ -301,3 +301,11 @@ demo\Binary\_501_NLP_TextLab.exe --selftest
 ## 关于作者
 
 老张（PassByYou888），Z 系 Object Pascal 开源库作者。仓库：<https://github.com/PassByYou888>
+
+<!-- ZMODELS:START -->
+## 可用大模型（ModelScope PassByYou888）
+
+本项目的本地大模型由 [PassByYou888](https://www.modelscope.cn/organization/PassByYou888) 托管在 ModelScope，共 1 个适用模型；每个模型在本项目中的作用、原始发源地（上游）、许可与下载命令见 [MODELS.md](MODELS.md)，网站存档见 [zpascal.net/models.html](https://zpascal.net/models.html)。
+
+适用模型：`bge-large-zh-v1.5-gguf`
+<!-- ZMODELS:END -->
